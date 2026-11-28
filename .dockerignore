@@ -1,0 +1,10 @@
+.git
+.github
+tests
+analyse
+*.db
+*.db-*
+__pycache__
+*.zip
+focusflow-fichier-unique.html
+captures

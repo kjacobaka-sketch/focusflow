@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport : indispensable pour que la page s'adapte à l'écran du téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="FocusFlow : organise tes tâches et tes idées en blocs, et reste concentré">
+
+  <!-- Installation sur mobile (PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FocusFlow">
+
+  <title>FocusFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blocs.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body data-couleur="violet">
+
+  <div class="app">
+
+    <!-- ===== Menu latéral : vues, pages et outils ===== -->
+    <aside class="lateral" id="menu-lateral" aria-label="Pages">
+      <div class="lateral-tete">
+        <span class="logo" aria-hidden="true"><img src="icons/icon-96.png" alt="" width="28" height="28"></span>
+        <strong>FocusFlow</strong>
+      </div>
+
+      <input id="recherche" class="recherche" type="search" placeholder="Rechercher une page…" aria-label="Rechercher une page">
+
+      <div class="lateral-defile">
+        <p class="section-titre">Vues</p>
+        <nav id="vues" class="vues" aria-label="Vues"></nav>
+
+        <div id="bloc-favoris" hidden>
+          <p class="section-titre">Favoris</p>
+          <nav id="liste-favoris" class="liste-pages" aria-label="Pages favorites"></nav>
+        </div>
+
+        <div id="resultats-recherche" class="resultats-recherche" hidden></div>
+
+        <p class="section-titre">Pages</p>
+        <nav id="liste-pages" class="liste-pages"></nav>
+      </div>
+
+      <button type="button" id="nouvelle-page" class="btn-nouvelle">＋ Nouvelle page</button>
+
+      <div class="lateral-pied">
+        <button type="button" id="btn-parametres" class="btn-doux btn-param" data-action="parametres">⚙️ Paramètres <span id="etat-sync" class="point-etat" data-etat="deconnecte" title="État de la synchronisation"></span></button>
+      </div>
+    </aside>
+
+    <div class="voile" id="voile"></div>
+
+    <!-- ===== Zone principale ===== -->
+    <div class="principal">
+      <header class="haut">
+        <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Ouvrir le menu des pages">☰</button>
+        <strong>FocusFlow</strong>
+        <span class="espace"></span>
+        <button type="button" class="btn-menu petit" data-action="annuler" aria-label="Annuler" disabled>↶</button>
+        <button type="button" class="btn-menu petit" data-action="retablir" aria-label="Rétablir" disabled>↷</button>
+        <button type="button" class="btn-menu petit" data-action="parametres" aria-label="Paramètres">⚙️</button>
+      </header>
+
+      <main class="page" id="page">
+        <div class="bandeau" aria-hidden="true"></div>
+        <button type="button" id="btn-focus" class="btn-flottant" aria-pressed="false">🎯 Focus</button>
+
+        <div class="entete">
+          <button type="button" id="icone-page" class="icone-page" aria-label="Changer l'icône de la page">📝</button>
+          <h1 id="titre-page" contenteditable="true" data-placeholder="Sans titre" role="textbox" aria-label="Titre de la page"></h1>
+
+          <div class="rangee-outils">
+            <div class="actions-page">
+              <button type="button" id="btn-favori" class="btn-page" aria-pressed="false" title="Mettre en favori"><span class="etoile" aria-hidden="true">☆</span> <span class="libelle">Favori</span></button>
+              <button type="button" id="btn-options-page" class="btn-page" aria-haspopup="dialog" title="Options de la page"><span aria-hidden="true">⋯</span> <span class="libelle">Options</span></button>
+            </div>
+            <div class="recherche-page">
+              <input id="recherche-page" type="search" placeholder="Chercher dans la page" aria-label="Chercher dans la page">
+              <span id="compteur-recherche" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="progres" id="progres" hidden>
+            <div class="progres-barre"><span id="progres-rempli"></span></div>
+            <span id="progres-texte"></span>
+          </div>
+        </div>
+
+        <!-- Les blocs sont créés ici par js/editor.js -->
+        <div id="blocs"></div>
+
+        <button type="button" id="ajouter-fin" class="ajouter-fin">＋ Ajouter un bloc</button>
+      </main>
+
+      <!-- Vues : Aujourd'hui, En retard, À venir, tags (js/vues.js) -->
+      <main class="page vue-page" id="vue-page" hidden></main>
+    </div>
+  </div>
+
+  <!-- Barre du bas : ajoute un bloc sous celui où tu écris -->
+  <nav class="barre" aria-label="Ajouter un bloc">
+    <button type="button" data-type="paragraphe"><span>¶</span>Texte</button>
+    <button type="button" data-type="titre"><span>H1</span>Titre</button>
+    <button type="button" data-type="tache"><span>☑</span>Tâche</button>
+    <button type="button" data-type="liste"><span>•</span>Liste</button>
+    <button type="button" id="plus-types" class="plus">＋ Plus</button>
+  </nav>
+
+  <!-- Mise en forme du texte sélectionné -->
+  <div id="format" class="format" role="toolbar" aria-label="Mise en forme" hidden>
+    <button type="button" data-format="bold" aria-label="Gras" title="Gras (Ctrl+B)"><b>G</b></button>
+    <button type="button" data-format="italic" aria-label="Italique" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-format="underline" aria-label="Souligné" title="Souligné (Ctrl+U)"><u>S</u></button>
+    <button type="button" data-format="strikeThrough" aria-label="Barré" title="Barré"><s>B</s></button>
+    <button type="button" data-format="code" aria-label="Code" title="Code">&lt;/&gt;</button>
+    <button type="button" data-format="link" aria-label="Ajouter un lien" title="Lien">🔗</button>
+    <button type="button" data-format="unlink" aria-label="Retirer le lien" title="Retirer le lien">⛓</button>
+  </div>
+
+  <!-- Minuteur Pomodoro (js/focus.js) -->
+  <aside id="pomodoro" class="pomodoro" data-mode="travail" aria-label="Minuteur Pomodoro" hidden>
+    <div class="pomo-tete"><span id="pomo-mode">🎯 Travail</span><span id="pomo-compte"></span></div>
+    <div id="pomo-temps" class="pomo-temps" role="timer">25:00</div>
+    <div class="pomo-actions">
+      <button type="button" id="pomo-demarrer" class="pomo-principal">▶ Démarrer</button>
+      <button type="button" id="pomo-reset" aria-label="Remettre à zéro" title="Remettre à zéro">↺</button>
+      <button type="button" id="pomo-passer" aria-label="Passer à l'étape suivante" title="Passer à l'étape suivante">⏭</button>
+    </div>
+    <select id="pomo-duree" aria-label="Durées travail / pause">
+      <option value="25-5">25 min / pause 5</option>
+      <option value="50-10">50 min / pause 10</option>
+      <option value="15-3">15 min / pause 3</option>
+    </select>
+  </aside>
+
+  <!-- Menus flottants, fenêtre et message -->
+  <div id="menu-types" class="menu" role="menu" hidden></div>
+  <div id="menu-bloc" class="menu" role="menu" hidden></div>
+  <dialog id="feuille" class="feuille" aria-labelledby="feuille-titre">
+    <div class="feuille-tete">
+      <button type="button" id="feuille-retour" class="feuille-fermer" hidden aria-label="Retour aux paramètres">‹</button>
+      <h2 id="feuille-titre"></h2>
+      <button type="button" id="feuille-fermer" class="feuille-fermer" aria-label="Fermer">×</button>
+    </div>
+    <div id="feuille-corps" class="feuille-corps"></div>
+  </dialog>
+  <dialog id="invite" class="feuille invite" aria-labelledby="invite-titre">
+    <form id="invite-form" class="invite-corps">
+      <h2 id="invite-titre"></h2>
+      <p id="invite-texte" class="aide"></p>
+      <input id="invite-champ" class="invite-champ" type="text" autocomplete="off" hidden>
+      <div class="actions">
+        <button type="button" id="invite-non" class="btn-secondaire">Annuler</button>
+        <button type="submit" id="invite-oui" class="btn-primaire">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/histoire.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/menus.js"></script>
+  <script src="js/taches.js"></script>
+  <script src="js/vues.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/focus.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/menupage.js"></script>
+  <script src="js/recherche.js"></script>
+  <script src="js/modeles.js"></script>
+  <script src="js/vuesplus.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/accueil.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/compte.js"></script>
+  <script src="js/push.js"></script>
+  <script src="js/analyse.js"></script>
+  <script src="js/parametres.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Confidentialité · FocusFlow</title>
+<style>
+  :root { --fond: #f7f6fb; --carte: #fff; --texte: #1b1b2f; --doux: #5f5f7a; --trait: #e4e3ef; --accent: #4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #13132b; --carte: #1c1c3a; --texte: #ececf8; --doux: #a9a9c8; --trait: #2d2d52; --accent: #8b8cf8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 70px; }
+  article { background: var(--carte); border-radius: 16px; padding: 8px 24px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h1 { font-size: 1.8rem; margin: 18px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 1.7em 0 .3em; padding-top: .6em; border-top: 1px solid var(--trait); }
+  h2:first-of-type { border-top: 0; }
+  p, li { margin: .4em 0; }
+  .maj { color: var(--doux); font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .6em 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
+  th { color: var(--doux); font-weight: 600; }
+  a { color: var(--accent); }
+  @media (max-width: 560px) { article { padding: 4px 14px 16px; } table { font-size: .88rem; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+<main>
+<article>
+  <h1>Politique de confidentialité</h1>
+  <p class="maj">FocusFlow · dernière mise à jour : 25 novembre 2026</p>
+  <p>FocusFlow est un gestionnaire de tâches. Cette page explique, simplement, quelles données le service garde sur toi, pourquoi, pendant combien de temps, et comment les récupérer ou les supprimer.</p>
+
+  <h2>1. L'appli fonctionne d'abord sur ton appareil</h2>
+  <p>Sans compte, tes pages restent <strong>uniquement dans ton navigateur</strong> (stockage local de l'appareil). Rien n'est envoyé nulle part. Les données ci-dessous ne concernent que les personnes qui <strong>créent un compte</strong> pour synchroniser leurs appareils.</p>
+
+  <h2>2. Données gardées par le serveur</h2>
+  <table>
+    <tr><th>Donnée</th><th>Pourquoi</th><th>Durée</th></tr>
+    <tr><td>Nom d'utilisateur</td><td>Te reconnaître et ouvrir ta session</td><td>Jusqu'à la suppression du compte</td></tr>
+    <tr><td>Mot de passe et code de secours</td><td>Protéger l'accès : <strong>seule une empreinte</strong> est gardée, jamais le mot de passe ni le code eux-mêmes</td><td>Jusqu'à la suppression du compte</td></tr>
+    <tr><td>Tes pages et tes blocs (textes, tâches, dates, tags, images), tes statistiques</td><td>Les synchroniser entre tes appareils, calculer ton analyse, envoyer tes rappels</td><td>Jusqu'à ce que tu les supprimes ou que tu supprimes le compte</td></tr>
+    <tr><td>Sessions (un jeton aléatoire, gardé sous forme d'empreinte)</td><td>Te garder connecté sur chaque appareil</td><td>90 jours maximum, ou jusqu'à la déconnexion</td></tr>
+    <tr><td>Liens de partage</td><td>Afficher une page en lecture seule à la personne qui a le lien</td><td>Jusqu'à ce que tu désactives le lien</td></tr>
+    <tr><td>Abonnement aux notifications (adresse fournie par ton navigateur, fuseau horaire)</td><td>T'envoyer les rappels des tâches</td><td>Jusqu'à la désactivation des rappels ou la suppression du compte</td></tr>
+  </table>
+  <p>FocusFlow <strong>ne demande ni adresse e-mail, ni numéro de téléphone, ni vrai nom</strong>. Il n'y a ni publicité, ni outil d'analyse d'audience, ni traceur, et tes données ne sont ni vendues ni partagées avec des tiers.</p>
+
+  <h2>3. Ce qui est stocké dans ton navigateur</h2>
+  <p>FocusFlow n'utilise pas de cookies. Il utilise le stockage local de ton navigateur pour garder tes pages, tes réglages, et (si tu es connecté) ton jeton de session. Se déconnecter supprime ce jeton.</p>
+
+  <h2>4. Qui peut voir tes données</h2>
+  <ul>
+    <li><strong>Toi</strong>, et les personnes à qui tu donnes un lien de partage (elles ne voient que la page partagée, en lecture seule).</li>
+    <li><strong>La personne qui héberge le service</strong> : les pages sont stockées sur le serveur <strong>sans chiffrement de bout en bout</strong>, elle peut donc techniquement les lire. Évite d'y mettre des secrets (mots de passe, numéros de carte, etc.).</li>
+    <li>L'hébergeur du serveur (et le service de notifications de ton navigateur, pour les rappels) peuvent voir des informations techniques de connexion, comme ton adresse IP, selon leurs propres règles.</li>
+  </ul>
+
+  <h2>5. Tes droits et comment les exercer</h2>
+  <ul>
+    <li><strong>Accéder à tes données / les emporter</strong> : Paramètres → Synchronisation → « Télécharger mes données » (fichier JSON). Tu peux aussi exporter tes pages depuis Paramètres → Sauvegarde.</li>
+    <li><strong>Corriger</strong> : modifie tes pages directement dans l'appli ; tu peux changer ton mot de passe dans Synchronisation.</li>
+    <li><strong>Supprimer</strong> : Paramètres → Synchronisation → « Supprimer mon compte ». Le compte, les pages, les liens de partage et les abonnements aux notifications sont effacés du serveur immédiatement (les sauvegardes éventuelles de l'hébergeur peuvent les garder un peu plus longtemps). Les pages présentes sur tes appareils ne sont pas touchées.</li>
+    <li><strong>Retirer un lien de partage</strong> : menu « ⋯ » de la page → « Lien de partage » → « Désactiver le lien ».</li>
+    <li><strong>Une question ou une demande</strong> : écris à {{CONTACT}}.</li>
+  </ul>
+
+  <h2>6. Sécurité</h2>
+  <p>Les mots de passe sont protégés par un algorithme de hachage lent (scrypt) avec un sel unique, les sessions sont révocables, les échanges doivent passer par https, et le nombre d'essais de connexion est limité. Aucun service n'est parfaitement sûr : choisis un mot de passe unique et <strong>garde ton code de secours</strong> en lieu sûr. Sans lui, un mot de passe oublié ne peut pas être récupéré (il n'y a pas d'e-mail).</p>
+
+  <h2>7. Changements</h2>
+  <p>Si cette politique change, la date en haut de la page est mise à jour. Un changement important sera signalé dans l'appli.</p>
+</article>
+</main>
+</body>
+</html>

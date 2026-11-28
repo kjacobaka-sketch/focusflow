@@ -1,0 +1,20 @@
+# Déploiement en un clic sur Render (https://render.com) : « New + » → « Blueprint » → ce dépôt GitHub.
+# Attention : l'offre gratuite met le serveur en veille après 15 min d'inactivité et n'a pas de disque persistant.
+# Pour que les comptes survivent aux redéploiements, utilise un disque (offre payante, voir plus bas).
+services:
+  - type: web
+    name: focusflow
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/sante
+    envVars:
+      - key: MES_BLOCS_DB
+        value: /data/donnees.db
+      - key: MES_BLOCS_CONTACT        # adresse affichée dans la politique de confidentialité
+        sync: false
+      - key: MES_BLOCS_VAPID_PEM      # génère-la avec : python serveur/generer_cles_vapid.py
+        sync: false
+    # disk:                            # décommente avec un plan payant (starter) pour garder la base
+    #   name: donnees
+    #   mountPath: /data
+    #   sizeGB: 1

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.venv/
+venv/
+.pytest_cache/
+.env
+node_modules/
+rapport/
+*.zip
