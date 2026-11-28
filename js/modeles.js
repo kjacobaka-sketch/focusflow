@@ -51,12 +51,12 @@ App.Modeles = (function () {
   function creer(modele) {
     const nombre = App.etat.pages.length;
     const page = App.nouvellePage(
-      modele.titre,
+      App.trGraine(modele.titre),
       modele.couleur || App.COULEURS_PAGE[nombre % App.COULEURS_PAGE.length],
       modele.icone === "📝" ? App.ICONES[nombre % App.ICONES.length] : modele.icone
     );
     page.blocs = modele.blocs.map(([type, texte, niveau]) => {
-      const b = App.nouveauBloc(type, texte);
+      const b = App.nouveauBloc(type, App.trGraine(texte));
       b.niveau = niveau || 0;
       return b;
     });

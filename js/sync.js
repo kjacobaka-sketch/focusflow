@@ -67,7 +67,7 @@ App.Sync = (function () {
     if (dansFeuille) dansFeuille.textContent = message || "";
   }
 
-  const heure = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const heure = () => new Date().toLocaleTimeString(App.locale, { hour: "2-digit", minute: "2-digit" });
 
 
   /* ---------- Comparaison et application ---------- */

@@ -8,7 +8,7 @@
    ===================================================== */
 
 App.Compte = (function () {
-  const date = (secondes) => (secondes ? new Date(secondes * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "—");
+  const date = (secondes) => (secondes ? new Date(secondes * 1000).toLocaleDateString(App.locale, { day: "numeric", month: "long", year: "numeric" }) : "—");
   const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
 
   function champ(libelle, attributs) {

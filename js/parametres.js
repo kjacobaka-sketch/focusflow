@@ -112,6 +112,13 @@ App.Parametres = (function () {
     }
 
     App.Feuille.ouvrir("Paramètres", [
+      section("Langue / Language",
+        App.el("div", { class: "segment", role: "radiogroup", "aria-label": "Langue / Language", "data-notr": "" },
+          Object.keys(App.LANGUES).map((code) => App.el("button", {
+            type: "button", role: "radio", "aria-checked": String(App.langue === code), class: App.langue === code ? "actif" : "",
+            "data-valeur": code, onclick: () => App.definirLangue(code),
+          }, App.LANGUES[code])))),
+
       section("Apparence",
         segment,
         App.el("p", { class: "aide petit" }, SOUS_TITRE_THEME[themeActuel]),

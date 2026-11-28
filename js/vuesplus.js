@@ -6,8 +6,9 @@
    ===================================================== */
 
 App.VuesPlus = (function () {
-  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-  const JOURS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
+  // Noms des mois et des jours dans la langue choisie (lundi en premier)
+  const MOIS = Array.from({ length: 12 }, (_, m) => new Date(2024, m, 1).toLocaleDateString(App.locale, { month: "long" }));
+  const JOURS = Array.from({ length: 7 }, (_, j) => new Date(2024, 0, 1 + j).toLocaleDateString(App.locale, { weekday: "short" }).replace(/\.$/, ""));
 
   /* ---------- Tableau : À faire / En cours / Terminé ---------- */
 

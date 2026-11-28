@@ -149,7 +149,7 @@ App.etiquetteDate = function (iso, heure) {
   else {
     const options = { weekday: "short", day: "numeric", month: "short" };
     if (dateDe(iso).getFullYear() !== new Date().getFullYear()) options.year = "numeric";
-    texte = dateDe(iso).toLocaleDateString("fr-FR", options);
+    texte = dateDe(iso).toLocaleDateString(App.locale, options);
   }
   return heure ? texte + " " + heure : texte;
 };

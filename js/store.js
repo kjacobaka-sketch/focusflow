@@ -6,7 +6,7 @@
    ===================================================== */
 
 // Espace de noms partagé par tous les fichiers
-const App = {};
+// (l'objet App est créé dans js/i18n.js, chargé en premier : les langues doivent être prêtes avant les données)
 
 App.CLE = "gestionnaire-blocs-v2";   // même clé qu'avant : tes données restent
 App.ANCIENNE_CLE = "gestionnaire-blocs-v1";
@@ -119,10 +119,11 @@ App.nouvellePage = function (titre, couleur, icone) {
 App.demo = function () {
   const aujourdhui = App.aujourdhui();
   const demain = new Date(); demain.setDate(demain.getDate() + 1);
-  const b = (type, texte, extra) => Object.assign(App.nouveauBloc(type, texte), extra || {});
+  const g = App.trGraine;   // texte de départ dans la langue choisie
+  const b = (type, texte, extra) => Object.assign(App.nouveauBloc(type, g(texte)), extra || {});
 
   const accueil = {
-    id: App.id(), titre: "Bienvenue", icone: "👋", couleur: "violet", maj: Date.now(),
+    id: App.id(), titre: g("Bienvenue"), icone: "👋", couleur: "violet", maj: Date.now(),
     blocs: [
       b("paragraphe", "Chaque ligne est un bloc. Appuie sur Entrée pour en créer un, ou tape « / » pour choisir son type."),
       b("sous_titre", "Essaie ces gestes"),
@@ -142,7 +143,7 @@ App.demo = function () {
   };
 
   const projets = {
-    id: App.id(), titre: "Mes projets", icone: "🚀", couleur: "bleu", maj: Date.now(),
+    id: App.id(), titre: g("Mes projets"), icone: "🚀", couleur: "bleu", maj: Date.now(),
     blocs: [
       b("tache", "Finir mon gestionnaire de blocs", { fait: true }),
       b("tache", "Le publier sur GitHub Pages", { tags: ["projet"] }),

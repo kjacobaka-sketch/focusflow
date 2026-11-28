@@ -120,6 +120,16 @@ python analyse/analyse_pandas.py --db serveur/donnees.db --utilisateur ton_nom
 - **Actions sensibles protégées** : changer le mot de passe, régénérer le code et supprimer le compte redemandent le mot de passe (et sont limitées en essais).
 - **Politique de confidentialité** : page `/confidentialite` servie par le serveur, écrite en langage simple (données gardées, durées, droits d'accès, de rectification, de suppression et de portabilité). Renseigne ton adresse de contact avec la variable `MES_BLOCS_CONTACT`. **C'est un modèle de bonne foi, pas un avis juridique** : relis-le et adapte-le avant d'ouvrir le service à d'autres personnes.
 
+## 🌍 Langues
+
+L'interface existe en **français, English et Español**. La langue suit celle du navigateur au premier lancement ; on peut la changer dans **Paramètres → Langue / Language**.
+
+- Le code reste écrit en français : `js/i18n.js` remplace chaque texte affiché par sa traduction (`js/traductions.js`), au moment où il apparaît. Un texte sans traduction reste en français, rien ne casse.
+- Ce que tu écris toi-même (titres de pages, blocs, tags) n'est **jamais** traduit. Les pages d'exemple et les modèles sont créés dans la langue du moment, puis t'appartiennent.
+- Les dates, mois et jours viennent de `Intl` (`toLocaleDateString`), donc suivent la langue.
+- **Ajouter une langue** : une colonne de plus dans `js/traductions.js` et une ligne dans `LANGUES`/`LOCALES` de `js/i18n.js`.
+- Limites : la page publique de partage (`/p/…`) et la politique de confidentialité restent en français.
+
 ## Sécurité
 
 Ce qui est en place (inspiré des recommandations de l'OWASP ; ce n'est **pas** une certification et le projet n'a pas été audité) :

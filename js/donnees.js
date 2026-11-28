@@ -346,7 +346,7 @@
     const max = Math.max(1, ...points.map((p) => p.valeur));
     return App.el("div", { class: "barres " + classe, role: "img", "aria-label": "Graphique des 14 derniers jours" },
       points.map((p) => {
-        const nom = new Date(p.jour + "T00:00:00").toLocaleDateString("fr-FR", { weekday: "narrow" });
+        const nom = new Date(p.jour + "T00:00:00").toLocaleDateString(App.locale, { weekday: "narrow" });
         const aujourdhui = p.jour === App.aujourdhui();
         return App.el("div", { class: "barre-col" + (aujourdhui ? " auj" : ""), title: App.etiquetteDate(p.jour) + " : " + p.valeur },
           App.el("span", { class: "barre-valeur" }, p.valeur ? String(p.valeur) : ""),
