@@ -21,6 +21,7 @@ import json
 import os
 import secrets
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -119,10 +120,20 @@ MOTS_DE_PASSE_COURANTS = {
 }
 
 
+# Au plus 4 hachages en même temps (~64 Mo chacun) : sans cela, quelques dizaines de connexions simultanées
+# pourraient épuiser la mémoire d'un petit serveur.
+_places_hachage = threading.BoundedSemaphore(4)
+
+
 def hacher(mot_de_passe: str, sel: bytes, reglage: str = PARAMETRES_ACTUELS) -> bytes:
     p = PARAMETRES_SCRYPT[reglage]
-    return hashlib.scrypt(mot_de_passe.encode("utf-8"), salt=sel, n=p["n"], r=p["r"], p=p["p"], dklen=32,
-                          maxmem=256 * 1024 * 1024)
+    if not _places_hachage.acquire(timeout=10):
+        raise HTTPException(503, "Serveur occupé, réessaie dans un instant")
+    try:
+        return hashlib.scrypt(mot_de_passe.encode("utf-8"), salt=sel, n=p["n"], r=p["r"], p=p["p"], dklen=32,
+                              maxmem=256 * 1024 * 1024)
+    finally:
+        _places_hachage.release()
 
 
 def hacher_jeton(jeton: str) -> str:
@@ -148,8 +159,22 @@ def creer_session(base: sqlite3.Connection, user_id: int) -> str:
 _essais: Dict[str, list] = {}
 
 
+def ip_client(requete: Request) -> str:
+    """Adresse du visiteur. Derrière un proxy (MES_BLOCS_PROXY=1) on lit la DERNIÈRE adresse de X-Forwarded-For :
+    c'est celle que le proxy de l'hébergeur a ajoutée lui-même. Les adresses plus à gauche peuvent être inventées par
+    l'attaquant, on ne les croit donc jamais."""
+    if os.environ.get("MES_BLOCS_PROXY"):
+        morceaux = [m.strip() for m in requete.headers.get("x-forwarded-for", "").split(",") if m.strip()]
+        if morceaux:
+            return morceaux[-1][:64]
+    return requete.client.host if requete.client else "?"
+
+
 def limiter(cle: str, maximum: int, fenetre: int) -> None:
     maintenant = time.time()
+    if len(_essais) > 5000:   # ménage : sans cela le dictionnaire grossirait à l'infini (la plus longue fenêtre est 1 h)
+        for k in [k for k, v in _essais.items() if not v or maintenant - v[-1] > 3600]:
+            del _essais[k]
     liste = [t for t in _essais.get(cle, []) if maintenant - t < fenetre]
     if len(liste) >= maximum:
         raise HTTPException(429, "Trop d'essais. Réessaie dans quelques minutes.")
@@ -286,7 +311,9 @@ async def entetes_securite(request: Request, appel):
     h["X-Frame-Options"] = "DENY"
     h["Referrer-Policy"] = "no-referrer"
     h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()"
-    if request.url.scheme == "https":   # avec --proxy-headers, le schéma vient du proxy de l'hébergeur
+    en_https = request.url.scheme == "https" or (
+        os.environ.get("MES_BLOCS_PROXY") and request.headers.get("x-forwarded-proto", "").split(",")[-1].strip() == "https")
+    if en_https:   # derrière le proxy de l'hébergeur, le schéma vient de X-Forwarded-Proto
         h["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     chemin = request.url.path
     if chemin.startswith("/api"):
@@ -318,7 +345,7 @@ def sante():
 
 @app.post("/api/inscription")
 def inscription(identifiants: Identifiants, requete: Request):
-    ip = requete.client.host if requete.client else "?"
+    ip = ip_client(requete)
     limiter("inscription:" + ip, maximum=10, fenetre=3600)
     verifier_mot_de_passe(identifiants)
     sel = secrets.token_bytes(16)
@@ -338,8 +365,9 @@ def inscription(identifiants: Identifiants, requete: Request):
 
 @app.post("/api/connexion")
 def connexion_utilisateur(identifiants: Identifiants, requete: Request):
-    ip = requete.client.host if requete.client else "?"
+    ip = ip_client(requete)
     limiter("connexion:" + ip + ":" + identifiants.nom.lower(), maximum=8, fenetre=600)
+    limiter("connexion-nom:" + identifiants.nom.lower(), maximum=30, fenetre=600)   # même si l'adresse change à chaque essai
     with connexion() as base:
         ligne = base.execute("SELECT id, nom, sel, hash, reglage FROM utilisateurs WHERE nom = ?", (identifiants.nom,)).fetchone()
         # On calcule toujours un hachage, pour ne pas révéler si le nom existe
@@ -510,7 +538,7 @@ def revoquer_partage(jeton: str, utilisateur: sqlite3.Row = Depends(utilisateur_
 
 @app.get("/p/{jeton}", include_in_schema=False)
 def voir_page_partagee(jeton: str, requete: Request):
-    ip = requete.client.host if requete.client else "?"
+    ip = ip_client(requete)
     limiter("partage:" + ip, maximum=120, fenetre=60)
     entetes = {
         "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'",
@@ -536,7 +564,7 @@ def _jeton_de(authorization: Optional[str]) -> str:
 @app.post("/api/recuperation")
 def recuperer_compte(demande: Recuperation, requete: Request):
     """Mot de passe oublié : le code de secours donné à l'inscription permet d'en choisir un nouveau."""
-    ip = requete.client.host if requete.client else "?"
+    ip = ip_client(requete)
     limiter("recup:" + ip, maximum=10, fenetre=3600)
     limiter("recup-nom:" + demande.nom.lower(), maximum=5, fenetre=3600)
     verifier_force(demande.nom, demande.nouveau_mot_de_passe)

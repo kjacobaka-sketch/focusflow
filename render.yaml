@@ -8,6 +8,10 @@ services:
     plan: free
     healthCheckPath: /api/sante
     envVars:
+      - key: MES_BLOCS_PROXY          # on est derrière le proxy de Render : on lit l'adresse ajoutée par lui
+        value: "1"
+      - key: MES_BLOCS_ORIGINES       # remplace par l'adresse de ton site GitHub Pages (sans / final)
+        value: https://kjacobaka-sketch.github.io
       - key: MES_BLOCS_DB
         value: /data/donnees.db
       - key: MES_BLOCS_CONTACT        # adresse affichée dans la politique de confidentialité

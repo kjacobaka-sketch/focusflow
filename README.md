@@ -1,6 +1,6 @@
 # FocusFlow
 
-![Tests](https://github.com/kjacobaka-sketch/focusflow/actions/workflows/ci.yml/badge.svg)
+![Tests](https://github.com/TON-COMPTE/focusflow/actions/workflows/ci.yml/badge.svg)
 
 Un gestionnaire de tâches par blocs, façon Notion : il marche dans le navigateur, s'installe sur un téléphone (PWA) et se synchronise entre appareils grâce à un serveur **FastAPI + SQLite**. Les tâches sont analysées en **SQL** et avec **pandas**, et le serveur envoie des **rappels push** et des **liens de partage** en lecture seule.
 
@@ -150,7 +150,7 @@ Dans le navigateur de chaque appareil (`localStorage`). Sans compte, rien ne qui
 - **Avec synchro** : il faut héberger `serveur/` quelque part en **https** (Render, Railway, Fly.io, un VPS…). Commande de démarrage : `uvicorn serveur.main:app --host 0.0.0.0 --port $PORT`.
   - La base `serveur/donnees.db` doit être sur un **disque persistant**. Sur une offre gratuite sans disque, la base peut être effacée à un redémarrage : tes appareils gardent leurs données et les renverront à la prochaine synchro.
   - Si l'appli et le serveur sont sur deux adresses différentes, saisis l'adresse du serveur dans la fenêtre Synchronisation, et limite l'accès avec la variable `MES_BLOCS_ORIGINES=https://ton-site.netlify.app`.
-  - Autres réglages : `MES_BLOCS_DB` (chemin de la base), `MES_BLOCS_VAPID_PEM` (clé des rappels push), `MES_BLOCS_CONTACT` (adresse de contact affichée dans la politique de confidentialité), `MES_BLOCS_ORIGINES`.
+  - Autres réglages : `MES_BLOCS_DB` (chemin de la base), `MES_BLOCS_VAPID_PEM` (clé des rappels push), `MES_BLOCS_CONTACT` (adresse de contact affichée dans la politique de confidentialité), `MES_BLOCS_ORIGINES`, `MES_BLOCS_PROXY=1` (à mettre derrière un proxy d'hébergeur : l'adresse du visiteur est alors lue dans X-Forwarded-For, jamais crue au-delà de la dernière entrée).
   - Un fichier `render.yaml` et un `Dockerfile` sont fournis : sur Render, « New + » → « Blueprint » → ton dépôt.
   - **Rappels push et offre gratuite** : un serveur mis en veille (Render gratuit : après 15 min d'inactivité) ne peut pas envoyer les rappels à l'heure. Pour des rappels fiables il faut un serveur toujours allumé.
 

@@ -19,6 +19,5 @@ VOLUME /data
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request as u; u.urlopen('http://localhost:8000/api/sante')" || exit 1
-# --proxy-headers : derrière le proxy de l'hébergeur (Render, etc.), on lit la vraie adresse IP du visiteur
-# (pour la limite d'essais) et le schéma https (pour HSTS). N'expose pas ce conteneur sans proxy devant.
-CMD ["sh", "-c", "python -m uvicorn serveur.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# Derrière le proxy de l'hébergeur : MES_BLOCS_PROXY=1 (voir render.yaml). On ne fait PAS confiance à tout X-Forwarded-For.
+CMD ["sh", "-c", "python -m uvicorn serveur.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

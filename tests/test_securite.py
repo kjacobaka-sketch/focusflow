@@ -1,6 +1,7 @@
 """Durcissement : hachage, mots de passe faibles, sessions, en-têtes."""
 import secrets
 import time
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 
@@ -78,3 +79,58 @@ def test_sessions_expirees_refusees(client, utilisateur):
     with main.connexion() as base:
         base.execute("UPDATE sessions SET expire = ?", (time.time() - 1,))
     assert client.get("/api/donnees", headers=utilisateur["H"]).status_code == 401
+
+
+# ---------------------------------------------------------------- audit : adresse IP, mémoire, CSP
+
+def test_ip_inventee_derriere_proxy_ne_contourne_pas_la_limite(client, monkeypatch):
+    """Un attaquant qui change X-Forwarded-For à chaque essai ne doit pas échapper à la limite par nom."""
+    monkeypatch.setenv("MES_BLOCS_PROXY", "1")
+    codes = []
+    for i in range(40):
+        r = client.post("/api/connexion", json={"nom": "cible-limite", "mot_de_passe": "Mauvais-mdp-%d" % i},
+                        headers={"X-Forwarded-For": "6.6.6.%d, 10.0.0.1" % i})
+        codes.append(r.status_code)
+    assert 429 in codes
+
+
+def test_ip_client_lit_la_derniere_adresse_du_proxy(monkeypatch):
+    from serveur import main
+
+    class Fausse:
+        headers = {"x-forwarded-for": "6.6.6.6, 203.0.113.9"}
+        client = None
+
+    monkeypatch.setenv("MES_BLOCS_PROXY", "1")
+    assert main.ip_client(Fausse()) == "203.0.113.9"
+    monkeypatch.delenv("MES_BLOCS_PROXY")
+    assert main.ip_client(Fausse()) == "?"
+
+
+def test_hachage_sature_renvoie_503(monkeypatch):
+    import threading
+    from fastapi import HTTPException
+    from serveur import main
+
+    monkeypatch.setattr(main, "_places_hachage", threading.BoundedSemaphore(0))
+    monkeypatch.setattr(threading.BoundedSemaphore, "acquire", lambda self, timeout=None: False)
+    try:
+        main.hacher("x" * 10, b"0" * 16)
+        assert False
+    except HTTPException as e:
+        assert e.status_code == 503
+
+
+def test_limiter_purge_les_anciennes_cles():
+    from serveur import main
+
+    main._essais.clear()
+    for i in range(5001):
+        main._essais["vieux:%d" % i] = [time.time() - 7200]
+    main.limiter("neuf", 5, 60)
+    assert len(main._essais) < 100
+
+
+def test_index_contient_une_csp():
+    html = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+    assert 'http-equiv="Content-Security-Policy"' in html and "script-src 'self'" in html
