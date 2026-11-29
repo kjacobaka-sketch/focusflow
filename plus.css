@@ -141,3 +141,29 @@ a.lien-page {
 .barre { transition: transform .3s ease, opacity .3s ease; }
 .barre.barre-cachee { transform: translate(-50%, 160%); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
+
+/* ---------- Accessibilité ---------- */
+
+/* Contour de focus visible et net, au clavier uniquement */
+button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible {
+  outline: 3px solid var(--accent, #5b5bd6) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent, #5b5bd6) 25%, transparent) !important;
+}
+
+/* Texte secondaire assez contrasté en thème clair (4,5:1 minimum) */
+:root[data-theme="clair"],
+:root:not([data-theme]) { --discret: #6b6b73; }
+:root[data-theme="clair"][data-palette="chaud"],
+:root:not([data-theme])[data-palette="chaud"] { --discret: #6f675c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) { --discret: #a1a1aa; }
+}
+
+/* Lien d'évitement : permet d'aller directement au contenu avec Tab */
+.aller-contenu {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--accent, #5b5bd6); color: #fff; padding: 10px 14px; border-radius: 10px; text-decoration: none;
+}
+.aller-contenu:focus { top: 12px; }
