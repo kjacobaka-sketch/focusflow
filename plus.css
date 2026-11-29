@@ -136,3 +136,8 @@ a.lien-page {
 @media (max-width: 480px) {
   .deux-colonnes { grid-template-columns: 1fr; }
 }
+
+/* Barre du bas : se masque pendant le défilement (js/barre.js) */
+.barre { transition: transform .3s ease, opacity .3s ease; }
+.barre.barre-cachee { transform: translate(-50%, 160%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
