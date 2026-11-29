@@ -239,6 +239,8 @@
           App.el("span", { class: "ligne-icone" }, "💾"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter une sauvegarde"), App.el("small", null, "Un fichier .json avec toutes tes pages"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: () => entree.click() },
           App.el("span", { class: "ligne-icone" }, "📥"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer une sauvegarde"), App.el("small", null, "Fusionner ou remplacer"))),
+        App.el("button", { type: "button", class: "ligne-action", onclick: () => { App.Feuille.fermer(); App.ImportCSV.ouvrir(); } },
+          App.el("span", { class: "ligne-icone" }, "📑"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer des tâches (CSV)"), App.el("small", null, "Depuis Excel, Todoist ou un export FocusFlow"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: exporterTaches },
           App.el("span", { class: "ligne-icone" }, "📄"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter les tâches (CSV)"), App.el("small", null, "Pour Excel ou pandas"))),
 
