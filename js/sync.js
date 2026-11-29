@@ -15,6 +15,7 @@ App.Sync = (function () {
   let encore = false;          // une nouvelle synchro est demandée pendant qu'une autre tourne
   let minuteur = null;
   let applique = false;        // vrai pendant qu'on applique des données venues du serveur
+  let echecs = 0;              // échecs successifs : sert à espacer les nouveaux essais
   let etat = { code: config.token ? "attente" : "deconnecte", message: "" };
 
   function lireConfig() {
@@ -119,7 +120,9 @@ App.Sync = (function () {
           ? App.normaliser(Object.assign({}, lu.donnees.donnees, { __sansDemo: true })) : null;
         const local = copieLocale();
         const fusion = distant ? App.fusionner(local, distant) : local;
-        if (empreinte(fusion) !== empreinte(local)) appliquer(fusion);
+        const recu = empreinte(fusion) !== empreinte(local);
+        if (recu) appliquer(fusion);
+        if (recu && config.enAttente && distant) App.Toast.afficher("Modifications d'un autre appareil fusionnées ✅");
 
         if (distant && empreinte(fusion) === empreinte(distant)) { // le serveur est déjà à jour
           config.version = lu.donnees.version;
@@ -132,11 +135,15 @@ App.Sync = (function () {
         if (envoi.statut === 401) { deconnecterLocalement("Session expirée : reconnecte-toi"); return; }
         throw new Error(messageErreur(envoi));
       }
+      config.enAttente = false; config.attenteDepuis = 0; config.dernierEnvoi = Date.now(); ecrireConfig();
+      echecs = 0;
       majEtat("ok", "Synchronisé à " + heure());
       if (manuel) App.Toast.afficher("Synchronisé ✅");
     } catch (erreur) {
       const horsLigne = erreur instanceof TypeError; // fetch échoue : pas de réseau ou serveur injoignable
       majEtat(horsLigne ? "hors-ligne" : "erreur", horsLigne ? "Serveur injoignable (hors ligne ?)" : erreur.message);
+      echecs++;
+      if (config.token && config.auto && navigator.onLine) planifier(Math.min(5 * 60000, 15000 * 2 ** Math.min(echecs - 1, 5)));
       if (manuel) App.Toast.afficher(horsLigne ? "Serveur injoignable" : erreur.message);
     } finally {
       enCours = false;
@@ -162,6 +169,7 @@ App.Sync = (function () {
   // À chaque sauvegarde locale, on synchronise 3 secondes après la dernière modification
   App.ecouteurs.push(() => {
     if (applique || !config.token) return;
+    if (!config.enAttente) { config.enAttente = true; config.attenteDepuis = Date.now(); ecrireConfig(); }
     if (!navigator.onLine) majEtat("hors-ligne", "Hors ligne : tes modifications sont gardées sur cet appareil");
     else if (!enCours) majEtat("attente", "Modifications en attente d'envoi…");
     planifier(3000);
@@ -303,10 +311,15 @@ App.Sync = (function () {
   function ouvrirConnecte() {
     const auto = App.el("input", { type: "checkbox", checked: !!config.auto, onchange: () => { config.auto = auto.checked; ecrireConfig(); if (config.auto) planifier(300); } });
     const statut = App.el("p", { class: "aide", id: "sync-statut" }, etat.message);
+    const formatHeure = (t) => new Date(t).toLocaleTimeString(App.locale, { hour: "2-digit", minute: "2-digit" });
+    const bilan = config.enAttente
+      ? "⏳ Modifications non envoyées depuis " + formatHeure(config.attenteDepuis || Date.now()) + "."
+      : "✅ Tout est envoyé" + (config.dernierEnvoi ? " (dernier envoi à " + formatHeure(config.dernierEnvoi) + ")" : "") + ".";
 
     App.Feuille.ouvrir("Synchronisation", [
       App.el("p", null, "Connecté en tant que ", App.el("strong", null, config.nom), config.url ? " sur " + config.url : " (ce serveur)"),
       statut,
+      App.el("p", { class: "aide", "data-notr": "" }, bilan),
       App.el("label", { class: "case-form" }, auto, " Synchroniser automatiquement"),
       App.el("div", { class: "actions" },
         App.el("button", { type: "button", class: "btn-primaire", onclick: () => synchroniser(true) }, "Synchroniser maintenant"),
@@ -322,6 +335,11 @@ App.Sync = (function () {
         App.el("span", { class: "ligne-droite" }, "›")),
     ]);
   }
+
+  // Fermer l'onglet alors que des modifications ne sont pas encore envoyées : on demande confirmation
+  window.addEventListener("beforeunload", (e) => {
+    if (config.token && config.enAttente) { e.preventDefault(); e.returnValue = ""; }
+  });
 
   majEtat(etat.code, "");
   if (config.token) setTimeout(() => synchroniser(false), 1200);
