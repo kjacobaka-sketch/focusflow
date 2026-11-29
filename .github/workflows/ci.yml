@@ -20,7 +20,9 @@ jobs:
         run: |
           pip install pip-audit
           pip-audit -r serveur/requirements.txt
-      - name: Tests du serveur (pytest)
+      - name: Navigateur pour les tests de l'interface
+        run: python -m playwright install --with-deps chromium
+      - name: Tests du serveur et de l'interface (pytest)
         run: python -m pytest -v
 
       - uses: actions/setup-node@v4
