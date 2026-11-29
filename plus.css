@@ -167,3 +167,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
   background: var(--accent, #5b5bd6); color: #fff; padding: 10px 14px; border-radius: 10px; text-decoration: none;
 }
 .aller-contenu:focus { top: 12px; }
+
+/* ---------- Pièces jointes (bloc « Fichier ») ---------- */
+.fichier-carte {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  border: 1px solid var(--ligne); background: var(--carte); border-radius: 12px;
+  padding: 10px 12px; margin: 6px 0;
+}
+.fichier-icone { font-size: 1.6rem; flex: none; }
+.fichier-infos { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.fichier-infos strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fichier-infos small { color: var(--discret); }
+.fichier-vide {
+  width: 100%; border: 1px dashed var(--ligne); background: transparent; color: var(--discret);
+  font: inherit; padding: 14px; border-radius: 12px; cursor: pointer;
+}
+.fichier-vide:hover { background: var(--survol); color: var(--texte); }

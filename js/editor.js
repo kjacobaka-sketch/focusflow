@@ -41,12 +41,15 @@
     if (type === "separateur") { bloc.texte = ""; bloc.html = ""; }
     if (type === "image") { bloc.src = bloc.src || ""; bloc.html = ""; }
     else delete bloc.src;
+    if (type === "fichier") { bloc.src = bloc.src || ""; bloc.html = ""; bloc.fichierNom = bloc.fichierNom || ""; bloc.fichierType = bloc.fichierType || ""; bloc.fichierTaille = bloc.fichierTaille || 0; }
+    else { delete bloc.fichierNom; delete bloc.fichierType; delete bloc.fichierTaille; }
     if (type !== "tache") delete bloc.encours;
   }
 
   // Un bloc image sans photo ouvre aussitôt le sélecteur de fichier
   function apresType(bloc) {
     if (bloc.type === "image" && !bloc.src) setTimeout(() => App.choisirImage(bloc.id), 60);
+    if (bloc.type === "fichier" && !bloc.src) setTimeout(() => App.choisirFichier(bloc.id), 60);
   }
 
   // Insère après un bloc (et après ses blocs cachés s'il est replié)
@@ -179,6 +182,12 @@
       const corps = document.createElement("div");
       corps.className = "corps";
       corps.append(creerFigure(bloc), creerZone(bloc, ligne));
+      contenu.append(corps);
+    } else if (bloc.type === "fichier") {
+      // Une carte (nom, taille, ouvrir, télécharger), puis sa légende
+      const corps = document.createElement("div");
+      corps.className = "corps";
+      corps.append(App.creerCarteFichier(bloc), creerZone(bloc, ligne));
       contenu.append(corps);
     } else {
       // Le texte, puis (pour les tâches) la date et les tags en dessous

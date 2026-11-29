@@ -32,6 +32,7 @@ App.TYPES = {
   numerotee: { nom: "Liste numérotée", icone: "1.", aide: "Une liste ordonnée", cles: ["liste", "numero", "numerotee", "number"], placeholder: "Élément numéroté" },
   citation: { nom: "Citation", icone: "❝", aide: "Pour mettre une idée en avant", cles: ["citation", "quote"], placeholder: "Citation…" },
   image: { nom: "Image", icone: "🖼", aide: "Une photo ou une capture d'écran", cles: ["image", "photo", "img", "capture"], placeholder: "Ajouter une légende…" },
+  fichier: { nom: "Fichier", icone: "📎", aide: "Un PDF ou un document (5 Mo max)", cles: ["fichier", "pdf", "piece", "jointe", "document", "attachment", "file"], placeholder: "Légende du fichier…" },
   separateur: { nom: "Séparateur", icone: "—", aide: "Une ligne de séparation", cles: ["separateur", "ligne", "divider", "hr"], placeholder: "" },
 };
 
@@ -114,6 +115,7 @@ App.nouveauBloc = function (type, texte) {
   };
   if (bloc.type === "tache") { bloc.fait = false; bloc.encours = false; bloc.priorite = ""; }
   if (bloc.type === "image") bloc.src = "";
+  if (bloc.type === "fichier") { bloc.src = ""; bloc.fichierNom = ""; bloc.fichierType = ""; bloc.fichierTaille = 0; }
   return bloc;
 };
 
@@ -190,7 +192,14 @@ function normBloc(bloc) {
     const okData = typeof bloc.src === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(bloc.src);
     const okIdb = typeof bloc.src === "string" && /^idb:[A-Za-z0-9_-]+$/.test(bloc.src);
     bloc.src = (okData || okIdb) ? bloc.src : "";
-  } else delete bloc.src;
+  } else if (bloc.type === "fichier") {
+    // Fichier : référence IndexedDB (« idb:… ») ou donnée base64 d'un fichier (PDF, texte, image…)
+    const okFichier = typeof bloc.src === "string" && (/^idb:[A-Za-z0-9_-]+$/.test(bloc.src) || /^data:(application|image|text)\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/.test(bloc.src));
+    bloc.src = okFichier ? bloc.src : "";
+    bloc.fichierNom = typeof bloc.fichierNom === "string" ? bloc.fichierNom.slice(0, 200) : "";
+    bloc.fichierType = typeof bloc.fichierType === "string" && /^[a-z0-9.+\/-]{1,100}$/i.test(bloc.fichierType) ? bloc.fichierType : "";
+    bloc.fichierTaille = Math.max(0, Math.min(Number(bloc.fichierTaille) || 0, 20 * 1024 * 1024));
+  } else { delete bloc.src; delete bloc.fichierNom; delete bloc.fichierType; delete bloc.fichierTaille; }
   bloc.echeance = /^\d{4}-\d{2}-\d{2}$/.test(bloc.echeance) ? bloc.echeance : "";
   bloc.heure = /^\d{2}:\d{2}$/.test(bloc.heure) ? bloc.heure : "";
   bloc.tags = Array.isArray(bloc.tags) ? [...new Set(bloc.tags.map(App.nettoyerTag).filter(Boolean))].slice(0, 8) : [];
@@ -509,7 +518,7 @@ App.ImagesDB = (function () {
     if (!etat) return false;
     let modifie = false;
     for (const b of listerBlocsEtat(etat)) {
-      if (b && b.type === "image" && typeof b.src === "string" && b.src.startsWith("data:image/")) {
+      if (b && ((b.type === "image" && typeof b.src === "string" && b.src.startsWith("data:image/")) || (b.type === "fichier" && typeof b.src === "string" && /^data:(application|image|text)\//.test(b.src)))) {
         const ref = await enregistrer(b.src);
         if (ref !== b.src) {
           b.src = ref;
@@ -535,7 +544,7 @@ App.ImagesDB = (function () {
     if (!db || !App.etat || !Array.isArray(App.etat.pages) || App.etat.pages.length === 0) return;
     const actives = new Set();
     listerBlocsEtat(App.etat).forEach((b) => {
-      if (b && b.type === "image" && estRef(b.src)) actives.add(b.src);
+      if (b && (b.type === "image" || b.type === "fichier") && estRef(b.src)) actives.add(b.src);
     });
     await new Promise((resolve) => {
       try {

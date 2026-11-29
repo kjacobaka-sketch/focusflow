@@ -6,7 +6,7 @@
    pour que le téléphone récupère la nouvelle version.
    ===================================================== */
 
-const VERSION = "v16";
+const VERSION = "v17";
 const CACHE = "focusflow-" + VERSION;
 
 const FICHIERS = [
@@ -40,6 +40,7 @@ const FICHIERS = [
   "js/palette.js",
   "js/barre.js",
   "js/importcsv.js",
+  "js/fichiers.js",
   "js/modeles.js",
   "js/vuesplus.js",
   "js/images.js",

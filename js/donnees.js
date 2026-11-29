@@ -9,7 +9,7 @@
   const pluriel = (n, mot) => n + " " + mot + (n > 1 ? "s" : "");
 
   function resoudreBlocsImages(blocs) {
-    return (blocs || []).map((b) => (b && b.type === "image" && App.ImagesDB && App.ImagesDB.estRef(b.src)
+    return (blocs || []).map((b) => (b && (b.type === "image" || b.type === "fichier") && App.ImagesDB && App.ImagesDB.estRef(b.src)
       ? Object.assign({}, b, { src: App.ImagesDB.obtenirSync(b.src) })
       : b));
   }
