@@ -6,7 +6,7 @@
    pour que le téléphone récupère la nouvelle version.
    ===================================================== */
 
-const VERSION = "v12";
+const VERSION = "v13";
 const CACHE = "focusflow-" + VERSION;
 
 const FICHIERS = [
@@ -16,6 +16,7 @@ const FICHIERS = [
   "blocs.css",
   "extras.css",
   "design.css",
+  "plus.css",
   "app.js",
   "js/i18n.js",
   "js/traductions.js",
@@ -27,11 +28,16 @@ const FICHIERS = [
   "js/menus.js",
   "js/taches.js",
   "js/vues.js",
+  "js/filtres.js",
+  "js/objectif.js",
   "js/donnees.js",
   "js/focus.js",
   "js/pages.js",
   "js/menupage.js",
+  "js/liens.js",
+  "js/versions.js",
   "js/recherche.js",
+  "js/palette.js",
   "js/modeles.js",
   "js/vuesplus.js",
   "js/images.js",

@@ -14,6 +14,12 @@ App.ANCIENNE_CLE = "gestionnaire-blocs-v1";
 App.COULEURS_PAGE = ["violet", "bleu", "vert", "orange", "rose", "turquoise"];
 App.COULEURS_BLOC = ["jaune", "vert", "bleu", "rose", "violet"];
 App.ICONES = ["📝", "📚", "💡", "🎯", "🏠", "💼", "🎓", "🛒", "🎮", "🚀"];
+// Priorités des tâches (du plus important au moins important)
+App.PRIORITES = {
+  haute: { nom: "Haute", icone: "🔴", rang: 0 },
+  moyenne: { nom: "Moyenne", icone: "🟠", rang: 1 },
+  basse: { nom: "Basse", icone: "🔵", rang: 2 },
+};
 App.REPETITIONS = { "": "Jamais", jour: "Chaque jour", semaine: "Chaque semaine", mois: "Chaque mois" };
 
 // Tous les types de blocs disponibles (menu "/" et menu du bloc)
@@ -60,6 +66,15 @@ App.assainir = function (html) {
         if (!balise) { copier(n, destination); return; }
         const el = document.createElement(balise);
         if (balise === "a") {
+          // Lien vers une autre page de l'appli : pas d'adresse web, seulement l'identifiant de la page
+          const cible = n.getAttribute("data-page") || "";
+          if ((n.getAttribute("class") || "").split(/\s+/).includes("lien-page") && /^[A-Za-z0-9_-]{1,40}$/.test(cible)) {
+            el.setAttribute("class", "lien-page");
+            el.setAttribute("data-page", cible);
+            copier(n, el);
+            destination.append(el);
+            return;
+          }
           const lien = n.getAttribute("href") || "";
           if (!/^(https?:|mailto:)/i.test(lien)) { copier(n, destination); return; }
           el.setAttribute("href", lien);
@@ -97,7 +112,7 @@ App.nouveauBloc = function (type, texte) {
     echeance: "", heure: "", tags: [], repete: "", replie: false, rappele: "",
     creeLe: Date.now(), faitLe: 0,
   };
-  if (bloc.type === "tache") { bloc.fait = false; bloc.encours = false; }
+  if (bloc.type === "tache") { bloc.fait = false; bloc.encours = false; bloc.priorite = ""; }
   if (bloc.type === "image") bloc.src = "";
   return bloc;
 };
@@ -166,7 +181,8 @@ function normBloc(bloc) {
   if (bloc.type === "tache") {
     bloc.fait = !!bloc.fait;
     bloc.encours = !bloc.fait && bloc.encours === true;     // statut « en cours » (vue Tableau)
-  } else { delete bloc.fait; delete bloc.encours; }
+    bloc.priorite = Object.prototype.hasOwnProperty.call(App.PRIORITES, bloc.priorite) ? bloc.priorite : "";
+  } else { delete bloc.fait; delete bloc.encours; delete bloc.priorite; }
   bloc.creeLe = Number(bloc.creeLe) > 0 ? Number(bloc.creeLe) : 0;
   bloc.faitLe = bloc.fait && Number(bloc.faitLe) > 0 ? Number(bloc.faitLe) : 0;
   if (bloc.type === "image") {
@@ -243,6 +259,19 @@ App.normaliser = function (etat) {
   if (!["systeme", "arrondie", "serif", "mono"].includes(reglages.police)) reglages.police = "systeme";
   reglages.compact = reglages.compact === true;
   reglages.animations = reglages.animations !== false;
+  // filtres enregistrés (js/filtres.js) et objectif de la semaine (js/objectif.js)
+  reglages.filtres = (Array.isArray(reglages.filtres) ? reglages.filtres : [])
+    .filter((f) => f && typeof f === "object" && typeof f.id === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(f.id) && typeof f.nom === "string" && f.nom.trim())
+    .slice(0, 20)
+    .map((f) => ({
+      id: f.id, nom: f.nom.trim().slice(0, 40),
+      prio: Object.prototype.hasOwnProperty.call(App.PRIORITES, f.prio) ? f.prio : "",
+      tag: typeof f.tag === "string" ? App.nettoyerTag(f.tag) : "",
+      statut: ["nonfait", "afaire", "encours", "fait"].includes(f.statut) ? f.statut : "",
+      echeance: ["retard", "aujourdhui", "semaine", "avenir", "avecdate", "sansdate"].includes(f.echeance) ? f.echeance : "",
+    }));
+  reglages.objectifSemaine = Number.isInteger(reglages.objectifSemaine) && reglages.objectifSemaine >= 0 && reglages.objectifSemaine <= 99 ? reglages.objectifSemaine : 10;
+  reglages.objectifFete = typeof reglages.objectifFete === "string" && /^\d{4}-\d{2}-\d{2}$/.test(reglages.objectifFete) ? reglages.objectifFete : "";
 
   if (pages.length === 0) {
     if (etat.__sansDemo) return { pages: [], courante: "", theme: "auto", corbeille, supprimees, stats, reglages };

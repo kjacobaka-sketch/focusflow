@@ -206,6 +206,7 @@ App.MenuPage = (function () {
           App.basculerFavori();
           ouvrir();
         }),
+        ligne("🕘", "Historique des versions", "Revenir à une version précédente de la page", () => App.Versions.ouvrir(page)),
         ligne("⧉", "Dupliquer la page", "Crée une copie avec tous les blocs", () => dupliquerPage(page))),
 
       section("Partager",

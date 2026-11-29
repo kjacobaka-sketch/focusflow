@@ -36,6 +36,8 @@
     bloc.type = type;
     if (type === "tache") bloc.fait = !!bloc.fait;
     else delete bloc.fait;
+    if (type === "tache") bloc.priorite = bloc.priorite || "";
+    else delete bloc.priorite;
     if (type === "separateur") { bloc.texte = ""; bloc.html = ""; }
     if (type === "image") { bloc.src = bloc.src || ""; bloc.html = ""; }
     else delete bloc.src;
@@ -256,6 +258,7 @@
     zone.dataset.placeholder = App.TYPES[bloc.type].placeholder;
     if (bloc.html) zone.innerHTML = bloc.html; // déjà nettoyé par App.assainir
     else zone.textContent = bloc.texte;        // textContent : jamais de HTML injecté
+    if (App.decorerLiens) App.decorerLiens(zone);
 
     zone.addEventListener("focus", () => { dernierId = bloc.id; ligne.classList.add("actif"); });
     zone.addEventListener("blur", () => ligne.classList.remove("actif"));
@@ -264,6 +267,11 @@
     zone.addEventListener("pointerdown", () => { zone._etaitActif = document.activeElement === zone; });
     zone.addEventListener("click", (e) => {
       const lien = e.target.closest && e.target.closest("a");
+      if (lien && lien.classList.contains("lien-page")) {   // lien vers une autre page : on y va
+        e.preventDefault();
+        App.ouvrirPageLiee(lien.dataset.page);
+        return;
+      }
       if (lien && (!zone._etaitActif || e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         window.open(lien.href, "_blank", "noopener,noreferrer");
@@ -302,6 +310,15 @@
         App.MenuTypes.fermer();
       }
 
+      // « [[ » : liste des pages pour insérer un lien
+      const saisie = zone.textContent.slice(0, positionCurseur(zone).debut);
+      const crochets = /\[\[([^\[\]\n]{0,40})$/.exec(saisie);
+      if (crochets && bloc.type !== "separateur" && bloc.type !== "image") {
+        App.MenuPages.ouvrir(crochets[1], (page) => insererLienPage(bloc, zone, crochets[0].length, page));
+      } else if (App.MenuPages.ouvert()) {
+        App.MenuPages.fermer();
+      }
+
       App.sauver();
     });
 
@@ -329,6 +346,34 @@
     });
 
     return zone;
+  }
+
+
+  // Remplace « [[texte » (déjà tapé, `longueur` caractères avant le curseur) par un lien vers `page`
+  function insererLienPage(bloc, zone, longueur, page) {
+    const fin = positionCurseur(zone).debut;
+    const plage = placerCurseur(zone, fin - longueur);
+    const finPlage = placerCurseur(zone, fin);
+    plage.setEnd(finPlage.startContainer, finPlage.startOffset);
+    plage.deleteContents();
+    const lien = document.createElement("a");
+    lien.className = "lien-page";
+    lien.dataset.page = page.id;
+    lien.textContent = page.titre || App.tr("Sans titre");
+    lien.contentEditable = "false";
+    const espace = document.createTextNode("\u00a0");
+    plage.insertNode(espace);
+    plage.insertNode(lien);
+    const apres = document.createRange();
+    apres.setStart(espace, 1);
+    apres.collapse(true);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(apres);
+    bloc.texte = lire(zone);
+    bloc.html = App.assainir(zone.innerHTML);
+    App.sauver();
+    if (App.afficherLiensRetour) App.afficherLiensRetour();
   }
 
 
@@ -408,6 +453,14 @@
 
   function gererTouche(e, bloc, zone) {
     const menu = App.MenuTypes;
+
+    // Navigation dans la liste des pages (« [[ »)
+    if (App.MenuPages.ouvert()) {
+      if (e.key === "ArrowDown") { e.preventDefault(); App.MenuPages.bouger(1); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); App.MenuPages.bouger(-1); return; }
+      if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); App.MenuPages.valider(); return; }
+      if (e.key === "Escape") { e.preventDefault(); App.MenuPages.fermer(); return; }
+    }
 
     // Navigation dans le menu "/"
     if (menu.ouvert() && menu.origine() === "slash") {

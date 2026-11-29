@@ -165,6 +165,7 @@ App.MenuBloc = (function () {
         App.MenuTypes.ouvrir(ancre, "", (type) => App.convertir(id, type), "convertir");
       }),
       bloc.type === "tache" ? item("📅", "Date, rappel, tags…", () => App.ouvrirDetails(id)) : "",
+      bloc.type === "tache" ? item(bloc.priorite ? App.PRIORITES[bloc.priorite].icone : "🚩", "Priorité", () => App.prioriteSuivante(id)) : "",
       bloc.type === "image" ? item("🖼", bloc.src ? "Changer l'image" : "Choisir une image", () => App.choisirImage(id)) : "",
       bloc.type === "image" && bloc.src ? item("⬇️", "Télécharger l'image", () => App.telechargerImageBloc(bloc)) : "",
       aEnfants ? item("▾", bloc.replie ? "Déplier" : "Replier", () => App.basculerRepli(id)) : "",

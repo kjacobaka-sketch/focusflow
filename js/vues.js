@@ -22,18 +22,22 @@ App.Vues = (function () {
     let liste = App.toutesLesTaches();
     if (v.type === "tag") {
       liste = liste.filter(({ bloc }) => bloc.tags.includes(v.tag));
+    } else if (v.type === "filtre") {
+      const f = App.Filtres.trouver(v.id);
+      liste = f ? liste.filter(App.Filtres.test(f)) : [];
     } else if (v.type === "aujourdhui") {
       liste = liste.filter(({ bloc }) => App.statutDate(bloc) === "aujourdhui");
     } else {
       liste = liste.filter(({ bloc }) => App.statutDate(bloc) === v.type);
     }
-    // Les tâches faites à la fin, puis par date
+    // Les tâches faites à la fin, puis les plus prioritaires, puis par date
+    const rang = (b) => (b.priorite ? App.PRIORITES[b.priorite].rang : 9);
     return liste.sort((a, b) =>
-      (a.bloc.fait - b.bloc.fait) || (a.bloc.echeance || "9999").localeCompare(b.bloc.echeance || "9999"));
+      (a.bloc.fait - b.bloc.fait) || (rang(a.bloc) - rang(b.bloc)) || (a.bloc.echeance || "9999").localeCompare(b.bloc.echeance || "9999"));
   }
 
   const compter = (v) => filtrer(v).filter(({ bloc }) => !bloc.fait).length;
-  const memeVue = (a, b) => a && b && a.type === b.type && a.tag === b.tag;
+  const memeVue = (a, b) => a && b && a.type === b.type && a.tag === b.tag && a.id === b.id;
 
 
   /* ---------- Boutons du menu latéral ---------- */
@@ -45,7 +49,7 @@ App.Vues = (function () {
         type: "button",
         class: "vue-item" + (memeVue(vue, v) ? " actif" : "") + (v.type === "retard" && n ? " alerte" : ""),
         onclick: () => ouvrir(v),
-      }, App.el("span", { class: "vue-icone" }, icone), App.el("span", { class: "vue-nom" }, nom), n ? App.el("span", { class: "vue-compte" }, String(n)) : null);
+      }, App.el("span", { class: "vue-icone" }, icone), App.el("span", Object.assign({ class: "vue-nom" }, v.type === "filtre" || v.type === "tag" ? { "data-notr": "" } : {}), nom), n ? App.el("span", { class: "vue-compte" }, String(n)) : null);
     };
 
     const tags = Object.keys(App.tousLesTags()).sort();
@@ -55,7 +59,11 @@ App.Vues = (function () {
       un({ type: "avenir" }, "🗓", "À venir"),
       un({ type: "tableau" }, "▦", "Tableau"),
       un({ type: "calendrier" }, "🗓️", "Calendrier"),
-      ...tags.map((t) => un({ type: "tag", tag: t }, "#", t))
+      ...tags.map((t) => un({ type: "tag", tag: t }, "#", t)),
+      App.el("p", { class: "section-titre sous-section" }, "Mes filtres"),
+      ...App.Filtres.liste().map((f) => un({ type: "filtre", id: f.id }, "🔎", f.nom)),
+      App.el("button", { type: "button", class: "vue-item ajouter-filtre", onclick: () => App.Filtres.ouvrirEditeur() },
+        App.el("span", { class: "vue-icone" }, "＋"), App.el("span", { class: "vue-nom" }, "Nouveau filtre"))
     );
   }
 
@@ -86,6 +94,7 @@ App.Vues = (function () {
 
       const meta = App.el("div", { class: "meta" },
         App.el("span", { class: "chip page-chip" }, page.icone + " " + (page.titre || "Sans titre")),
+        bloc.priorite && !bloc.fait ? App.el("span", { class: "chip prio prio-" + bloc.priorite }, App.PRIORITES[bloc.priorite].icone + " " + App.PRIORITES[bloc.priorite].nom) : null,
         bloc.echeance ? App.el("span", { class: "chip date " + App.statutDate(bloc) }, "📅 " + App.etiquetteDate(bloc.echeance, bloc.heure) + (bloc.repete ? " 🔁" : "")) : null,
         bloc.tags.map((t) => App.el("button", { type: "button", class: "chip tag", onclick: () => ouvrir({ type: "tag", tag: t }) }, "#" + t)));
 
@@ -114,7 +123,9 @@ App.Vues = (function () {
       zone.replaceChildren(...entete(r.icone, r.nom, r.sousTitre), r.contenu);
       return;
     }
-    const titre = vue.type === "tag" ? { icone: "🏷", nom: "#" + vue.tag } : TITRES[vue.type];
+    const f = vue.type === "filtre" ? App.Filtres.trouver(vue.id) : null;
+    if (vue.type === "filtre" && !f) { fermer(); return; }
+    const titre = vue.type === "tag" ? { icone: "🏷", nom: "#" + vue.tag } : f ? { icone: "🔎", nom: f.nom } : TITRES[vue.type];
     const liste = filtrer(vue);
     const restantes = liste.filter(({ bloc }) => !bloc.fait).length;
 
@@ -127,10 +138,15 @@ App.Vues = (function () {
         App.el("h1", { class: "titre-vue" }, titre.nom),
         App.el("p", { class: "sous-titre-vue" }, restantes
           ? restantes + " tâche" + (restantes > 1 ? "s" : "") + " à faire"
-          : (liste.length ? "Tout est fait 🎉" : "Rien ici pour le moment"))),
+          : (liste.length ? "Tout est fait 🎉" : "Rien ici pour le moment")),
+        f ? App.el("p", { class: "filtre-criteres", "data-notr": "" }, App.Filtres.description(f)) : null,
+        f ? App.el("div", { class: "filtre-actions" },
+          App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => App.Filtres.ouvrirEditeur(f) }, "✏️ Modifier"),
+          App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => App.Filtres.supprimer(f) }, "🗑 Supprimer")) : null),
       lignes.length ? App.el("div", { class: "vue-liste" }, lignes)
         : App.el("p", { class: "vue-vide" },
           vue.type === "tag" ? "Aucune tâche avec ce tag."
+            : vue.type === "filtre" ? "Aucune tâche ne correspond à ce filtre."
             : "Ajoute une date limite à une tâche avec le bouton 📅 pour la retrouver ici."));
   }
 

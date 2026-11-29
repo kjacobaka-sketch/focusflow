@@ -172,6 +172,7 @@
     App.afficherBlocs(null);
     App.majProgres(false);
     App.afficherPages();
+    if (App.afficherLiensRetour) App.afficherLiensRetour();
     fermerLateral();
     window.scrollTo(0, 0);
 

@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="blocs.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="plus.css">
 </head>
 <body data-couleur="violet">
 
@@ -53,6 +54,8 @@
 
       <button type="button" id="nouvelle-page" class="btn-nouvelle">＋ Nouvelle page</button>
 
+      <div id="objectif" class="objectif" hidden></div>
+
       <div class="lateral-pied">
         <button type="button" id="btn-parametres" class="btn-doux btn-param" data-action="parametres">⚙️ Paramètres <span id="etat-sync" class="point-etat" data-etat="deconnecte" title="État de la synchronisation"></span></button>
       </div>
@@ -66,6 +69,7 @@
         <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Ouvrir le menu des pages">☰</button>
         <strong>FocusFlow</strong>
         <span class="espace"></span>
+        <button type="button" class="btn-menu petit" data-action="palette" aria-label="Rechercher ou lancer une commande (Ctrl+K)">🔎</button>
         <button type="button" class="btn-menu petit" data-action="annuler" aria-label="Annuler" disabled>↶</button>
         <button type="button" class="btn-menu petit" data-action="retablir" aria-label="Rétablir" disabled>↷</button>
         <button type="button" class="btn-menu petit" data-action="parametres" aria-label="Paramètres">⚙️</button>
@@ -100,6 +104,9 @@
         <div id="blocs"></div>
 
         <button type="button" id="ajouter-fin" class="ajouter-fin">＋ Ajouter un bloc</button>
+
+        <!-- Pages qui pointent vers celle-ci (js/liens.js) -->
+        <section id="liens-retour" class="liens-retour" aria-label="Pages qui mentionnent celle-ci" hidden></section>
       </main>
 
       <!-- Vues : Aujourd'hui, En retard, À venir, tags (js/vues.js) -->
@@ -165,6 +172,11 @@
       </div>
     </form>
   </dialog>
+  <dialog id="palette" class="palette" aria-label="Palette de commandes">
+    <input id="palette-champ" class="palette-champ" type="text" placeholder="Aller à une page, une tâche, une action…" aria-label="Rechercher ou lancer une commande" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-liste">
+    <div id="palette-liste" class="palette-liste" role="listbox"></div>
+    <p class="palette-aide">↑ ↓ · Entrée · Échap</p>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/i18n.js"></script>
@@ -177,11 +189,16 @@
   <script src="js/menus.js"></script>
   <script src="js/taches.js"></script>
   <script src="js/vues.js"></script>
+  <script src="js/filtres.js"></script>
+  <script src="js/objectif.js"></script>
   <script src="js/donnees.js"></script>
   <script src="js/focus.js"></script>
   <script src="js/pages.js"></script>
   <script src="js/menupage.js"></script>
+  <script src="js/liens.js"></script>
+  <script src="js/versions.js"></script>
   <script src="js/recherche.js"></script>
+  <script src="js/palette.js"></script>
   <script src="js/modeles.js"></script>
   <script src="js/vuesplus.js"></script>
   <script src="js/images.js"></script>

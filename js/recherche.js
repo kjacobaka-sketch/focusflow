@@ -3,7 +3,7 @@
 /* =====================================================
    recherche.js : recherche dans tous les blocs de toutes les pages
    Taper dans « Rechercher » filtre les pages (par leur nom) et liste
-   aussi les blocs qui contiennent le texte. Ctrl+K (ou Cmd+K) y va directement.
+   aussi les blocs qui contiennent le texte. (Ctrl+K ouvre la palette de commandes : js/palette.js)
    ===================================================== */
 
 (function () {
@@ -65,13 +65,4 @@
   let minuteur = null;
   App.ecouteurs.push(() => { clearTimeout(minuteur); minuteur = setTimeout(chercher, 400); });
 
-  // Ctrl+K / Cmd+K : aller à la recherche
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      document.body.classList.add("menu-ouvert");
-      champ.focus();
-      champ.select();
-    }
-  });
 })();

@@ -100,6 +100,13 @@ App.creerMeta = function (bloc) {
       App.el("span", { class: "mini-barre", "aria-hidden": "true" }, App.el("i", { style: "width:" + pourcent + "%" })),
       prog.faits + "/" + prog.total));
   }
+  if (bloc.priorite && !bloc.fait) {
+    const p = App.PRIORITES[bloc.priorite];
+    pastilles.push(App.el("button", {
+      type: "button", class: "chip prio prio-" + bloc.priorite, title: "Changer la priorité",
+      onclick: () => App.ouvrirDetails(bloc.id),
+    }, p.icone + " " + p.nom));
+  }
   if (bloc.encours && !bloc.fait) pastilles.push(App.el("span", { class: "chip encours" }, "⏳ En cours"));
   if (bloc.echeance) {
     pastilles.push(App.el("button", {
@@ -129,6 +136,19 @@ function trouverBloc(id) {
   return null;
 }
 
+// Passe à la priorité suivante : aucune → haute → moyenne → basse → aucune
+App.prioriteSuivante = function (id) {
+  const trouve = trouverBloc(id);
+  if (!trouve || trouve.bloc.type !== "tache") return;
+  const ordre = ["", "haute", "moyenne", "basse"];
+  const bloc = trouve.bloc;
+  bloc.priorite = ordre[(ordre.indexOf(bloc.priorite || "") + 1) % ordre.length];
+  if (trouve.page.id === App.page().id) App.afficherBlocs(null, null, id);
+  else App.sauver();
+  const p = App.PRIORITES[bloc.priorite];
+  App.Toast.afficher(p ? "Priorité : " + p.nom.toLowerCase() + " " + p.icone : "Priorité retirée");
+};
+
 App.tousLesTags = function () {
   const compte = {};
   App.toutesLesTaches().forEach(({ bloc }) => bloc.tags.forEach((t) => { compte[t] = (compte[t] || 0) + 1; }));
@@ -144,6 +164,9 @@ App.ouvrirDetails = function (id) {
   const heure = App.el("input", { type: "time", value: bloc.heure, "aria-label": "Heure du rappel" });
   const repete = App.el("select", { "aria-label": "Répétition" },
     Object.keys(App.REPETITIONS).map((cle) => App.el("option", { value: cle, selected: cle === bloc.repete }, App.REPETITIONS[cle])));
+  const priorite = App.el("select", { "aria-label": "Priorité" },
+    App.el("option", { value: "", selected: !bloc.priorite }, "Aucune"),
+    Object.keys(App.PRIORITES).map((cle) => App.el("option", { value: cle, selected: cle === bloc.priorite }, App.PRIORITES[cle].icone + " " + App.PRIORITES[cle].nom)));
   const tags = App.el("input", {
     type: "text", value: bloc.tags.join(", "), placeholder: "cours, urgent, perso", list: "liste-tags", autocomplete: "off", "aria-label": "Tags",
   });
@@ -173,6 +196,7 @@ App.ouvrirDetails = function (id) {
     bloc.echeance = date.value || "";
     bloc.heure = date.value ? heure.value : "";
     bloc.repete = date.value ? repete.value : "";
+    bloc.priorite = Object.prototype.hasOwnProperty.call(App.PRIORITES, priorite.value) ? priorite.value : "";
     bloc.tags = [...new Set(tags.value.split(/[,;\n]/).map(App.nettoyerTag).filter(Boolean))].slice(0, 8);
     bloc.rappele = "";
     App.Feuille.fermer();
@@ -189,6 +213,7 @@ App.ouvrirDetails = function (id) {
     App.el("div", { class: "deux-colonnes" },
       App.el("div", { class: "champ-form" }, App.el("label", null, "Heure du rappel"), heure),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Répéter"), repete)),
+    App.el("div", { class: "champ-form" }, App.el("label", null, "Priorité"), priorite),
     App.el("div", { class: "champ-form" }, App.el("label", null, "Tags (séparés par des virgules)"), tags, suggestions),
     App.el("div", { class: "champ-form" }, etatRappels, boutonRappels),
     App.el("div", { class: "actions" },
