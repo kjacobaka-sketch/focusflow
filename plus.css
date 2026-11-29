@@ -183,3 +183,22 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
   font: inherit; padding: 14px; border-radius: 12px; cursor: pointer;
 }
 .fichier-vide:hover { background: var(--survol); color: var(--texte); }
+
+/* ---------- Tableaux (bloc « Tableau ») ---------- */
+.tableau-defilement { overflow-x: auto; border: 1px solid var(--ligne); border-radius: 12px; background: var(--carte); margin: 6px 0; }
+.tableau { border-collapse: collapse; width: 100%; min-width: 360px; font-size: .95rem; }
+.tableau th, .tableau td { border-bottom: 1px solid var(--ligne); padding: 4px 6px; text-align: left; vertical-align: middle; }
+.tableau th { background: var(--lateral); font-weight: 600; min-width: 140px; }
+.tableau th > * { margin: 2px 0; }
+.tableau-tri { border: 0; background: transparent; color: var(--texte); font: inherit; font-weight: 600; padding: 4px 2px; cursor: pointer; }
+.tableau-nom, .tableau-cellule {
+  width: 100%; box-sizing: border-box; border: 1px solid transparent; background: transparent;
+  color: var(--texte); font: inherit; padding: 6px 8px; border-radius: 8px;
+}
+.tableau-nom:hover, .tableau-cellule:hover { border-color: var(--ligne); }
+.tableau-nom:focus, .tableau-cellule:focus { border-color: var(--accent, #5b5bd6); background: var(--fond); outline: none; }
+.tableau-type { font: inherit; font-size: .8rem; border: 1px solid var(--ligne); border-radius: 6px; background: var(--fond); color: var(--texte); padding: 2px 4px; }
+.tableau-supprimer { border: 0; background: transparent; color: var(--discret); font-size: 1.1rem; cursor: pointer; border-radius: 6px; padding: 2px 6px; }
+.tableau-supprimer:hover { color: var(--danger, #d64545); background: var(--survol); }
+.tableau-barre { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.tableau-barre button:disabled { opacity: .5; cursor: not-allowed; }

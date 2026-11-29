@@ -43,6 +43,8 @@
     else delete bloc.src;
     if (type === "fichier") { bloc.src = bloc.src || ""; bloc.html = ""; bloc.fichierNom = bloc.fichierNom || ""; bloc.fichierType = bloc.fichierType || ""; bloc.fichierTaille = bloc.fichierTaille || 0; }
     else { delete bloc.fichierNom; delete bloc.fichierType; delete bloc.fichierTaille; }
+    if (type === "tableau") { bloc.colonnes = bloc.colonnes || App.colonnesParDefaut(); bloc.lignes = bloc.lignes || []; bloc.html = ""; }
+    else { delete bloc.colonnes; delete bloc.lignes; }
     if (type !== "tache") delete bloc.encours;
   }
 
@@ -182,6 +184,12 @@
       const corps = document.createElement("div");
       corps.className = "corps";
       corps.append(creerFigure(bloc), creerZone(bloc, ligne));
+      contenu.append(corps);
+    } else if (bloc.type === "tableau") {
+      // Un tableau : ses lignes et colonnes sont éditables directement
+      const corps = document.createElement("div");
+      corps.className = "corps";
+      corps.append(App.creerTableau(bloc));
       contenu.append(corps);
     } else if (bloc.type === "fichier") {
       // Une carte (nom, taille, ouvrir, télécharger), puis sa légende

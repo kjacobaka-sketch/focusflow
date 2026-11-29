@@ -32,6 +32,7 @@ App.TYPES = {
   numerotee: { nom: "Liste numérotée", icone: "1.", aide: "Une liste ordonnée", cles: ["liste", "numero", "numerotee", "number"], placeholder: "Élément numéroté" },
   citation: { nom: "Citation", icone: "❝", aide: "Pour mettre une idée en avant", cles: ["citation", "quote"], placeholder: "Citation…" },
   image: { nom: "Image", icone: "🖼", aide: "Une photo ou une capture d'écran", cles: ["image", "photo", "img", "capture"], placeholder: "Ajouter une légende…" },
+  tableau: { nom: "Tableau", icone: "▦", aide: "Des lignes et des colonnes, pour suivre une liste", cles: ["tableau", "table", "base", "tabulaire", "grille"], placeholder: "" },
   fichier: { nom: "Fichier", icone: "📎", aide: "Un PDF ou un document (5 Mo max)", cles: ["fichier", "pdf", "piece", "jointe", "document", "attachment", "file"], placeholder: "Légende du fichier…" },
   separateur: { nom: "Séparateur", icone: "—", aide: "Une ligne de séparation", cles: ["separateur", "ligne", "divider", "hr"], placeholder: "" },
 };
@@ -116,6 +117,7 @@ App.nouveauBloc = function (type, texte) {
   if (bloc.type === "tache") { bloc.fait = false; bloc.encours = false; bloc.priorite = ""; }
   if (bloc.type === "image") bloc.src = "";
   if (bloc.type === "fichier") { bloc.src = ""; bloc.fichierNom = ""; bloc.fichierType = ""; bloc.fichierTaille = 0; }
+  if (bloc.type === "tableau") { bloc.colonnes = App.colonnesParDefaut(); bloc.lignes = [{ id: "l0", cellules: {} }, { id: "l1", cellules: {} }]; }
   return bloc;
 };
 
@@ -200,6 +202,24 @@ function normBloc(bloc) {
     bloc.fichierType = typeof bloc.fichierType === "string" && /^[a-z0-9.+\/-]{1,100}$/i.test(bloc.fichierType) ? bloc.fichierType : "";
     bloc.fichierTaille = Math.max(0, Math.min(Number(bloc.fichierTaille) || 0, 20 * 1024 * 1024));
   } else { delete bloc.src; delete bloc.fichierNom; delete bloc.fichierType; delete bloc.fichierTaille; }
+  if (bloc.type === "tableau") {
+    // Tableau : colonnes (texte, nombre, date) et lignes ; tailles limitées
+    const idValide = (id, repli) => (typeof id === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(id) ? id : repli);
+    const colonnes = (Array.isArray(bloc.colonnes) ? bloc.colonnes : []).slice(0, 20).map((c, i) => ({
+      id: idValide(c && c.id, "c" + i),
+      nom: c && typeof c.nom === "string" ? c.nom.slice(0, 80) : "",
+      type: c && ["texte", "nombre", "date"].includes(c.type) ? c.type : "texte",
+    }));
+    const ids = new Set(colonnes.map((c) => c.id));
+    bloc.colonnes = colonnes.length ? colonnes : App.colonnesParDefaut();
+    bloc.lignes = (Array.isArray(bloc.lignes) ? bloc.lignes : []).slice(0, 500).map((l, i) => {
+      const cellules = {};
+      if (l && l.cellules && typeof l.cellules === "object") {
+        ids.forEach((id) => { const v = l.cellules[id]; if (typeof v === "string") cellules[id] = v.slice(0, 500); });
+      }
+      return { id: idValide(l && l.id, "l" + i), cellules };
+    });
+  } else { delete bloc.colonnes; delete bloc.lignes; }
   bloc.echeance = /^\d{4}-\d{2}-\d{2}$/.test(bloc.echeance) ? bloc.echeance : "";
   bloc.heure = /^\d{2}:\d{2}$/.test(bloc.heure) ? bloc.heure : "";
   bloc.tags = Array.isArray(bloc.tags) ? [...new Set(bloc.tags.map(App.nettoyerTag).filter(Boolean))].slice(0, 8) : [];

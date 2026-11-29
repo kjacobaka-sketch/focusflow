@@ -168,6 +168,7 @@ App.MenuBloc = (function () {
       bloc.type === "tache" ? item(bloc.priorite ? App.PRIORITES[bloc.priorite].icone : "🚩", "Priorité", () => App.prioriteSuivante(id)) : "",
       bloc.type === "image" ? item("🖼", bloc.src ? "Changer l'image" : "Choisir une image", () => App.choisirImage(id)) : "",
       bloc.type === "image" && bloc.src ? item("⬇️", "Télécharger l'image", () => App.telechargerImageBloc(bloc)) : "",
+      bloc.type === "tableau" ? item("➕", "Ajouter une ligne", () => { const t = document.querySelector('[data-id="' + id + '"] .tableau-barre button'); if (t) t.click(); }) : "",
       bloc.type === "fichier" ? item("📎", bloc.src ? "Remplacer le fichier" : "Choisir un fichier", () => App.choisirFichier(id)) : "",
       bloc.type === "fichier" && bloc.src ? item("⬇️", "Télécharger le fichier", () => App.telechargerFichier(bloc)) : "",
       aEnfants ? item("▾", bloc.replie ? "Déplier" : "Replier", () => App.basculerRepli(id)) : "",
