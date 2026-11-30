@@ -50,6 +50,8 @@ App.creerTableau = function (bloc) {
 
   function entete(col) {
     const th = document.createElement("th");
+    th.scope = "col";
+    if (tri.colonne === col.id) th.setAttribute("aria-sort", tri.sens > 0 ? "ascending" : "descending");
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "tableau-tri";

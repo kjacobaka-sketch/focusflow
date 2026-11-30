@@ -12,7 +12,12 @@
   const barre = () => document.querySelector(".barre");
   const afficher = (visible) => {
     const b = barre();
-    if (b) b.classList.toggle("barre-cachee", !visible);
+    if (b) {
+      b.classList.toggle("barre-cachee", !visible);
+      // Barre cachée : elle ne reçoit plus le focus clavier ni les lecteurs d'écran
+      b.inert = !visible;
+      b.setAttribute("aria-hidden", String(!visible));
+    }
   };
 
   function surDefilement() {
