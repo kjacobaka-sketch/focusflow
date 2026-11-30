@@ -62,3 +62,33 @@ def test_export_csv(client, utilisateur, envoyer):
     assert lignes[0].startswith("page_titre;texte;fait")
     assert len(lignes) == 5
     assert any("'=SOMME(A1)" in l for l in lignes)       # une « formule » est neutralisée pour Excel
+
+
+def test_tableau_de_bord_enrichi(client, utilisateur, envoyer):
+    """Carte de chaleur, tendance par semaine et respect des échéances."""
+    envoyer({
+        "pages": [{"id": "p1", "titre": "Cours", "blocs": [
+            # mardi 3 nov. 2026 à 12 h UTC, échéance le 3 : à temps
+            tache("a", "Réviser", fait=True, echeance="2026-11-03", creeLe=ms(2026, 11, 2), faitLe=ms(2026, 11, 3)),
+            # mardi 10 nov. 2026 à 12 h UTC, échéance le 5 : en retard
+            tache("b", "Rendre le TP", fait=True, echeance="2026-11-05", creeLe=ms(2026, 11, 2), faitLe=ms(2026, 11, 10)),
+            tache("c", "Sans échéance", fait=True, creeLe=ms(2026, 11, 2), faitLe=ms(2026, 11, 10, 20)),
+        ]}],
+        "stats": {},
+    })
+    r = client.get("/api/analyse", headers=utilisateur["H"]).json()
+    # Mardi = jour 1 (lundi = 0), à 12 h UTC deux fois, puis une fois à 20 h le même mardi
+    cases = {(c["jour"], c["heure"]): c["nombre"] for c in r["carte_heures"]}
+    assert cases == {(1, 12): 2, (1, 20): 1}
+    # Deux tâches ont été terminées la semaine du 2 au 8 nov. et une autre la semaine suivante
+    semaines = {s["semaine"]: s["faites"] for s in r["par_semaine"]}
+    assert sum(semaines.values()) == 3 and len(semaines) == 2
+    # Sur les tâches avec échéance : une à temps sur deux
+    assert r["echeances"] == {"faites_avec_echeance": 2, "a_temps": 1, "taux": 50.0}
+
+
+def test_respect_echeances_vide(client, utilisateur, envoyer):
+    envoyer(DONNEES)                      # aucune tâche faite avec échéance
+    r = client.get("/api/analyse", headers=utilisateur["H"]).json()
+    assert r["echeances"]["taux"] is None
+    assert isinstance(r["carte_heures"], list) and isinstance(r["par_semaine"], list)

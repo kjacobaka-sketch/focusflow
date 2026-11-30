@@ -202,3 +202,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
 .tableau-supprimer:hover { color: var(--danger, #d64545); background: var(--survol); }
 .tableau-barre { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .tableau-barre button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Tableau de bord : carte de chaleur heure × jour ---------- */
+.carte-defilement { overflow-x: auto; padding-bottom: 4px; }
+.carte-heures { border-collapse: separate; border-spacing: 2px; font-size: .7rem; }
+.carte-heures th { font-weight: 500; color: var(--discret); text-align: center; min-width: 16px; padding: 0 2px; }
+.carte-heures th[scope="row"] { text-align: left; min-width: 30px; }
+.carte-case {
+  width: 16px; height: 16px; min-width: 16px; border-radius: 4px; padding: 0;
+  background: color-mix(in srgb, var(--accent, #5b5bd6) calc(var(--niveau, 0) * 100%), var(--ligne, #ddd));
+}

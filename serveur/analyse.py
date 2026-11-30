@@ -129,6 +129,30 @@ def resume(base: sqlite3.Connection, user_id: int, aujourdhui: str = "") -> Dict
 
     serie = _lignes(base, """
         SELECT jour FROM jours WHERE user_id = ? AND faits > 0 ORDER BY jour DESC""", u)
+
+    # Carte de chaleur : jour de la semaine (0 = lundi) × heure de la journée (UTC)
+    carte = _lignes(base, """
+        SELECT CAST(strftime('%w', fait_le / 1000, 'unixepoch') AS INTEGER) AS jour_semaine,
+               CAST(strftime('%H', fait_le / 1000, 'unixepoch') AS INTEGER) AS heure_fin,
+               COUNT(*) AS nombre
+        FROM taches WHERE user_id = ? AND fait = 1 AND fait_le IS NOT NULL GROUP BY jour_semaine, heure_fin""", u)
+    # Alias distincts des colonnes de la table (« heure » existe déjà : c'est l'heure d'échéance)
+    carte_heures = [{"jour": (c["jour_semaine"] + 6) % 7, "heure": c["heure_fin"], "nombre": c["nombre"]} for c in carte]
+
+    # Tendance : tâches terminées par semaine ISO (année-semaine), les 12 dernières semaines
+    par_semaine = _lignes(base, """
+        SELECT strftime('%Y-%W', fait_le / 1000, 'unixepoch') AS semaine, COUNT(*) AS faites
+        FROM taches WHERE user_id = ? AND fait = 1 AND fait_le IS NOT NULL
+        GROUP BY semaine ORDER BY semaine DESC LIMIT 12""", u)[::-1]
+
+    # Respect des échéances : terminées le jour de l'échéance ou avant
+    echeances = _lignes(base, """
+        SELECT COUNT(*) AS faites_avec_echeance,
+               COALESCE(SUM(date(fait_le / 1000, 'unixepoch') <= echeance), 0) AS a_temps
+        FROM taches WHERE user_id = ? AND fait = 1 AND fait_le IS NOT NULL AND echeance IS NOT NULL""", u)[0]
+    n = echeances["faites_avec_echeance"]
+    echeances["taux"] = round(100 * echeances["a_temps"] / n, 1) if n else None
+
     return {
         "genere": aujourdhui,
         "global": total,
@@ -138,6 +162,9 @@ def resume(base: sqlite3.Connection, user_id: int, aujourdhui: str = "") -> Dict
         "derniers_jours": derniers_jours,
         "tags": top_tags,
         "jours_actifs": len(serie),
+        "carte_heures": carte_heures,
+        "par_semaine": par_semaine,
+        "echeances": echeances,
     }
 
 

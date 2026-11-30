@@ -39,15 +39,6 @@ def url():
     serveur.terminate()
 
 
-@pytest.fixture(scope="session")
-def navigateur():
-    with sync_api.sync_playwright() as pw:
-        try:
-            b = pw.chromium.launch()
-        except Exception as erreur:  # Chromium pas installé
-            pytest.skip(f"Chromium indisponible : {erreur}")
-        yield b
-        b.close()
 
 
 @pytest.fixture

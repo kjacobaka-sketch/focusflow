@@ -25,6 +25,27 @@ App.Analyse = (function () {
           App.el("span", { class: "hist-etiq" }, etiquette(d))))));
   }
 
+  // Carte de chaleur : jours de la semaine (lignes) × heures (colonnes), plus l'activité est forte, plus la case est foncée
+  function carteHeures(donnees) {
+    const jours = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
+    const max = Math.max(1, ...donnees.map((c) => c.nombre));
+    const grille = {};
+    donnees.forEach((c) => { grille[c.jour + "-" + c.heure] = c.nombre; });
+    const lignes = jours.map((nom, j) => App.el("tr", null,
+      App.el("th", { scope: "row" }, nom),
+      Array.from({ length: 24 }, (_, h) => {
+        const n = grille[j + "-" + h] || 0;
+        return App.el("td", { class: "carte-case", style: "--niveau:" + (n / max).toFixed(2), title: nom + " " + h + " h : " + n + " tâche" + (n > 1 ? "s" : "") }, "");
+      })));
+    return App.el("section", { class: "param-section" },
+      App.el("h3", { class: "titre-section" }, "Quand je termine mes tâches (heure UTC)"),
+      App.el("div", { class: "carte-defilement" },
+        App.el("table", { class: "carte-heures", "aria-label": "Tâches terminées par jour et par heure" },
+          App.el("thead", null, App.el("tr", null, App.el("td", null, ""),
+            Array.from({ length: 24 }, (_, h) => App.el("th", { scope: "col" }, h % 6 === 0 ? String(h) : "")))),
+          App.el("tbody", null, lignes))));
+  }
+
   function rendu(r) {
     const g = r.global;
     if (!g.total) {
@@ -36,9 +57,12 @@ App.Analyse = (function () {
         kpi(g.taux_reussite + " %", "de tâches terminées"),
         kpi(nombre(g.faites) + " / " + nombre(g.total), "terminées / total"),
         kpi(nombre(g.en_retard), "en retard", g.en_retard ? "alerte" : ""),
-        kpi(r.delai_moyen_heures == null ? "—" : r.delai_moyen_heures < 48 ? r.delai_moyen_heures + " h" : Math.round(r.delai_moyen_heures / 24) + " j", "délai moyen avant de finir")),
+        kpi(r.delai_moyen_heures == null ? "—" : r.delai_moyen_heures < 48 ? r.delai_moyen_heures + " h" : Math.round(r.delai_moyen_heures / 24) + " j", "délai moyen avant de finir"),
+        kpi(r.echeances && r.echeances.taux != null ? r.echeances.taux + " %" : "—", "finies à temps (avec échéance)")),
       jours.length ? barres("Tâches terminées, derniers jours", jours, "faits", (d) => d.etiq) : null,
       barres("Quel jour de la semaine je termine le plus ?", r.par_jour_semaine, "faites", (d) => d.jour),
+      r.carte_heures && r.carte_heures.length ? carteHeures(r.carte_heures) : null,
+      r.par_semaine && r.par_semaine.length ? barres("Tendance : tâches terminées par semaine", r.par_semaine.map((x) => ({ etiq: "S" + x.semaine.slice(5), faites: x.faites })), "faites", (d) => d.etiq) : null,
       r.par_page.length ? App.el("section", { class: "param-section" },
         App.el("h3", { class: "titre-section" }, "Par page"),
         r.par_page.map((p) => App.el("div", { class: "ligne-progression" },
