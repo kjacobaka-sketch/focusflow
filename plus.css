@@ -212,3 +212,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
   width: 16px; height: 16px; min-width: 16px; border-radius: 4px; padding: 0;
   background: color-mix(in srgb, var(--accent, #5b5bd6) calc(var(--niveau, 0) * 100%), var(--ligne, #ddd));
 }
+
+/* ---------- Téléphone : la barre du bas ne cache pas la fin de la page ---------- */
+@media (max-width: 860px) {
+  #page { padding-bottom: 96px !important; }
+}
+/* En-têtes de tableau plus larges sur petit écran */
+.tableau th { min-width: 150px; }
