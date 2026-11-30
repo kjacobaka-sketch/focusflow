@@ -106,11 +106,14 @@ def test_barre_se_cache_en_descendant(appli):
     ouvrir_page_demo(appli, 1)
     appli.evaluate("const d = document.createElement('div'); d.style.height = '3000px'; document.getElementById('page').appendChild(d)")
     appli.wait_for_timeout(200)
-    appli.mouse.move(200, 400)
-    appli.mouse.wheel(0, 300)
+    # Défilement programmatique : fiable sur un serveur CI sans fenêtre réelle
+    appli.evaluate("window.scrollTo(0, 0)")
+    appli.wait_for_timeout(100)
+    appli.evaluate("window.scrollTo(0, 400)")
     appli.wait_for_timeout(400)
+    assert appli.evaluate("window.scrollY") > 0, "la page doit avoir défilé"
     assert appli.evaluate("document.querySelector('.barre').classList.contains('barre-cachee')") is True
-    appli.mouse.wheel(0, -100)
+    appli.evaluate("window.scrollTo(0, 200)")
     appli.wait_for_timeout(400)
     assert appli.evaluate("document.querySelector('.barre').classList.contains('barre-cachee')") is False
 
