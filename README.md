@@ -1,4 +1,4 @@
-# FocusFlow
+# Tetia
 
 ![Tests](https://github.com/TON-COMPTE/focusflow/actions/workflows/ci.yml/badge.svg)
 
@@ -215,4 +215,4 @@ Quand tu modifies un fichier de l'appli, change `VERSION` dans `sw.js` (par exem
 
 ## Nom et icône
 
-L'appli s'appelle **FocusFlow**. L'icône (des blocs lumineux sur fond nuit) est dans le dossier `icons/` en plusieurs tailles : 512 et 192 pixels pour Android, 180 pour iPhone, une version « adaptative » pour Android, 96 pour le logo du menu et 48 pour l'onglet. Tes données existantes sont conservées : la clé de stockage interne n'a pas changé.
+L'appli s'appelle **Tetia**. L'icône (des blocs lumineux sur fond nuit) est dans le dossier `icons/` en plusieurs tailles : 512 et 192 pixels pour Android, 180 pour iPhone, une version « adaptative » pour Android, 96 pour le logo du menu et 48 pour l'onglet. Tes données existantes sont conservées : la clé de stockage interne n'a pas changé.

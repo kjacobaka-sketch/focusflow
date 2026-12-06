@@ -121,7 +121,7 @@ App.Parametres = (function () {
       }, "Installer");
     } else if (location.protocol === "file:") {
       installation = App.el("p", { class: "aide" },
-        "En mode fichier local, FocusFlow fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.");
+        "En mode fichier local, Tetia fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.");
     } else {
       installation = App.el("p", { class: "aide" },
         "Pour installer l'appli : ouvre le menu du navigateur (⋮ ou Partager) puis choisis « Installer l'application » ou « Sur l'écran d'accueil ».");
@@ -191,7 +191,7 @@ App.Parametres = (function () {
         App.el("details", { class: "raccourcis" },
           App.el("summary", null, "⌨ Raccourcis et astuces"),
           App.el("dl", null, RACCOURCIS.map(([touche, texte]) => [App.el("dt", null, touche), App.el("dd", null, texte)]))),
-        App.el("p", { class: "aide petit" }, "FocusFlow · version 6.1"),
+        App.el("p", { class: "aide petit" }, "Tetia · version 6.1"),
       ],
     };
 

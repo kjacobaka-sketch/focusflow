@@ -21,7 +21,7 @@ App.Accueil = (function () {
   ];
 
   function ouvrir() {
-    App.Feuille.ouvrir("Bienvenue sur FocusFlow", [
+    App.Feuille.ouvrir("Bienvenue sur Tetia", [
       App.el("p", { class: "aide" }, "Des tâches et des notes, organisées en blocs. Voici les gestes utiles :"),
       App.el("ul", { class: "astuces" }, ASTUCES.map(([icone, titre, texte]) =>
         App.el("li", null,

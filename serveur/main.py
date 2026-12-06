@@ -1,5 +1,5 @@
 """
-Serveur de synchronisation pour « FocusFlow » (FastAPI + SQLite).
+Serveur de synchronisation pour « Tetia » (FastAPI + SQLite).
 
 Il fait six choses :
   1. créer des comptes et connecter les utilisateurs ;
@@ -201,7 +201,7 @@ def verifier_force(nom: str, mot_de_passe: str) -> None:
 
 
 # Code de secours : 20 caractères (≈ 100 bits) donnés UNE fois à la personne ; le serveur n'en garde que l'empreinte.
-# Il sert à retrouver l'accès si le mot de passe est oublié (il n'y a pas d'e-mail dans FocusFlow).
+# Il sert à retrouver l'accès si le mot de passe est oublié (il n'y a pas d'e-mail dans Tetia).
 ALPHABET_CODE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"      # sans 0/O ni 1/I, faciles à confondre
 
 
@@ -277,7 +277,7 @@ class NouveauPartage(BaseModel):
 
 # ---------------------------------------------------------------- application
 
-app = FastAPI(title="FocusFlow : API", description="Synchronisation, analyse, rappels push et partage de pages.",
+app = FastAPI(title="Tetia : API", description="Synchronisation, analyse, rappels push et partage de pages.",
               docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
 app.add_middleware(
     CORSMiddleware,

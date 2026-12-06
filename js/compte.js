@@ -33,7 +33,7 @@ App.Compte = (function () {
     case_.addEventListener("change", () => { continuer.disabled = !case_.checked; });
 
     App.Feuille.ouvrir(titre || "Ton code de secours", [
-      App.el("p", null, "FocusFlow n'utilise pas d'e-mail. Si tu oublies ton mot de passe, ce code est le ", App.el("strong", null, "seul moyen"), " de retrouver ton compte."),
+      App.el("p", null, "Tetia n'utilise pas d'e-mail. Si tu oublies ton mot de passe, ce code est le ", App.el("strong", null, "seul moyen"), " de retrouver ton compte."),
       App.el("div", { class: "code-secours", "data-code": code, "aria-label": "Code de secours" }, code),
       App.el("p", { class: "aide petit" }, "Il ne sera plus jamais affiché. Note-le sur papier ou dans un gestionnaire de mots de passe. Ne le partage avec personne."),
       App.el("div", { class: "actions" },
@@ -41,7 +41,7 @@ App.Compte = (function () {
           try { await navigator.clipboard.writeText(code); App.Toast.afficher("Code copié"); } catch (e) { App.Toast.afficher("Copie impossible : recopie-le à la main"); }
         } }, "Copier"),
         App.el("button", { type: "button", class: "btn-secondaire", onclick: () => {
-          App.telecharger("focusflow-code-secours.txt", "FocusFlow : code de secours\nCompte : " + (App.Sync.infos().nom || "") + "\nCode : " + code + "\n\nGarde ce fichier en lieu sûr.\n", "text/plain;charset=utf-8");
+          App.telecharger("focusflow-code-secours.txt", "Tetia : code de secours\nCompte : " + (App.Sync.infos().nom || "") + "\nCode : " + code + "\n\nGarde ce fichier en lieu sûr.\n", "text/plain;charset=utf-8");
         } }, "⬇ Télécharger")),
       App.el("label", { class: "case-form" }, case_, " J'ai noté mon code en lieu sûr"),
       App.el("div", { class: "actions" }, continuer),

@@ -45,7 +45,7 @@
     document.body.dataset.couleur = page.couleur;
     iconePage.textContent = page.icone;
     titrePage.textContent = page.titre;
-    document.title = (page.titre || "Sans titre") + " · FocusFlow";
+    document.title = (page.titre || "Sans titre") + " · Tetia";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", COULEUR_THEME[page.couleur]);
     btnFavori.setAttribute("aria-pressed", String(!!page.favori));
@@ -68,7 +68,7 @@
 
   titrePage.addEventListener("input", () => {
     App.page().titre = titrePage.textContent;
-    document.title = (App.page().titre || "Sans titre") + " · FocusFlow";
+    document.title = (App.page().titre || "Sans titre") + " · Tetia";
     App.sauver();
     App.afficherPages();
   });

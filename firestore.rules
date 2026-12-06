@@ -1,5 +1,5 @@
 rules_version = '2';
-// Règles de sécurité de la base Firestore de FocusFlow.
+// Règles de sécurité de la base Firestore de Tetia.
 // Chacun ne peut lire et écrire que son propre document (users/{son identifiant}).
 service cloud.firestore {
   match /databases/{database}/documents {

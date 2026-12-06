@@ -281,3 +281,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
 /* Le focus automatique à l'ouverture d'une fenêtre ne doit pas afficher de curseur clignotant */
 button { caret-color: transparent; }
 #feuille-titre:focus { outline: none; }
+
+/* Logo : le T suit le thème clair/sombre */
+:root { --logo-fond: #f7f6fb; --logo-lettre: #6366f1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) { --logo-fond: #14131c; --logo-lettre: #a5a8f8; } }
+:root[data-theme="sombre"] { --logo-fond: #14131c; --logo-lettre: #a5a8f8; }
+.logo { background: none !important; box-shadow: none !important; }
+.logo svg { display: block; width: 100%; height: 100%; }
+.logo .logo-fond { fill: var(--logo-fond); }
+.logo .logo-lettre { fill: var(--logo-lettre); }

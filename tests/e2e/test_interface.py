@@ -150,7 +150,7 @@ def test_piece_jointe_pdf(appli, tmp_path):
     ouvrir_page_demo(appli, 1)
     bloc_id = nouveau_bloc(appli, "fichier")
     pdf = tmp_path / "test.pdf"
-    pdf.write_bytes(b"%PDF-1.4\n%test FocusFlow\n%%EOF\n")
+    pdf.write_bytes(b"%PDF-1.4\n%test Tetia\n%%EOF\n")
     with appli.expect_file_chooser() as info:
         appli.evaluate("(id) => App.choisirFichier(id)", bloc_id)
     info.value.set_files(str(pdf))

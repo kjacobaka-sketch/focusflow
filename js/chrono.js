@@ -1,5 +1,5 @@
 /* =====================================================================
-   FocusFlow — chronomètre des tâches
+   Tetia — chronomètre des tâches
    • Un seul chrono tourne à la fois : démarrer une tâche arrête la précédente.
    • Le temps est gardé dans la tâche (bloc.duree en ms) : il survit au rechargement.
    • Attention : si tu oublies d'arrêter, le temps continue de compter.

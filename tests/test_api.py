@@ -76,7 +76,7 @@ def test_suppression_du_compte(client):
 
 
 def test_fichiers_servis(client):
-    assert "FocusFlow" in client.get("/").text
+    assert "Tetia" in client.get("/").text
     assert client.get("/js/store.js").status_code == 200
     assert client.head("/sw.js").status_code == 200
     for interdit in ("/serveur/main.py", "/serveur/donnees.db", "/js/../serveur/main.py", "/tests/conftest.py"):

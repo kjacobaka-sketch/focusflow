@@ -75,7 +75,7 @@
       let brut;
       try { brut = JSON.parse(lecteur.result); } catch (erreur) { brut = null; }
       if (!brut || typeof brut !== "object" || !Array.isArray(brut.pages)) {
-        App.Toast.afficher("Ce fichier n'est pas une sauvegarde de FocusFlow");
+        App.Toast.afficher("Ce fichier n'est pas une sauvegarde de Tetia");
         return;
       }
       const importe = App.normaliser(Object.assign({}, brut, { __sansDemo: true }));
@@ -170,10 +170,10 @@
     const lignes = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//FocusFlow//Calendrier Taches//FR",
+      "PRODID:-//Tetia//Calendrier Taches//FR",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
-      "X-WR-CALNAME:FocusFlow",
+      "X-WR-CALNAME:Tetia",
     ];
 
     const REGLE_REP = { jour: "FREQ=DAILY", semaine: "FREQ=WEEKLY", mois: "FREQ=MONTHLY" };
@@ -240,7 +240,7 @@
         App.el("button", { type: "button", class: "ligne-action", onclick: () => entree.click() },
           App.el("span", { class: "ligne-icone" }, "📥"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer une sauvegarde"), App.el("small", null, "Fusionner ou remplacer"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: () => { App.Feuille.fermer(); App.ImportCSV.ouvrir(); } },
-          App.el("span", { class: "ligne-icone" }, "📑"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer des tâches (CSV)"), App.el("small", null, "Depuis Excel, Todoist ou un export FocusFlow"))),
+          App.el("span", { class: "ligne-icone" }, "📑"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer des tâches (CSV)"), App.el("small", null, "Depuis Excel, Todoist ou un export Tetia"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: exporterTaches },
           App.el("span", { class: "ligne-icone" }, "📄"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter les tâches (CSV)"), App.el("small", null, "Pour Excel ou pandas"))),
 
