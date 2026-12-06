@@ -100,6 +100,7 @@ App.creerMeta = function (bloc) {
       App.el("span", { class: "mini-barre", "aria-hidden": "true" }, App.el("i", { style: "width:" + pourcent + "%" })),
       prog.faits + "/" + prog.total));
   }
+  if (App.chronoPastille) { const chrono = App.chronoPastille(bloc); if (chrono) pastilles.push(chrono); }
   if (bloc.priorite && !bloc.fait) {
     const p = App.PRIORITES[bloc.priorite];
     pastilles.push(App.el("button", {

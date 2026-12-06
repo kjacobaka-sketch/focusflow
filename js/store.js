@@ -187,6 +187,11 @@ function normBloc(bloc) {
     bloc.encours = !bloc.fait && bloc.encours === true;     // statut « en cours » (vue Tableau)
     bloc.priorite = Object.prototype.hasOwnProperty.call(App.PRIORITES, bloc.priorite) ? bloc.priorite : "";
   } else { delete bloc.fait; delete bloc.encours; delete bloc.priorite; }
+  if (bloc.type === "tache") {
+    // Chronomètre : temps total accumulé (ms) et heure de départ si le chrono tourne (0 sinon)
+    bloc.duree = Math.max(0, Math.min(Number(bloc.duree) || 0, 3650 * 86400000));
+    bloc.chrono = Number(bloc.chrono) > 0 ? Number(bloc.chrono) : 0;
+  } else { delete bloc.duree; delete bloc.chrono; }
   bloc.creeLe = Number(bloc.creeLe) > 0 ? Number(bloc.creeLe) : 0;
   bloc.faitLe = bloc.fait && Number(bloc.faitLe) > 0 ? Number(bloc.faitLe) : 0;
   if (bloc.type === "image") {

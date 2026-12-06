@@ -6,7 +6,7 @@
    pour que le téléphone récupère la nouvelle version.
    ===================================================== */
 
-const VERSION = "v22";
+const VERSION = "v23";
 const CACHE = "focusflow-" + VERSION;
 
 const FICHIERS = [
@@ -42,6 +42,7 @@ const FICHIERS = [
   "js/importcsv.js",
   "js/fichiers.js",
   "js/tableaux.js",
+  "js/chrono.js",
   "js/modeles.js",
   "js/vuesplus.js",
   "js/images.js",
@@ -83,17 +84,20 @@ self.addEventListener("fetch", (evenement) => {
   const chemin = new URL(requete.url).pathname;
   if (chemin.startsWith("/api/") || chemin.startsWith("/p/") || chemin === "/confidentialite") return;
 
-  evenement.respondWith(
-    fetch(requete)
-      .then((reponse) => {
-        if (reponse.ok) {
-          const copie = reponse.clone();
-          caches.open(CACHE).then((cache) => cache.put(requete, copie));
-        }
-        return reponse;
-      })
-      .catch(() => caches.match(requete).then((trouve) => trouve || caches.match("index.html")))
-  );
+  // Le réseau a 3 secondes pour répondre ; sinon on affiche la version en cache pendant qu'il continue
+  // (sur une connexion lente ou bloquée, l'app ne doit pas rester bloquée plusieurs minutes).
+  evenement.respondWith((async () => {
+    const reseau = fetch(requete).then((reponse) => {
+      if (reponse.ok) caches.open(CACHE).then((cache) => cache.put(requete, reponse.clone()));
+      return reponse;
+    });
+    const delai = new Promise((resolve) => setTimeout(() => resolve(null), 3000));
+    const premier = await Promise.race([reseau.catch(() => null), delai]);
+    if (premier) return premier;                               // le réseau a répondu vite
+    const trouve = await caches.match(requete);
+    if (trouve) return trouve;                                 // hors ligne ou trop lent : le cache
+    return reseau.catch(() => caches.match("index.html"));      // rien en cache : on attend le réseau
+  })());
 });
 
 // Notification « push » envoyée par le serveur (rappel d'une tâche, même appli fermée)

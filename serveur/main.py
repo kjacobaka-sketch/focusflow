@@ -101,6 +101,7 @@ def initialiser() -> None:
             if colonne not in colonnes:   # base créée avant le code de secours
                 base.execute(f"ALTER TABLE utilisateurs ADD COLUMN {colonne} {type_}")
         base.executescript(analyse.SCHEMA)
+        analyse.migrer(base)
         base.executescript(rappels.SCHEMA)
 
 

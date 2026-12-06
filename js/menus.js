@@ -166,6 +166,7 @@ App.MenuBloc = (function () {
       }),
       bloc.type === "tache" ? item("📅", "Date, rappel, tags…", () => App.ouvrirDetails(id)) : "",
       bloc.type === "tache" ? item(bloc.priorite ? App.PRIORITES[bloc.priorite].icone : "🚩", "Priorité", () => App.prioriteSuivante(id)) : "",
+      bloc.type === "tache" ? item(bloc.chrono ? "⏹" : "⏱", bloc.chrono ? "Arrêter le chronomètre" : "Démarrer le chronomètre", () => App.basculerChrono(id)) : "",
       bloc.type === "image" ? item("🖼", bloc.src ? "Changer l'image" : "Choisir une image", () => App.choisirImage(id)) : "",
       bloc.type === "image" && bloc.src ? item("⬇️", "Télécharger l'image", () => App.telechargerImageBloc(bloc)) : "",
       bloc.type === "tableau" ? item("➕", "Ajouter une ligne", () => { const t = document.querySelector('[data-id="' + id + '"] .tableau-barre button'); if (t) t.click(); }) : "",

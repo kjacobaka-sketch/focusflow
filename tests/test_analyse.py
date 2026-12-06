@@ -92,3 +92,34 @@ def test_respect_echeances_vide(client, utilisateur, envoyer):
     r = client.get("/api/analyse", headers=utilisateur["H"]).json()
     assert r["echeances"]["taux"] is None
     assert isinstance(r["carte_heures"], list) and isinstance(r["par_semaine"], list)
+
+
+def test_temps_suivi_par_tag(client, utilisateur, envoyer):
+    """Le chronomètre alimente le temps total et le temps moyen par tag."""
+    envoyer({"pages": [{"id": "p1", "titre": "Cours", "blocs": [
+        {"id": "a", "type": "tache", "texte": "Réviser", "fait": True, "niveau": 0, "tags": ["maths", "révision"],
+         "duree": 30 * 60000, "creeLe": ms(2026, 11, 2), "faitLe": ms(2026, 11, 3)},
+        {"id": "b", "type": "tache", "texte": "Exercices", "fait": False, "niveau": 0, "tags": ["maths"],
+         "duree": 90 * 60000, "creeLe": ms(2026, 11, 2)},
+        {"id": "c", "type": "tache", "texte": "Sans chrono", "fait": False, "niveau": 0, "tags": ["maths"]},
+    ]}], "stats": {}})
+    r = client.get("/api/analyse", headers=utilisateur["H"]).json()
+    assert r["temps"]["taches_chronometrees"] == 2
+    assert r["temps"]["heures_suivies"] == 2.0          # 30 min + 90 min
+    assert r["temps"]["minutes_moyennes"] == 60.0
+    par_tag = {t["tag"]: t for t in r["temps_par_tag"]}
+    assert par_tag["maths"]["taches"] == 2 and par_tag["maths"]["minutes_moyennes"] == 60.0
+    assert par_tag["révision"]["minutes_moyennes"] == 30.0
+
+
+def test_migration_ajoute_la_colonne_duree(tmp_path):
+    """Une base créée avant le chronomètre reçoit la colonne au démarrage."""
+    import sqlite3
+    from serveur import analyse
+    base = sqlite3.connect(tmp_path / "ancienne.db")
+    base.execute("CREATE TABLE taches (user_id INTEGER, bloc_id TEXT, texte TEXT)")
+    analyse.migrer(base)
+    colonnes = {r[1] for r in base.execute("PRAGMA table_info(taches)").fetchall()}
+    assert "duree_ms" in colonnes
+    analyse.migrer(base)   # relancer ne casse rien
+    base.close()

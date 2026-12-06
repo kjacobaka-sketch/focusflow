@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS taches (
     repete     TEXT,
     cree_le    INTEGER,                   -- millisecondes depuis 1970
     fait_le    INTEGER,
+    duree_ms   INTEGER,                   -- temps suivi avec le chronomètre (ms)
     PRIMARY KEY (user_id, bloc_id)
 );
 CREATE INDEX IF NOT EXISTS idx_taches_page ON taches(user_id, page_id);
@@ -50,6 +51,13 @@ def _entier(valeur: Any):
     return int(valeur) if isinstance(valeur, (int, float)) and not isinstance(valeur, bool) else None
 
 
+def migrer(base: sqlite3.Connection) -> None:
+    """Ajoute les colonnes récentes aux bases créées avant leur existence."""
+    colonnes = {r[1] for r in base.execute("PRAGMA table_info(taches)").fetchall()}
+    if colonnes and "duree_ms" not in colonnes:
+        base.execute("ALTER TABLE taches ADD COLUMN duree_ms INTEGER")
+
+
 def aplatir(base: sqlite3.Connection, user_id: int, donnees: Dict[str, Any]) -> None:
     """Remplace les lignes de l'utilisateur par l'état actuel de ses pages (à appeler dans la transaction d'écriture)."""
     base.execute("DELETE FROM taches WHERE user_id = ?", (user_id,))
@@ -67,8 +75,10 @@ def aplatir(base: sqlite3.Connection, user_id: int, donnees: Dict[str, Any]) -> 
                 _texte(bloc.get("echeance")) or None, _texte(bloc.get("heure")) or None,
                 _entier(bloc.get("niveau")) or 0, " ".join(str(t) for t in tags if isinstance(t, str)),
                 _texte(bloc.get("repete")) or None, _entier(bloc.get("creeLe")), _entier(bloc.get("faitLe")),
+                max(0, _entier(bloc.get("duree")) or 0),
             ))
-    base.executemany("INSERT OR REPLACE INTO taches VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", lignes)
+    base.executemany("""INSERT OR REPLACE INTO taches (user_id, bloc_id, page_id, page_titre, texte, fait, encours, echeance,
+                        heure, niveau, tags, repete, cree_le, fait_le, duree_ms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", lignes)
 
     base.execute("DELETE FROM jours WHERE user_id = ?", (user_id,))
     stats = donnees.get("stats") if isinstance(donnees.get("stats"), dict) else {}
@@ -153,8 +163,26 @@ def resume(base: sqlite3.Connection, user_id: int, aujourdhui: str = "") -> Dict
     n = echeances["faites_avec_echeance"]
     echeances["taux"] = round(100 * echeances["a_temps"] / n, 1) if n else None
 
+    # Temps suivi par tag (type de tâche) : durée moyenne en minutes, sur les tâches chronométrées
+    temps = _lignes(base, """
+        SELECT ROUND(SUM(duree_ms) / 3600000.0, 1) AS heures_suivies,
+               ROUND(AVG(duree_ms) / 60000.0, 1) AS minutes_moyennes,
+               COUNT(*) AS taches_chronometrees
+        FROM taches WHERE user_id = ? AND duree_ms > 0""", u)[0]
+    temps_par_tag = _lignes(base, """
+        WITH RECURSIVE morceaux(tag, reste, duree) AS (
+            SELECT '', tags || ' ', duree_ms FROM taches WHERE user_id = ? AND tags <> '' AND duree_ms > 0
+            UNION ALL
+            SELECT substr(reste, 1, instr(reste, ' ') - 1), substr(reste, instr(reste, ' ') + 1), duree
+            FROM morceaux WHERE reste <> ''
+        )
+        SELECT tag, COUNT(*) AS taches, ROUND(AVG(duree) / 60000.0, 1) AS minutes_moyennes
+        FROM morceaux WHERE tag <> '' GROUP BY tag ORDER BY taches DESC, tag LIMIT 8""", u)
+
     return {
         "genere": aujourdhui,
+        "temps": temps,
+        "temps_par_tag": temps_par_tag,
         "global": total,
         "par_page": par_page,
         "par_jour_semaine": semaine_ordonnee,
