@@ -281,3 +281,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
 /* Le focus automatique à l'ouverture d'une fenêtre ne doit pas afficher de curseur clignotant */
 button { caret-color: transparent; }
 #feuille-titre:focus { outline: none; }
+
+/* Logo de l'appli : suit le thème clair ou sombre choisi */
+:root { --logo-fond: #f1f0fa; --logo-barre: #6366f1; --logo-bloc: #6366f1; --logo-bloc2: #8b5cf6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) { --logo-fond: #1a1a3a; --logo-barre: #5ee0ff; --logo-bloc: #4fd3ff; --logo-bloc2: #7c6cff; } }
+:root[data-theme="sombre"] { --logo-fond: #1a1a3a; --logo-barre: #5ee0ff; --logo-bloc: #4fd3ff; --logo-bloc2: #7c6cff; }
+.logo { background: none !important; box-shadow: none !important; }
+.logo svg { display: block; width: 100%; height: 100%; }
+.logo .logo-fond { fill: var(--logo-fond); }
+.logo .logo-barre { fill: var(--logo-barre); }
+.logo .logo-bloc { fill: var(--logo-bloc); }
+.logo .logo-bloc2 { fill: var(--logo-bloc2); }
