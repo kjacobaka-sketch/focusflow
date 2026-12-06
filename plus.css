@@ -224,7 +224,49 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
 .segment.quatre { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 480px) { .segment.quatre { grid-template-columns: repeat(2, 1fr); } }
 
-/* Réglages : sections en deux colonnes sur écran large, Apparence pleine largeur */
-.param-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; align-items: start; }
-.param-grille > .param-section:nth-child(2) { grid-column: 1 / -1; }
-@media (max-width: 640px) { .param-grille { grid-template-columns: 1fr; } }
+
+/* ---------- Paramètres : menu à deux volets ---------- */
+.feuille:has(.reglages-disposition) .feuille-corps { padding: 0; gap: 0; }
+.reglages-disposition { display: grid; grid-template-columns: 190px 1fr; min-height: 460px; }
+.reglages-nav { display: flex; flex-direction: column; gap: 2px; padding: 16px 10px; border-right: 1px solid var(--ligne); background: var(--lateral); }
+.reglages-onglet {
+  display: flex; align-items: center; gap: 10px; border: 0; background: transparent; color: var(--discret);
+  font: inherit; font-weight: 600; text-align: left; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+}
+.reglages-onglet:hover { background: var(--survol); color: var(--texte); }
+.reglages-onglet.actif { background: var(--carte); color: var(--texte); box-shadow: var(--ombre-douce); }
+.reglages-icone { width: 1.2em; text-align: center; flex: none; }
+.reglages-contenu { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; max-height: 80vh; }
+.reglages-titre { margin: 0; font-size: 1.15rem; }
+.reglages-sous { margin: 2px 0 0; color: var(--discret); font-size: .9rem; }
+.reglage { display: flex; flex-direction: column; gap: 8px; }
+.reglage-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.reglage-tete small { color: var(--discret); }
+.cartes-choix { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.carte-choix {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: var(--texte);
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: 14px; padding: 8px; cursor: pointer;
+}
+.carte-choix:hover { background: var(--survol); }
+.carte-choix.actif { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.carte-choix strong { font-size: .9rem; padding: 0 2px; }
+.carte-choix small { color: var(--discret); font-size: .8rem; padding: 0 2px; }
+.apercu-theme { position: relative; display: block; height: 64px; border-radius: 10px; border: 1px solid var(--ligne); background: #f4f4f5; overflow: hidden; }
+.apercu-theme.apercu-sombre { background: #111113; }
+.apercu-theme.apercu-auto { background: linear-gradient(90deg, #f4f4f5 50%, #111113 50%); }
+.apercu-theme i { position: absolute; left: 12px; height: 6px; border-radius: 3px; }
+.apercu-theme .barre-haut { top: 14px; width: 45%; background: rgba(120, 120, 130, .45); }
+.apercu-theme .barre-court { top: 28px; width: 25%; background: #6366f1; }
+.pastilles { display: flex; gap: 4px; padding: 2px; }
+.pastilles i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--ligne); }
+.pal-neutre i:nth-child(1) { background: #2b2b2b; } .pal-neutre i:nth-child(2) { background: #5c5c5c; } .pal-neutre i:nth-child(3) { background: #e8e8e8; }
+.pal-ardoise i:nth-child(1) { background: #1e293b; } .pal-ardoise i:nth-child(2) { background: #475569; } .pal-ardoise i:nth-child(3) { background: #6366f1; }
+.pal-chaud i:nth-child(1) { background: #3b2a1e; } .pal-chaud i:nth-child(2) { background: #8a5a2b; } .pal-chaud i:nth-child(3) { background: #f59e0b; }
+.pal-noir i:nth-child(1) { background: #000000; } .pal-noir i:nth-child(2) { background: #1c1c1c; } .pal-noir i:nth-child(3) { background: #818cf8; }
+
+@media (max-width: 640px) {
+  .reglages-disposition { grid-template-columns: 1fr; }
+  .reglages-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ligne); padding: 10px; }
+  .reglages-onglet { white-space: nowrap; }
+  .reglages-contenu { max-height: none; padding: 16px; }
+}
