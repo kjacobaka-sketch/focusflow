@@ -13,9 +13,9 @@ App.Vues = (function () {
   let minuteur = null;
 
   const TITRES = {
-    aujourdhui: { icone: "📅", nom: "Aujourd'hui" },
-    retard: { icone: "⚠️", nom: "En retard" },
-    avenir: { icone: "🗓", nom: "À venir" },
+    aujourdhui: { icone: "◷", nom: "Aujourd'hui" },
+    retard: { icone: "!", nom: "En retard" },
+    avenir: { icone: "▦", nom: "À venir" },
   };
 
   function filtrer(v) {

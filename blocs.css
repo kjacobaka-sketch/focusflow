@@ -58,7 +58,7 @@
 .numero { text-align: right; font-variant-numeric: tabular-nums; }
 
 .sep { flex: 1; display: flex; align-items: center; min-height: 44px; outline: none; cursor: pointer; }
-.sep hr { width: 100%; height: 3px; margin: 0; border: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent); opacity: .55; transition: opacity .2s; }
+.sep hr { width: 100%; height: 3px; margin: 0; border: 0; border-radius: 3px; background: var(--accent); opacity: .55; transition: opacity .2s; }
 .bloc.actif .sep hr, .sep:hover hr { opacity: 1; }
 
 /* Couleur de fond d'un bloc (choisie dans le menu ⋮⋮) */
@@ -89,8 +89,8 @@
 .case path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s .08s ease-out; }
 .case[aria-checked="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent);
+  box-shadow: none;
   transform: scale(1.08);
   animation: pop .4s cubic-bezier(.3, 1.8, .5, 1);
 }
@@ -121,7 +121,7 @@ body.glisse { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   top: -3px;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   box-shadow: 0 0 12px var(--accent);
   animation: pop .25s;
 }
@@ -182,7 +182,7 @@ body.glisse { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .barre button span { font-size: 1.05rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
 .barre button:hover { background: var(--survol); color: var(--texte); }
 .barre button:active { transform: scale(.9); background: color-mix(in srgb, var(--accent) 18%, transparent); }
-.barre .plus { flex-direction: row; font-size: .85rem; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.barre .plus { flex-direction: row; font-size: .85rem; font-weight: 600; color: #fff; background: var(--accent); }
 .barre .plus:hover { color: #fff; filter: brightness(1.08); }
 
 @media (max-width: 420px) {

@@ -266,7 +266,7 @@ button.chip:hover { transform: translateY(-1px); background: color-mix(in srgb, 
   font-weight: 600;
   transition: transform .15s, filter .15s, background .2s;
 }
-.btn-primaire { border: 0; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn-primaire { border: 0; color: #fff; background: var(--accent); box-shadow: none; }
 .btn-primaire:hover { filter: brightness(1.07); }
 .btn-secondaire { border: 1px solid var(--ligne); background: none; }
 .btn-secondaire:hover { background: var(--survol); }
@@ -312,7 +312,7 @@ button.chip:hover { transform: translateY(-1px); background: color-mix(in srgb, 
   width: 100%;
   min-height: 3px;
   border-radius: 7px 7px 3px 3px;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  background: var(--accent);
   transform-origin: bottom;
   animation: pousse .6s cubic-bezier(.2, .9, .3, 1.1) both;
 }
@@ -323,7 +323,7 @@ button.chip:hover { transform: translateY(-1px); background: color-mix(in srgb, 
 .ligne-avancement { display: grid; grid-template-columns: minmax(0, 1.1fr) 2fr auto; align-items: center; gap: 10px; font-size: .9rem; }
 .ligne-avancement .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ligne-avancement .rail { height: 9px; border-radius: 99px; background: var(--ligne); overflow: hidden; }
-.ligne-avancement .rail i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); animation: etire .6s cubic-bezier(.2, .9, .3, 1.1) both; transform-origin: left; }
+.ligne-avancement .rail i { display: block; height: 100%; border-radius: 99px; background: var(--accent); animation: etire .6s cubic-bezier(.2, .9, .3, 1.1) both; transform-origin: left; }
 .ligne-avancement .chiffre { color: var(--discret); font-variant-numeric: tabular-nums; }
 
 
@@ -371,7 +371,7 @@ body.en-vue .barre { display: none; }
 .pomo-actions button { min-height: 44px; min-width: 44px; border: 1px solid var(--ligne); border-radius: 12px; background: none; font-size: 1.05rem; transition: background .15s, transform .15s; }
 .pomo-actions button:hover { background: var(--survol); }
 .pomo-actions button:active { transform: scale(.94); }
-.pomo-actions .pomo-principal { flex: 1; border: 0; color: #fff; font-weight: 700; font-size: .95rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.pomo-actions .pomo-principal { flex: 1; border: 0; color: #fff; font-weight: 700; font-size: .95rem; background: var(--accent); }
 .pomodoro[data-mode="pause"] .pomo-principal { background: linear-gradient(135deg, #14b571, #7be0a8); }
 .pomodoro select { width: 100%; margin-top: 8px; min-height: 36px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); color: var(--texte); font: inherit; font-size: .85rem; }
 

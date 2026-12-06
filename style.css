@@ -118,8 +118,8 @@ button:focus-visible, [contenteditable]:focus-visible, .sep:focus-visible, input
   height: 34px;
   border-radius: 10px;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent);
+  box-shadow: none;
   transition: background .4s;
 }
 
@@ -212,8 +212,8 @@ button:focus-visible, [contenteditable]:focus-visible, .sep:focus-visible, input
   border-radius: 14px;
   color: #fff;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent);
+  box-shadow: none;
   transition: transform .2s, box-shadow .2s, background .4s;
 }
 .btn-nouvelle:hover { transform: translateY(-2px); }
@@ -254,12 +254,7 @@ button:focus-visible, [contenteditable]:focus-visible, .sep:focus-visible, input
   height: 150px;
   margin: 0 -20px;
   border-radius: 0 0 28px 28px;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .35), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(255, 255, 255, .22), transparent 40%),
-    linear-gradient(120deg, var(--accent), var(--accent-2));
-  background-size: 140% 140%, 140% 140%, 200% 200%;
-  animation: bandeau 14s ease-in-out infinite alternate;
+  background: var(--accent);
 }
 
 .entete { position: relative; margin-top: -42px; margin-bottom: 18px; }
@@ -316,7 +311,7 @@ button:focus-visible, [contenteditable]:focus-visible, .sep:focus-visible, input
   height: 100%;
   width: 0;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   transition: width .6s cubic-bezier(.2, .8, .2, 1), background .4s;
 }
 .progres.complet #progres-texte { color: var(--accent); font-weight: 700; }
