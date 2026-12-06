@@ -223,3 +223,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, [contentedita
 /* Réglages : quatre choix sur une seule ligne */
 .segment.quatre { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 480px) { .segment.quatre { grid-template-columns: repeat(2, 1fr); } }
+
+/* Réglages : sections en deux colonnes sur écran large, Apparence pleine largeur */
+.param-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; align-items: start; }
+.param-grille > .param-section:nth-child(2) { grid-column: 1 / -1; }
+@media (max-width: 640px) { .param-grille { grid-template-columns: 1fr; } }

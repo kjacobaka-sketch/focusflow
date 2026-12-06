@@ -100,7 +100,7 @@ App.Parametres = (function () {
     if (App.Installation.dejaInstallee()) {
       installation = App.el("p", { class: "aide" }, "L'appli est installée sur cet appareil.");
     } else if (App.Installation.disponible()) {
-      installation = ligne("📲", "Installer l'appli", "L'ajouter à l'écran d'accueil, comme une vraie appli", async () => {
+      installation = ligne("◔", "Installer l'appli", "L'ajouter à l'écran d'accueil, comme une vraie appli", async () => {
         await App.Installation.lancer();
         ouvrir();
       }, "Installer");
@@ -113,6 +113,7 @@ App.Parametres = (function () {
     }
 
     App.Feuille.ouvrir("Paramètres", [
+      App.el("div", { class: "param-grille" },
       section("Langue",
         App.el("div", { class: "segment", role: "radiogroup", "aria-label": "Langue", "data-notr": "" },
           Object.keys(App.LANGUES).map((code) => App.el("button", {
@@ -136,22 +137,22 @@ App.Parametres = (function () {
           animations)),
 
       section("Mes données",
-        ligne("📊", "Statistiques", "Tâches terminées, séries, graphiques", () => App.Donnees.stats(), "›"),
-        ligne("🗑", "Corbeille", nbCorbeille ? nbCorbeille + " élément" + (nbCorbeille > 1 ? "s" : "") + " récupérable" + (nbCorbeille > 1 ? "s" : "") : "Vide : les éléments supprimés restent 30 jours", () => App.Donnees.corbeille(), nbCorbeille ? App.el("span", { class: "badge" }, String(nbCorbeille)) : "›"),
-        ligne("💾", "Sauvegarde et export", "Fichier JSON, CSV pour Excel ou pandas", () => App.Donnees.sauvegarde(), "›")),
+        ligne("◫", "Statistiques", "Tâches terminées, séries, graphiques", () => App.Donnees.stats(), "›"),
+        ligne("⌫", "Corbeille", nbCorbeille ? nbCorbeille + " élément" + (nbCorbeille > 1 ? "s" : "") + " récupérable" + (nbCorbeille > 1 ? "s" : "") : "Vide : les éléments supprimés restent 30 jours", () => App.Donnees.corbeille(), nbCorbeille ? App.el("span", { class: "badge" }, String(nbCorbeille)) : "›"),
+        ligne("⇩", "Sauvegarde et export", "Fichier JSON, CSV pour Excel ou pandas", () => App.Donnees.sauvegarde(), "›")),
 
       section("Sur tous mes appareils",
-        ligne("☁️", "Synchronisation", infosSync.connecte ? "Connecté en tant que " + infosSync.nom : "Retrouve tes pages sur ton téléphone et ton ordinateur", () => App.Sync.ouvrir(),
+        ligne("⇄", "Synchronisation", infosSync.connecte ? "Connecté en tant que " + infosSync.nom : "Retrouve tes pages sur ton téléphone et ton ordinateur", () => App.Sync.ouvrir(),
           infosSync.connecte ? App.el("span", { class: "point-etat", "data-etat": infosSync.etat.code, title: infosSync.etat.message }) : "›"),
-        infosSync.connecte ? ligne("📈", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null),
+        infosSync.connecte ? ligne("◫", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null),
 
       section("Notifications",
-        ligne("🔔", "Rappels des tâches", rappelsActifs ? "Activés : une notification à l'heure des tâches (appli ouverte)" : "Désactivés : seul un message dans l'appli s'affiche", async () => {
+        ligne("◔", "Rappels des tâches", rappelsActifs ? "Activés : une notification à l'heure des tâches (appli ouverte)" : "Désactivés : seul un message dans l'appli s'affiche", async () => {
           if (rappelsActifs) App.Rappels.desactiver();
           else await App.Rappels.activer();
           ouvrir();
         }, rappelsActifs ? "Désactiver" : "Activer"),
-        ligne("📲", "Rappels même appli fermée", infosSync.connecte
+        ligne("◔", "Rappels même appli fermée", infosSync.connecte
           ? (pushActif ? "Activés : le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
           : "Demande la synchronisation (ci-dessus) et une adresse https", async () => {
           if (pushActif) await App.Push.desactiver();
@@ -167,12 +168,14 @@ App.Parametres = (function () {
           App.el("button", { type: "button", class: "btn-secondaire", onclick: () => { App.Feuille.fermer(); App.Histoire.annuler(); } }, "↶ Annuler"),
           App.el("button", { type: "button", class: "btn-secondaire", onclick: () => { App.Feuille.fermer(); App.Histoire.retablir(); } }, "↷ Rétablir"))),
 
+      ),
+
       App.el("details", { class: "raccourcis" },
         App.el("summary", null, "⌨ Raccourcis et astuces"),
         App.el("dl", null, RACCOURCIS.map(([touche, texte]) => [App.el("dt", null, touche), App.el("dd", null, texte)]))),
 
-      App.el("p", { class: "aide petit" }, "FocusFlow · version 6.1 · synchro cloud FastAPI, export .ics & stockage IndexedDB."),
-    ]);
+      App.el("p", { class: "aide petit" }, "FocusFlow · version 6.1"),
+    ], { large: true });
   }
 
   // Les boutons ⚙️ (barre latérale et en-tête mobile)
