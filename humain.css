@@ -41,12 +41,6 @@
   }
 }
 
-/* Accent : la couleur par défaut (« violet » dans le code) devient terracotta, en aplat.
-   Les autres couleurs choisies par page restent disponibles. */
-body[data-couleur="violet"] { --accent: #9a4f32; --accent-2: #9a4f32; }
-body[data-couleur] { --accent-2: var(--accent); }
-:root[data-theme="sombre"] body[data-couleur="violet"] { --accent: #d6906b; --accent-2: #d6906b; }
-
 /* Titres en caractères à empattement : plus éditorial, plus chaleureux */
 #titre-page, h1, h2 {
   font-family: var(--police-titre);
