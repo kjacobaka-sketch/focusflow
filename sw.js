@@ -6,10 +6,11 @@
    pour que le téléphone récupère la nouvelle version.
    ===================================================== */
 
-const VERSION = "v25";
+const VERSION = "v26";
 const CACHE = "focusflow-" + VERSION;
 
 const FICHIERS = [
+  "vendor/firebase-bundle.js",
   "./",
   "index.html",
   "style.css",
@@ -51,6 +52,7 @@ const FICHIERS = [
   "js/compte.js",
   "js/push.js",
   "js/analyse.js",
+  "js/cloud.js",
   "js/sync.js",
   "js/parametres.js",
   "manifest.json",

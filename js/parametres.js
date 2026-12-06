@@ -160,7 +160,7 @@ App.Parametres = (function () {
         ligne("◫", "Statistiques", "Tâches terminées, séries, graphiques", () => App.Donnees.stats(), "›"),
         ligne("⌫", "Corbeille", nbCorbeille ? nbCorbeille + " élément" + (nbCorbeille > 1 ? "s" : "") + " récupérable" + (nbCorbeille > 1 ? "s" : "") : "Vide : les éléments supprimés restent 30 jours", () => App.Donnees.corbeille(), nbCorbeille ? App.el("span", { class: "badge" }, String(nbCorbeille)) : "›"),
         ligne("⇩", "Sauvegarde et export", "Fichier JSON, CSV pour Excel ou pandas", () => App.Donnees.sauvegarde(), "›"),
-        infosSync.connecte ? ligne("◫", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null,
+        infosSync.serveur ? ligne("◫", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null,
       ],
       synchro: () => [
         App.el("h2", { class: "reglages-titre" }, "Synchro et rappels"),
@@ -172,7 +172,7 @@ App.Parametres = (function () {
           else await App.Rappels.activer();
           ouvrir();
         }, rappelsActifs ? "Désactiver" : "Activer"),
-        ligne("◔", "Rappels même appli fermée", infosSync.connecte
+        ligne("◔", "Rappels même appli fermée", infosSync.serveur
           ? (pushActif ? "Activés : le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
           : "Demande la synchronisation (ci-dessus) et une adresse https", async () => {
           if (pushActif) await App.Push.desactiver();

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' https://focusflow-35a92.firebaseapp.com https://accounts.google.com https://apis.google.com; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <!-- viewport : indispensable pour que la page s'adapte à l'écran du téléphone -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6366f1">
@@ -209,6 +209,7 @@
   <script src="js/vuesplus.js"></script>
   <script src="js/images.js"></script>
   <script src="js/accueil.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/compte.js"></script>
   <script src="js/push.js"></script>

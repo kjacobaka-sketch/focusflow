@@ -1,0 +1,117 @@
+/* =====================================================================
+   FocusFlow — synchronisation en ligne avec Firebase
+   • Connexion avec un compte Google (Firebase Authentication).
+   • Les données de chaque utilisateur sont dans un seul document :
+       users/{uid} → { donnees: "<JSON>", version: n, maj }
+   • Le document n'est écrit que si la version n'a pas changé entre-temps
+     (sinon un autre appareil a écrit : on relit, on fusionne, on recommence).
+   • Le SDK est fourni dans vendor/firebase-bundle.js (la politique de sécurité
+     n'autorise pas les scripts venus de Google).
+   ===================================================================== */
+(function () {
+  const CONFIG = {
+    apiKey: "AIzaSyD0pI9dyBTlB83nv5sda60VF8jhBqz6vPk",
+    authDomain: "focusflow-35a92.firebaseapp.com",
+    projectId: "focusflow-35a92",
+    storageBucket: "focusflow-35a92.firebasestorage.app",
+    messagingSenderId: "290864850301",
+    appId: "1:290864850301:web:2aef5ff6b88fa4b5759814",
+  };
+  const TAILLE_MAX = 1000000;   // un document Firestore fait au plus 1 Mo
+
+  let fb = null, auth = null, db = null, utilisateur = null;
+  let chargement = null, premierEtat = null, resoudrePremierEtat = null;
+
+  premierEtat = new Promise((resolve) => { resoudrePremierEtat = resolve; });
+
+  function charger() {
+    if (chargement) return chargement;
+    chargement = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "vendor/firebase-bundle.js";
+      script.onload = () => {
+        try {
+          fb = window.FirebaseCloud;
+          const app = fb.initializeApp(CONFIG);
+          auth = fb.getAuth(app);
+          db = fb.getFirestore(app);
+          fb.setPersistence(auth, fb.browserLocalPersistence).catch(() => { /* navigateur sans stockage : tant pis */ });
+          fb.onAuthStateChanged(auth, (u) => {
+            utilisateur = u;
+            resoudrePremierEtat();
+            if (App.Sync && App.Sync.connexionChangee) App.Sync.connexionChangee(u);
+          });
+          resolve();
+        } catch (erreur) { reject(erreur); }
+      };
+      script.onerror = () => reject(new Error("Impossible de charger la synchronisation (vérifie ta connexion)"));
+      document.head.appendChild(script);
+    });
+    return chargement;
+  }
+
+  async function attendre() {
+    await charger();
+    await premierEtat;
+  }
+
+  async function connecter() {
+    await charger();
+    const fournisseur = new fb.GoogleAuthProvider();
+    fournisseur.setCustomParameters({ prompt: "select_account" });
+    const resultat = await fb.signInWithPopup(auth, fournisseur);
+    utilisateur = resultat.user;
+    return { nom: resultat.user.displayName || resultat.user.email || "Compte Google" };
+  }
+
+  async function deconnecter() {
+    if (!chargement) return;
+    await charger();
+    await fb.signOut(auth);
+    utilisateur = null;
+  }
+
+  // Lit les données du compte : { donnees, version } ou { donnees: null, version: 0 }
+  async function lire() {
+    await attendre();
+    if (!utilisateur) { const e = new Error("Non connecté"); e.statut = 401; throw e; }
+    const instantane = await fb.getDoc(fb.doc(db, "users", utilisateur.uid));
+    if (!instantane.exists()) return { donnees: null, version: 0 };
+    const ligne = instantane.data();
+    let donnees = null;
+    try { donnees = JSON.parse(ligne.donnees); } catch (erreur) { donnees = null; }
+    return { donnees: donnees, version: Number(ligne.version) || 0 };
+  }
+
+  // Écrit les données si la version est toujours celle attendue. Renvoie la nouvelle version.
+  async function ecrire(donnees, versionAttendue) {
+    await attendre();
+    if (!utilisateur) { const e = new Error("Non connecté"); e.statut = 401; throw e; }
+    const json = JSON.stringify(donnees);
+    if (json.length > TAILLE_MAX) {
+      throw new Error("Trop de données pour la synchronisation en ligne (plus de 1 Mo). Retire les images ou les fichiers joints.");
+    }
+    const ref = fb.doc(db, "users", utilisateur.uid);
+    let nouvelle = 0;
+    await fb.runTransaction(db, async (t) => {
+      const actuel = await t.get(ref);
+      const versionActuelle = actuel.exists() ? (Number(actuel.data().version) || 0) : 0;
+      if (versionActuelle !== versionAttendue) {
+        const conflit = new Error("conflit"); conflit.conflit = true; throw conflit;
+      }
+      nouvelle = versionActuelle + 1;
+      t.set(ref, { donnees: json, version: nouvelle, maj: fb.serverTimestamp() });
+    });
+    return nouvelle;
+  }
+
+  App.Cloud = {
+    charger: charger,
+    attendre: attendre,
+    connecter: connecter,
+    deconnecter: deconnecter,
+    lire: lire,
+    ecrire: ecrire,
+    utilisateur: () => utilisateur,
+  };
+})();

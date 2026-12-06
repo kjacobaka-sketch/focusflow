@@ -11,15 +11,17 @@ App.Sync = (function () {
   const $ = (id) => document.getElementById(id);
 
   let config = lireConfig();
+  const estConnecte = () => !!(config.token || (config.mode === "cloud" && config.nom));
+  const enLigne = () => config.mode === "cloud";
   let enCours = false;
   let encore = false;          // une nouvelle synchro est demandée pendant qu'une autre tourne
   let minuteur = null;
   let applique = false;        // vrai pendant qu'on applique des données venues du serveur
   let echecs = 0;              // échecs successifs : sert à espacer les nouveaux essais
-  let etat = { code: config.token ? "attente" : "deconnecte", message: "" };
+  let etat = { code: estConnecte() ? "attente" : "deconnecte", message: "" };
 
   function lireConfig() {
-    const defaut = { url: "", token: "", nom: "", version: 0, auto: true };
+    const defaut = { url: "", token: "", nom: "", version: 0, auto: true, mode: "" };
     try { return Object.assign(defaut, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (erreur) { return defaut; }
   }
   function ecrireConfig() {
@@ -48,6 +50,30 @@ App.Sync = (function () {
     }
   }
 
+  // Lecture et écriture : serveur FastAPI, ou Firebase en mode « cloud »
+  async function distantLire() {
+    if (!enLigne()) return requete("GET", "/donnees");
+    try {
+      const r = await App.Cloud.lire();
+      return { statut: 200, donnees: { donnees: r.donnees, version: r.version } };
+    } catch (erreur) {
+      if (erreur.statut === 401) return { statut: 401, donnees: null };
+      throw erreur;
+    }
+  }
+
+  async function distantEcrire(fusion, versionBase) {
+    if (!enLigne()) return requete("PUT", "/donnees", { base_version: versionBase, donnees: versServeur(fusion) });
+    try {
+      const v = await App.Cloud.ecrire(versServeur(fusion), versionBase);
+      return { statut: 200, donnees: { version: v } };
+    } catch (erreur) {
+      if (erreur.conflit) return { statut: 409, donnees: null };
+      if (erreur.statut === 401) return { statut: 401, donnees: null };
+      throw erreur;
+    }
+  }
+
   const messageErreur = (r) => (r.donnees && typeof r.donnees.detail === "string" ? r.donnees.detail
     : r.donnees && Array.isArray(r.donnees.detail) ? "Nom (3 caractères minimum, sans espace) ou mot de passe (8 caractères minimum) invalide"
     : "Erreur du serveur (" + r.statut + ")");
@@ -63,7 +89,7 @@ App.Sync = (function () {
       point.title = message || "";
     }
     const texte = $("texte-sync");
-    if (texte) texte.textContent = config.token ? (code === "sync" ? "Synchronisation…" : code === "ok" ? "Synchronisé" : code === "hors-ligne" ? "Hors ligne" : code === "attente" ? "En attente d'envoi" : code === "erreur" ? "Erreur" : "Synchronisation") : "Synchronisation";
+    if (texte) texte.textContent = estConnecte() ? (code === "sync" ? "Synchronisation…" : code === "ok" ? "Synchronisé" : code === "hors-ligne" ? "Hors ligne" : code === "attente" ? "En attente d'envoi" : code === "erreur" ? "Erreur" : "Synchronisation") : "Synchronisation";
     const dansFeuille = $("sync-statut");
     if (dansFeuille) dansFeuille.textContent = message || "";
   }
@@ -105,14 +131,14 @@ App.Sync = (function () {
   /* ---------- Synchronisation ---------- */
 
   async function synchroniser(manuel) {
-    if (!config.token) return;
+    if (!estConnecte()) return;
     if (enCours) { encore = true; return; }
     enCours = true;
     majEtat("sync", "Synchronisation…");
     try {
       if (App.ImagesDB) await App.ImagesDB.pret();
       for (let essai = 0; essai < 4; essai++) {
-        const lu = await requete("GET", "/donnees");
+        const lu = await distantLire();
         if (lu.statut === 401) { deconnecterLocalement("Session expirée : reconnecte-toi"); return; }
         if (lu.statut !== 200) throw new Error(messageErreur(lu));
 
@@ -129,7 +155,7 @@ App.Sync = (function () {
           ecrireConfig();
           break;
         }
-        const envoi = await requete("PUT", "/donnees", { base_version: lu.donnees.version, donnees: versServeur(fusion) });
+        const envoi = await distantEcrire(fusion, lu.donnees.version);
         if (envoi.statut === 200) { config.version = envoi.donnees.version; ecrireConfig(); break; }
         if (envoi.statut === 409) continue; // un autre appareil a écrit entre-temps : on recommence
         if (envoi.statut === 401) { deconnecterLocalement("Session expirée : reconnecte-toi"); return; }
@@ -143,7 +169,7 @@ App.Sync = (function () {
       const horsLigne = erreur instanceof TypeError; // fetch échoue : pas de réseau ou serveur injoignable
       majEtat(horsLigne ? "hors-ligne" : "erreur", horsLigne ? "Serveur injoignable (hors ligne ?)" : erreur.message);
       echecs++;
-      if (config.token && config.auto && navigator.onLine) planifier(Math.min(5 * 60000, 15000 * 2 ** Math.min(echecs - 1, 5)));
+      if (estConnecte() && config.auto && navigator.onLine) planifier(Math.min(5 * 60000, 15000 * 2 ** Math.min(echecs - 1, 5)));
       if (manuel) App.Toast.afficher(horsLigne ? "Serveur injoignable" : erreur.message);
     } finally {
       enCours = false;
@@ -152,13 +178,15 @@ App.Sync = (function () {
   }
 
   function planifier(delai) {
-    if (!config.token || !config.auto) return;
+    if (!estConnecte() || !config.auto) return;
     clearTimeout(minuteur);
     minuteur = setTimeout(() => synchroniser(false), delai);
   }
 
   function deconnecterLocalement(message) {
+    if (enLigne() && App.Cloud) App.Cloud.deconnecter().catch(() => { /* déjà déconnecté */ });
     config.token = "";
+    config.mode = "";
     config.nom = "";
     config.version = 0;
     ecrireConfig();
@@ -168,7 +196,7 @@ App.Sync = (function () {
 
   // À chaque sauvegarde locale, on synchronise 3 secondes après la dernière modification
   App.ecouteurs.push(() => {
-    if (applique || !config.token) return;
+    if (applique || !estConnecte()) return;
     if (!config.enAttente) { config.enAttente = true; config.attenteDepuis = Date.now(); ecrireConfig(); }
     if (!navigator.onLine) majEtat("hors-ligne", "Hors ligne : tes modifications sont gardées sur cet appareil");
     else if (!enCours) majEtat("attente", "Modifications en attente d'envoi…");
@@ -178,7 +206,11 @@ App.Sync = (function () {
   // Toutes les 20 s (appli visible), on demande au serveur son numéro de version : c'est minuscule.
   // Si un autre appareil a écrit, on synchronise ; sinon rien d'autre n'est téléchargé.
   async function verifierNouveautes() {
-    if (!config.token || !config.auto || enCours || document.hidden || !navigator.onLine) return;
+    if (!estConnecte() || !config.auto || enCours || document.hidden || !navigator.onLine) return;
+    if (enLigne()) {   // Firebase : on relit au plus une fois par minute (quotas gratuits)
+      if (Date.now() - dernierControleEnLigne > 60000) { dernierControleEnLigne = Date.now(); synchroniser(false); }
+      return;
+    }
     try {
       const r = await requete("GET", "/version", null, true, 10000);
       if (r.statut === 401) { deconnecterLocalement("Session expirée : reconnecte-toi"); return; }
@@ -186,17 +218,18 @@ App.Sync = (function () {
       else if (r.statut === 200 && etat.code === "hors-ligne") majEtat("ok", "Synchronisé à " + heure());
     } catch (erreur) { if (etat.code !== "attente") majEtat("hors-ligne", "Serveur injoignable (hors ligne ?)"); }
   }
+  let dernierControleEnLigne = 0;
   setInterval(verifierNouveautes, 20000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { planifier(300); verifierNouveautes(); } });
   window.addEventListener("online", () => planifier(300));
-  window.addEventListener("offline", () => { if (config.token) majEtat("hors-ligne", "Hors ligne : tes modifications sont gardées sur cet appareil"); });
+  window.addEventListener("offline", () => { if (estConnecte()) majEtat("hors-ligne", "Hors ligne : tes modifications sont gardées sur cet appareil"); });
 
 
   /* ---------- Fenêtre de connexion ---------- */
 
   function ouvrir() {
     document.body.classList.remove("menu-ouvert");
-    if (config.token) ouvrirConnecte();
+    if (estConnecte()) ouvrirConnecte();
     else ouvrirConnexion();
   }
 
@@ -261,7 +294,9 @@ App.Sync = (function () {
     }
 
     App.Feuille.ouvrir("Synchronisation", [
-      App.el("p", { class: "aide" }, "Retrouve tes pages sur tous tes appareils (PC + téléphone en 4G) grâce au serveur FastAPI (main.py)."),
+      App.el("p", { class: "aide" }, "Retrouve tes pages sur tous tes appareils. Le plus simple : connecte-toi avec ton compte Google."),
+      App.el("button", { type: "button", class: "btn-primaire bouton-large", onclick: connecterGoogle }, "Se connecter avec Google"),
+      App.el("p", { class: "aide petit" }, "Ou utilise ton propre serveur, ci-dessous :"),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Adresse du serveur (Render ou local)"), url),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Nom d'utilisateur"), nom),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Mot de passe"), mdp),
@@ -278,6 +313,26 @@ App.Sync = (function () {
     ]);
   }
 
+  // Connexion avec Google : les pages sont alors gardées dans Firebase
+  async function connecterGoogle() {
+    try {
+      majEtat("sync", "Connexion à Google…");
+      const r = await App.Cloud.connecter();
+      config.mode = "cloud";
+      config.token = "";
+      config.url = "";
+      config.nom = r.nom;
+      config.version = 0;
+      ecrireConfig();
+      App.Feuille.fermer();
+      await premiereSynchro();
+    } catch (erreur) {
+      majEtat("erreur", "");
+      const annule = erreur && (erreur.code === "auth/popup-closed-by-user" || erreur.code === "auth/cancelled-popup-request");
+      App.Toast.afficher(annule ? "Connexion annulée" : "Connexion Google impossible : " + (erreur.message || erreur));
+    }
+  }
+
   // Une session vient d'être ouverte (connexion, inscription ou récupération du compte)
   async function demarrerSession(donnees) {
     config.token = donnees.token;
@@ -289,7 +344,7 @@ App.Sync = (function () {
 
   // Première connexion : on demande quoi faire si le serveur contient déjà des données
   async function premiereSynchro() {
-    const lu = await requete("GET", "/donnees");
+    const lu = await distantLire();
     if (lu.statut !== 200) { await synchroniser(true); ouvrirConnecte(); return; }
     if (!lu.donnees.donnees) { await synchroniser(true); ouvrirConnecte(); return; }
 
@@ -317,14 +372,14 @@ App.Sync = (function () {
       : "✅ Tout est envoyé" + (config.dernierEnvoi ? " (dernier envoi à " + formatHeure(config.dernierEnvoi) + ")" : "") + ".";
 
     App.Feuille.ouvrir("Synchronisation", [
-      App.el("p", null, "Connecté en tant que ", App.el("strong", null, config.nom), config.url ? " sur " + config.url : " (ce serveur)"),
+      App.el("p", null, "Connecté en tant que ", App.el("strong", null, config.nom), enLigne() ? " avec Google" : config.url ? " sur " + config.url : " (ce serveur)"),
       statut,
       App.el("p", { class: "aide", "data-notr": "" }, bilan),
       App.el("label", { class: "case-form" }, auto, " Synchroniser automatiquement"),
       App.el("div", { class: "actions" },
         App.el("button", { type: "button", class: "btn-primaire", onclick: () => synchroniser(true) }, "Synchroniser maintenant"),
         App.el("button", { type: "button", class: "btn-secondaire", onclick: async () => {
-          try { await requete("POST", "/deconnexion"); } catch (erreur) { /* hors ligne : on se déconnecte quand même ici */ }
+          if (!enLigne()) { try { await requete("POST", "/deconnexion"); } catch (erreur) { /* hors ligne : on se déconnecte quand même ici */ } }
           deconnecterLocalement("Déconnecté");
           App.Feuille.fermer();
         } }, "Se déconnecter")),
@@ -338,11 +393,12 @@ App.Sync = (function () {
 
   // Fermer l'onglet alors que des modifications ne sont pas encore envoyées : on demande confirmation
   window.addEventListener("beforeunload", (e) => {
-    if (config.token && config.enAttente) { e.preventDefault(); e.returnValue = ""; }
+    if (estConnecte() && config.enAttente) { e.preventDefault(); e.returnValue = ""; }
   });
 
   majEtat(etat.code, "");
-  if (config.token) setTimeout(() => synchroniser(false), 1200);
+  if (estConnecte()) setTimeout(() => { if (enLigne()) App.Cloud.charger().catch(() => { /* hors ligne : réessai plus tard */ }); synchroniser(false); }, 1200);
 
-  return { synchroniser: synchroniser, ouvrir: ouvrir, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => !!config.token, infos: () => ({ connecte: !!config.token, nom: config.nom, etat: etat }) };
+  return { synchroniser: synchroniser, ouvrir: ouvrir, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
+    serveur: () => !!config.token, infos: () => ({ connecte: estConnecte(), serveur: !!config.token, nom: config.nom, etat: etat }) };
 })();
