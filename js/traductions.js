@@ -82,7 +82,7 @@
     T("Entre le code de secours que tu as reçu à la création de ton compte, puis choisis un nouveau mot de passe. Tes pages sont conservées. Tous tes appareils devront se reconnecter.", "Enter the recovery code you received when you created your account, then choose a new password. Your pages are kept. All your devices will need to sign in again.", "Introduce el código de recuperación que recibiste al crear tu cuenta y elige una nueva contraseña. Tus páginas se conservan. Todos tus dispositivos tendrán que volver a iniciar sesión."),
     T("Fusionner garde tes pages actuelles et y ajoute celles du fichier (la version la plus récente de chaque page l'emporte). Remplacer efface tout ce qui est sur cet appareil.", "Merge keeps your current pages and adds those from the file (the newest version of each page wins). Replace erases everything on this device.", "Combinar conserva tus páginas actuales y añade las del archivo (gana la versión más reciente de cada página). Reemplazar borra todo lo que hay en este dispositivo."),
     T("Le compte, les pages synchronisées, les liens de partage et les abonnements aux notifications seront", "The account, synced pages, share links and notification subscriptions will be", "La cuenta, las páginas sincronizadas, los enlaces para compartir y las suscripciones a notificaciones serán"),
-    T("Langue / Language", "Langue / Language", "Langue / Language"),
+    T("Langue", "Language", "Idioma"),
     T("Fusionner", "Merge", "Combinar"),
     T("Remplacer", "Replace", "Reemplazar"),
     /* ---------- barre latérale, en-tête, boutons généraux ---------- */

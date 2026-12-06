@@ -6,7 +6,7 @@
    ===================================================== */
 
 App.Parametres = (function () {
-  const THEMES = [["auto", "🌗", "Auto"], ["clair", "☀️", "Clair"], ["sombre", "🌙", "Sombre"]];
+  const THEMES = [["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]];
 
   const PALETTES = [["neutre", "Neutre"], ["ardoise", "Ardoise"], ["chaud", "Chaud"], ["noir", "Noir"]];
   const POLICES = [["systeme", "Système"], ["arrondie", "Arrondie"], ["serif", "Serif"], ["mono", "Mono"]];
@@ -53,13 +53,13 @@ App.Parametres = (function () {
     /* ----- Apparence ----- */
     const themeActuel = App.etat.theme;
     const segment = App.el("div", { class: "segment", role: "radiogroup", "aria-label": "Thème" },
-      THEMES.map(([cle, icone, nom]) => App.el("button", {
+      THEMES.map(([cle, nom]) => App.el("button", {
         type: "button", role: "radio", "aria-checked": String(themeActuel === cle), class: themeActuel === cle ? "actif" : "",
         onclick: () => { App.definirTheme(cle); ouvrir(); },
-      }, icone + " " + nom)));
+      }, nom)));
 
     // Petit sélecteur à plusieurs boutons pour un réglage (palette, police)
-    const choix = (nom, liste, cle) => App.el("div", { class: "segment", role: "radiogroup", "aria-label": nom },
+    const choix = (nom, liste, cle, variante) => App.el("div", { class: "segment" + (variante ? " " + variante : ""), role: "radiogroup", "aria-label": nom },
       liste.map(([valeur, libelle]) => App.el("button", {
         type: "button", role: "radio", "aria-checked": String(App.etat.reglages[cle] === valeur), class: App.etat.reglages[cle] === valeur ? "actif" : "",
         "data-valeur": valeur,
@@ -113,8 +113,8 @@ App.Parametres = (function () {
     }
 
     App.Feuille.ouvrir("Paramètres", [
-      section("Langue / Language",
-        App.el("div", { class: "segment", role: "radiogroup", "aria-label": "Langue / Language", "data-notr": "" },
+      section("Langue",
+        App.el("div", { class: "segment", role: "radiogroup", "aria-label": "Langue", "data-notr": "" },
           Object.keys(App.LANGUES).map((code) => App.el("button", {
             type: "button", role: "radio", "aria-checked": String(App.langue === code), class: App.langue === code ? "actif" : "",
             "data-valeur": code, onclick: () => App.definirLangue(code),
@@ -124,10 +124,10 @@ App.Parametres = (function () {
         segment,
         App.el("p", { class: "aide petit" }, SOUS_TITRE_THEME[themeActuel]),
         App.el("label", { class: "titre-champ" }, "Palette"),
-        choix("Palette", PALETTES, "palette"),
+        choix("Palette", PALETTES, "palette", "quatre"),
         App.el("p", { class: "aide petit" }, AIDE_PALETTE[App.etat.reglages.palette]),
         App.el("label", { class: "titre-champ" }, "Police"),
-        choix("Police", POLICES, "police"),
+        choix("Police", POLICES, "police", "quatre"),
         App.el("label", { class: "ligne-interrupteur" },
           App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Mode compact"), App.el("small", null, "Des blocs plus serrés pour voir plus de contenu")),
           compact),
