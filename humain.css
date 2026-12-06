@@ -1,0 +1,61 @@
+/* =====================================================================
+   FocusFlow — thème « humain » : papier crème, encre, un seul accent chaleureux.
+   Chargé en dernier : il redéfinit les couleurs, sans toucher à la structure.
+   ===================================================================== */
+
+:root {
+  --police-titre: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --police: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rayon: 12px;
+}
+
+/* Thème clair : papier, encre brune, séparations douces */
+:root, :root[data-theme="clair"] {
+  --fond: #f7f4ee;
+  --carte: #fffdf9;
+  --lateral: #efebe3;
+  --texte: #2a2723;
+  --discret: #736b5f;
+  --ligne: #e3dccf;
+  --survol: #ece7dd;
+  --ombre: 0 8px 24px -12px rgba(60, 45, 25, .22), 0 1px 3px rgba(60, 45, 25, .06);
+  --ombre-douce: 0 1px 2px rgba(60, 45, 25, .06);
+}
+
+/* Thème sombre : brun chaud plutôt que bleu-noir */
+:root[data-theme="sombre"] {
+  --fond: #1b1916;
+  --carte: #24211c;
+  --lateral: #1f1c18;
+  --texte: #ece6db;
+  --discret: #a79d8d;
+  --ligne: #3a352d;
+  --survol: #2a261f;
+  --ombre: 0 12px 28px -12px rgba(0, 0, 0, .6);
+  --ombre-douce: 0 1px 2px rgba(0, 0, 0, .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #1b1916; --carte: #24211c; --lateral: #1f1c18; --texte: #ece6db;
+    --discret: #a79d8d; --ligne: #3a352d; --survol: #2a261f;
+  }
+}
+
+/* Accent : la couleur par défaut (« violet » dans le code) devient terracotta, en aplat.
+   Les autres couleurs choisies par page restent disponibles. */
+body[data-couleur="violet"] { --accent: #9a4f32; --accent-2: #9a4f32; }
+body[data-couleur] { --accent-2: var(--accent); }
+:root[data-theme="sombre"] body[data-couleur="violet"] { --accent: #d6906b; --accent-2: #d6906b; }
+
+/* Titres en caractères à empattement : plus éditorial, plus chaleureux */
+#titre-page, h1, h2 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* Plus de halo flou en haut de page */
+.bandeau { background: none !important; box-shadow: none !important; }
+
+/* Boutons et barres sans reflet : aplats */
+.btn-primaire, .nouvelle-page { box-shadow: 0 1px 2px rgba(60, 45, 25, .18) !important; }

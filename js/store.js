@@ -162,7 +162,7 @@ App.demo = function () {
   };
 
   const projets = {
-    id: App.id(), titre: g("Mes projets"), icone: "🚀", couleur: "bleu", maj: Date.now(),
+    id: App.id(), titre: g("Mes projets"), icone: "🚀", couleur: "violet", maj: Date.now(),
     blocs: [
       b("tache", "Finir mon gestionnaire de blocs", { fait: true }),
       b("tache", "Le publier sur GitHub Pages", { tags: ["projet"] }),
