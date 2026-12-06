@@ -160,7 +160,15 @@ App.MenuPage = (function () {
     }
   }
 
+  let ongletPage = "apparence";
+
   function ouvrir() {
+    if (App.Vues.active()) return;
+    ongletPage = "apparence";
+    rendre();
+  }
+
+  function rendre() {
     if (App.Vues.active()) return;   // les vues (Aujourd'hui…) ne sont pas des pages
     const page = App.page();
     const taches = page.blocs.filter((b) => b.type === "tache");
@@ -182,7 +190,7 @@ App.MenuPage = (function () {
           App.sauver();
           App.afficherEntete();
           App.afficherPages();
-          ouvrir();
+          rendre();
         },
       }, App.el("span", { class: "pastille", "data-c": c, "aria-hidden": "true" }), App.el("strong", null, NOMS_COULEURS[c]))));
 
@@ -195,28 +203,39 @@ App.MenuPage = (function () {
           App.sauver();
           App.afficherEntete();
           App.afficherPages();
-          ouvrir();
+          rendre();
         },
       }, i)));
 
     const peutPartager = typeof navigator.share === "function";
 
-    App.Feuille.ouvrir("Options de la page", [
-      resume,
+    const ONGLETS = [
+      ["apparence", "◐", "Apparence"],
+      ["organiser", "≡", "Organiser"],
+      ["partager", "↗", "Partager"],
+      ["sensible", "!", "Zone sensible"],
+    ];
 
-      section("Apparence",
+    const volets = {
+      apparence: () => [
+        App.el("h2", { class: "reglages-titre" }, "Apparence"),
+        App.el("p", { class: "reglages-sous" }, "Couleur et icône de cette page"),
         reglage("Couleur", couleurs),
-        reglage("Icône", icones)),
-
-      section("Organiser",
+        reglage("Icône", icones),
+      ],
+      organiser: () => [
+        App.el("h2", { class: "reglages-titre" }, "Organiser"),
+        App.el("p", { class: "reglages-sous" }, "Favoris, historique et copies"),
         ligne(page.favori ? "★" : "☆", page.favori ? "Retirer des favoris" : "Mettre en favori", "Les favoris restent en haut du menu des pages", () => {
           App.basculerFavori();
-          ouvrir();
+          rendre();
         }),
         ligne("↺", "Historique des versions", "Revenir à une version précédente de la page", () => App.Versions.ouvrir(page)),
-        ligne("⧉", "Dupliquer la page", "Crée une copie avec tous les blocs", () => dupliquerPage(page))),
-
-      section("Partager",
+        ligne("⧉", "Dupliquer la page", "Crée une copie avec tous les blocs", () => dupliquerPage(page)),
+      ],
+      partager: () => [
+        App.el("h2", { class: "reglages-titre" }, "Partager"),
+        App.el("p", { class: "reglages-sous" }, "Envoyer, copier ou exporter la page"),
         peutPartager ? ligne("↑", "Partager…", "Messages, WhatsApp, e-mail… (menu de ton appareil)", () => partager(page)) : null,
         ligne("↗", "Lien de partage (lecture seule)", App.Sync.connecte() ? "Une page web que tu peux désactiver à tout moment" : "Demande la synchronisation (Paramètres)", () => lienDePartage(page)),
         ligne("▤", "Copier le texte", "Pour le coller où tu veux", async () => {
@@ -231,14 +250,30 @@ App.MenuPage = (function () {
           App.Feuille.fermer();
           setTimeout(() => window.print(), 250);
         }),
-        App.el("p", { class: "aide petit" }, "Le partage envoie une copie du texte. Pour retrouver tes pages sur plusieurs appareils, utilise plutôt la synchronisation (Paramètres).")),
-
-      section("Zone sensible",
+        App.el("p", { class: "aide petit" }, "Le partage envoie une copie du texte. Pour retrouver tes pages sur plusieurs appareils, utilise plutôt la synchronisation (Paramètres)."),
+      ],
+      sensible: () => [
+        App.el("h2", { class: "reglages-titre" }, "Zone sensible"),
+        App.el("p", { class: "reglages-sous" }, "Actions qui ne se défont pas simplement"),
         ligne("⌫", "Supprimer la page", "Elle reste 30 jours dans la corbeille", () => {
           App.Feuille.fermer();
           App.supprimerPage(page.id);
-        }, true)),
-    ]);
+        }, true),
+      ],
+    };
+
+    const liste = App.el("nav", { class: "reglages-nav", "aria-label": "Sections des options de la page" },
+      ONGLETS.map(([cle, icone, nom]) => App.el("button", {
+        type: "button", class: "reglages-onglet" + (ongletPage === cle ? " actif" : ""),
+        ...(ongletPage === cle ? { "aria-current": "page" } : {}),
+        onclick: () => { ongletPage = cle; rendre(); },
+      }, App.el("span", { class: "reglages-icone", "aria-hidden": "true" }, icone), App.el("span", null, nom))));
+
+    App.Feuille.ouvrir("Options de la page", [
+      App.el("div", { class: "reglages-disposition" },
+        liste,
+        App.el("div", { class: "reglages-contenu" }, resume, volets[ongletPage]())),
+    ], { large: true });
   }
 
   return { ouvrir: ouvrir };

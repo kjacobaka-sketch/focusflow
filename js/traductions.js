@@ -641,6 +641,11 @@
     T("lier une autre page (liens retour en bas de page)", "link another page (back links at the bottom of the page)", "enlazar otra página (enlaces de vuelta al final de la página)"),
     T("palette de commandes : pages, tâches, actions", "command palette: pages, tasks, actions", "paleta de comandos: páginas, tareas, acciones"),
     T("synchroniser ou sauvegarder", "sync or save", "sincronizar o guardar"),
+    T("Couleur et icône de cette page", "Color and icon for this page", "Color e icono de esta página"),
+    T("Favoris, historique et copies", "Favorites, history and copies", "Favoritos, historial y copias"),
+    T("Envoyer, copier ou exporter la page", "Send, copy or export the page", "Enviar, copiar o exportar la página"),
+    T("Actions qui ne se défont pas simplement", "Actions that can't be easily undone", "Acciones que no se deshacen fácilmente"),
+    T("Organiser", "Organize", "Organizar"),
   ];
 
   /* ---------- règles pour les textes composés ---------- */
