@@ -629,6 +629,18 @@
     T("Tes pages sur tous tes appareils, et les notifications", "Your pages on all your devices, and notifications", "Tus páginas en todos tus dispositivos, y las notificaciones"),
     T("Installation, astuces et raccourcis", "Install, tips and shortcuts", "Instalación, consejos y atajos"),
     T("Sections des paramètres", "Settings sections", "Secciones de ajustes"),
+    T("Copie impossible ici", "Copy failed here", "No se pudo copiar aquí"),
+    T("Le partage n'est pas disponible sur cet appareil", "Sharing isn't available on this device", "Compartir no está disponible en este dispositivo"),
+    T("Lien de partage", "Share link", "Enlace para compartir"),
+    T("Renseigne l'adresse du serveur dans la synchronisation", "Enter the server address in sync settings", "Indica la dirección del servidor en la sincronización"),
+    T("Revenir à une version précédente de la page", "Go back to an earlier version of the page", "Volver a una versión anterior de la página"),
+    T("Toujours clair", "Always light", "Siempre claro"),
+    T("Toujours sombre", "Always dark", "Siempre oscuro"),
+    T("choisir le type d'un bloc", "choose a block's type", "elegir el tipo de un bloque"),
+    T("fermer un menu, quitter le focus", "close a menu, leave focus mode", "cerrar un menú, salir del modo enfoque"),
+    T("lier une autre page (liens retour en bas de page)", "link another page (back links at the bottom of the page)", "enlazar otra página (enlaces de vuelta al final de la página)"),
+    T("palette de commandes : pages, tâches, actions", "command palette: pages, tasks, actions", "paleta de comandos: páginas, tareas, acciones"),
+    T("synchroniser ou sauvegarder", "sync or save", "sincronizar o guardar"),
   ];
 
   /* ---------- règles pour les textes composés ---------- */
