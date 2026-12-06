@@ -288,7 +288,7 @@
 
     /* ---------- recherche ---------- */
     T("Dans les blocs", "In blocks", "En los bloques"),
-    T("cherche dans tous tes blocs de toutes tes pages", "searches every block of every page", "busca en todos los bloques de todas tus páginas"),
+    T("ouvre la recherche dans tous les blocs de toutes les pages", "opens search across all blocks on all pages", "abre la búsqueda en todos los bloques de todas las páginas"),
 
     /* ---------- modèles de pages ---------- */
     T("Page vierge", "Blank page", "Página en blanco"),
@@ -309,17 +309,17 @@
 
     /* ---------- accueil / bienvenue ---------- */
     T("Bienvenue sur FocusFlow", "Welcome to FocusFlow", "Bienvenido a FocusFlow"),
-    T("Tes tâches et tes idées dans de simples blocs. Quelques repères pour bien démarrer :", "Your tasks and ideas in simple blocks. A few pointers to get started:", "Tus tareas e ideas en bloques sencillos. Algunas pistas para empezar:"),
+    T("Des tâches et des notes, organisées en blocs. Voici les gestes utiles :", "Tasks and notes, organized in blocks. Here are the useful gestures:", "Tareas y notas, organizadas en bloques. Estos son los gestos útiles:"),
     T("Tape « / » dans un bloc", "Type “/” in a block", "Teclea «/» en un bloque"),
-    T("pour choisir son type : titre, tâche, liste, image…", "to choose its type: heading, task, list, image…", "para elegir su tipo: título, tarea, lista, imagen…"),
-    T("Ajoute une date aux tâches", "Add a date to tasks", "Añade una fecha a las tareas"),
-    T("et retrouve-les dans Aujourd'hui, le Tableau et le Calendrier", "and find them in Today, the Board and the Calendar", "y encuéntralas en Hoy, el Tablero y el Calendario"),
-    T("Décale une tâche sous une autre", "Indent a task under another", "Sangra una tarea bajo otra"),
-    T("pour en faire une sous-tâche, avec sa progression", "to make it a subtask, with its own progress", "para convertirla en subtarea, con su progreso"),
-    T("Le menu Options de chaque page", "Each page's Options menu", "El menú Opciones de cada página"),
-    T("couleur, favori, partage, copie…", "color, favorite, sharing, copy…", "color, favorito, compartir, copia…"),
+    T("pour changer son type : titre, tâche, liste, image", "to change its type: heading, task, list, image", "para cambiar su tipo: título, tarea, lista, imagen"),
+    T("Ajoute une date à une tâche", "Add a date to a task", "Añade una fecha a una tarea"),
+    T("elle apparaît dans Aujourd'hui, le tableau et le calendrier", "it shows up in Today, the board and the calendar", "aparece en Hoy, el tablero y el calendario"),
+    T("Décale un bloc avec Tab", "Indent a block with Tab", "Sangra un bloque con Tab"),
+    T("il devient une sous-tâche, avec sa propre progression", "it becomes a subtask, with its own progress", "se convierte en subtarea, con su propio progreso"),
+    T("Options de chaque page", "Options for each page", "Opciones de cada página"),
+    T("couleur, favori, partage, copie", "color, favorite, sharing, copy", "color, favorito, compartir, copiar"),
     T("thème, palettes, sauvegarde, synchronisation, rappels", "theme, palettes, backup, sync, reminders", "tema, paletas, copia de seguridad, sincronización, recordatorios"),
-    T("C'est parti", "Let's go", "¡Vamos!"),
+    T("Commencer", "Start", "Empezar"),
     T("Revoir la présentation", "Replay the welcome tour", "Ver de nuevo la presentación"),
     T("Les astuces de bienvenue", "The welcome tips", "Los consejos de bienvenida"),
     T("Ctrl + K", "Ctrl + K", "Ctrl + K"),

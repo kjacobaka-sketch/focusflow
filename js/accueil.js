@@ -12,22 +12,22 @@ App.Accueil = (function () {
   const ecrire = () => { try { localStorage.setItem(CLE, "1"); } catch (e) { /* tant pis : on reverra l'accueil */ } };
 
   const ASTUCES = [
-    ["⌨", "Tape « / » dans un bloc", "pour choisir son type : titre, tâche, liste, image…"],
-    ["◷", "Ajoute une date aux tâches", "et retrouve-les dans Aujourd'hui, le Tableau et le Calendrier"],
-    ["↳", "Décale une tâche sous une autre", "pour en faire une sous-tâche, avec sa progression"],
-    ["⋯", "Le menu Options de chaque page", "couleur, favori, partage, copie…"],
+    ["⌨", "Tape « / » dans un bloc", "pour changer son type : titre, tâche, liste, image"],
+    ["◷", "Ajoute une date à une tâche", "elle apparaît dans Aujourd'hui, le tableau et le calendrier"],
+    ["↳", "Décale un bloc avec Tab", "il devient une sous-tâche, avec sa propre progression"],
+    ["⋯", "Options de chaque page", "couleur, favori, partage, copie"],
     ["⚙", "Paramètres", "thème, palettes, sauvegarde, synchronisation, rappels"],
-    ["⌕", "Ctrl + K", "cherche dans tous tes blocs de toutes tes pages"],
+    ["⌕", "Ctrl + K", "ouvre la recherche dans tous les blocs de toutes les pages"],
   ];
 
   function ouvrir() {
     App.Feuille.ouvrir("Bienvenue sur FocusFlow", [
-      App.el("p", { class: "aide" }, "Tes tâches et tes idées dans de simples blocs. Quelques repères pour bien démarrer :"),
+      App.el("p", { class: "aide" }, "Des tâches et des notes, organisées en blocs. Voici les gestes utiles :"),
       App.el("ul", { class: "astuces" }, ASTUCES.map(([icone, titre, texte]) =>
         App.el("li", null,
           App.el("span", { class: "ligne-icone", "aria-hidden": "true" }, icone),
           App.el("span", { class: "ligne-texte" }, App.el("strong", null, titre), App.el("small", null, texte))))),
-      App.el("button", { type: "button", id: "accueil-ok", class: "btn-primaire", onclick: () => App.Feuille.fermer() }, "C'est parti"),
+      App.el("button", { type: "button", id: "accueil-ok", class: "btn-primaire", onclick: () => App.Feuille.fermer() }, "Commencer"),
     ], { surFermeture: ecrire });
   }
 
