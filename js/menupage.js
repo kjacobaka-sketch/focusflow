@@ -111,6 +111,11 @@ App.MenuPage = (function () {
       App.el("span", { class: "ligne-droite" }, "›"));
   }
 
+  // Même présentation que le menu Paramètres : un réglage = un titre, une aide, puis son contrôle
+  function reglage(titre, ...controle) {
+    return App.el("div", { class: "reglage" }, App.el("div", { class: "reglage-tete" }, App.el("strong", null, titre)), ...controle);
+  }
+
   function section(titre, ...contenu) {
     return App.el("section", { class: "param-section" }, App.el("h3", { class: "titre-section" }, titre), ...contenu);
   }
@@ -167,10 +172,11 @@ App.MenuPage = (function () {
         App.el("strong", null, page.titre || "Sans titre"),
         App.el("small", null, taches.length ? faites + " / " + taches.length + " tâche" + (taches.length > 1 ? "s" : "") + " terminée" + (faites > 1 ? "s" : "") : "Aucune tâche")));
 
-    const couleurs = App.el("div", { class: "couleurs", role: "group", "aria-label": "Couleur de la page" },
+    const couleurs = App.el("div", { class: "cartes-choix cartes-couleur", role: "radiogroup", "aria-label": "Couleur de la page" },
       App.COULEURS_PAGE.map((c) => App.el("button", {
-        type: "button", class: "pastille" + (page.couleur === c ? " choisie" : ""), "data-c": c,
-        title: NOMS_COULEURS[c], "aria-label": "Couleur " + NOMS_COULEURS[c],
+        type: "button", role: "radio", "aria-checked": String(page.couleur === c),
+        class: "carte-choix" + (page.couleur === c ? " actif" : ""),
+        "aria-label": "Couleur " + NOMS_COULEURS[c],
         onclick: () => {
           page.couleur = c;
           App.sauver();
@@ -178,11 +184,12 @@ App.MenuPage = (function () {
           App.afficherPages();
           ouvrir();
         },
-      })));
+      }, App.el("span", { class: "pastille", "data-c": c, "aria-hidden": "true" }), App.el("strong", null, NOMS_COULEURS[c]))));
 
-    const icones = App.el("div", { class: "icones", role: "group", "aria-label": "Icône de la page" },
+    const icones = App.el("div", { class: "cartes-choix cartes-icone", role: "radiogroup", "aria-label": "Icône de la page" },
       App.ICONES.map((i) => App.el("button", {
-        type: "button", class: "choix-icone" + (page.icone === i ? " choisie" : ""), "aria-label": "Icône " + i,
+        type: "button", role: "radio", "aria-checked": String(page.icone === i),
+        class: "carte-choix carte-icone" + (page.icone === i ? " actif" : ""), "aria-label": "Icône " + i,
         onclick: () => {
           page.icone = i;
           App.sauver();
@@ -198,36 +205,36 @@ App.MenuPage = (function () {
       resume,
 
       section("Apparence",
-        App.el("div", { class: "champ-form" }, App.el("label", null, "Couleur"), couleurs),
-        App.el("div", { class: "champ-form" }, App.el("label", null, "Icône"), icones)),
+        reglage("Couleur", couleurs),
+        reglage("Icône", icones)),
 
       section("Organiser",
         ligne(page.favori ? "★" : "☆", page.favori ? "Retirer des favoris" : "Mettre en favori", "Les favoris restent en haut du menu des pages", () => {
           App.basculerFavori();
           ouvrir();
         }),
-        ligne("🕘", "Historique des versions", "Revenir à une version précédente de la page", () => App.Versions.ouvrir(page)),
+        ligne("↺", "Historique des versions", "Revenir à une version précédente de la page", () => App.Versions.ouvrir(page)),
         ligne("⧉", "Dupliquer la page", "Crée une copie avec tous les blocs", () => dupliquerPage(page))),
 
       section("Partager",
-        peutPartager ? ligne("📤", "Partager…", "Messages, WhatsApp, e-mail… (menu de ton appareil)", () => partager(page)) : null,
-        ligne("🔗", "Lien de partage (lecture seule)", App.Sync.connecte() ? "Une page web que tu peux désactiver à tout moment" : "Demande la synchronisation (Paramètres)", () => lienDePartage(page)),
-        ligne("📋", "Copier le texte", "Pour le coller où tu veux", async () => {
+        peutPartager ? ligne("↑", "Partager…", "Messages, WhatsApp, e-mail… (menu de ton appareil)", () => partager(page)) : null,
+        ligne("↗", "Lien de partage (lecture seule)", App.Sync.connecte() ? "Une page web que tu peux désactiver à tout moment" : "Demande la synchronisation (Paramètres)", () => lienDePartage(page)),
+        ligne("▤", "Copier le texte", "Pour le coller où tu veux", async () => {
           App.Toast.afficher((await copier(texteDePage(page))) ? "Texte copié" : "Copie impossible ici");
         }),
-        ligne("✉️", "Envoyer par e-mail", "Ouvre ton application de messagerie", () => envoyerParMail(page)),
-        ligne("⬇️", "Télécharger (.md)", "Un fichier texte lisible partout", () => {
+        ligne("@", "Envoyer par e-mail", "Ouvre ton application de messagerie", () => envoyerParMail(page)),
+        ligne("⇩", "Télécharger (.md)", "Un fichier texte lisible partout", () => {
           App.telecharger(nomFichier(page), texteDePage(page), "text/markdown;charset=utf-8");
           App.Toast.afficher("Fichier téléchargé");
         }),
-        ligne("🖨️", "Imprimer ou enregistrer en PDF", null, () => {
+        ligne("▣", "Imprimer ou enregistrer en PDF", null, () => {
           App.Feuille.fermer();
           setTimeout(() => window.print(), 250);
         }),
         App.el("p", { class: "aide petit" }, "Le partage envoie une copie du texte. Pour retrouver tes pages sur plusieurs appareils, utilise plutôt la synchronisation (Paramètres).")),
 
       section("Zone sensible",
-        ligne("🗑", "Supprimer la page", "Elle reste 30 jours dans la corbeille", () => {
+        ligne("⌫", "Supprimer la page", "Elle reste 30 jours dans la corbeille", () => {
           App.Feuille.fermer();
           App.supprimerPage(page.id);
         }, true)),
