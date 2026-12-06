@@ -44,6 +44,9 @@ App.Feuille = (function () {
     retour.hidden = !(options.retour !== undefined ? options.retour : depuisParametres && texteTitre !== "Paramètres");
     if (!d.open) d.showModal();
     corps.scrollTop = 0;
+    // Le focus part sur le titre, pas sur le bouton × (évite le trait de focus qui clignote)
+    titre.setAttribute("tabindex", "-1");
+    try { titre.focus({ preventScroll: true }); } catch (e) { /* pas grave */ }
   }
 
   function fermer() { if (d.open) d.close(); }
