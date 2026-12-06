@@ -85,12 +85,12 @@ def test_lien_entre_pages(appli):
     ouvrir_page_demo(appli, 0)
     appli.locator('[contenteditable="true"]:not(#titre-page)').first.click()
     appli.keyboard.press("End")
-    appli.keyboard.type(" [[My")
+    appli.keyboard.type(" [[Exam")
     appli.wait_for_timeout(300)
     appli.keyboard.press("Enter")
     appli.wait_for_timeout(300)
     liens = appli.evaluate("[...document.querySelectorAll('a.lien-page')].map(a => a.textContent)")
-    assert "My projects" in liens
+    assert "Example project" in liens
 
 
 def test_barre_se_cache_en_descendant(appli):

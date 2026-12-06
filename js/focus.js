@@ -39,7 +39,7 @@
 
   function afficher() {
     affichage.textContent = mmss(restant);
-    libelle.textContent = mode === "travail" ? "🎯 Travail" : "☕ Pause";
+    libelle.textContent = mode === "travail" ? "Travail" : "Pause";
     panneau.dataset.mode = mode;
     boutonDemarrer.textContent = enCours ? "⏸ Pause" : "▶ Démarrer";
     compte.textContent = (App.etat.stats.pomodoros[App.aujourdhui()] || 0) + " aujourd'hui";
@@ -78,7 +78,7 @@
     mode = etaitTravail ? "pause" : "travail";
     restant = duree(mode);
     bip();
-    const message = etaitTravail ? "Bravo ! Pause de " + PRESETS[preset][1] + " min ☕" : "La pause est finie : au travail 🎯";
+    const message = etaitTravail ? "Bravo ! Pause de " + PRESETS[preset][1] + " min ☕" : "La pause est finie : au travail";
     App.Toast.afficher(message, { duree: 8000 });
     if (App.etat.reglages.rappels && "Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistration().then((r) => r && r.showNotification("Pomodoro", { body: message, icon: "icons/icon-192.png", tag: "pomodoro" })).catch(() => {});
@@ -144,7 +144,7 @@
     document.body.classList.toggle("focus", veut);
     document.body.classList.remove("menu-ouvert");
     $("btn-focus").setAttribute("aria-pressed", String(veut));
-    $("btn-focus").textContent = veut ? "✕ Quitter le focus" : "🎯 Focus";
+    $("btn-focus").textContent = veut ? "Quitter le focus" : "Focus";
     afficher();
   }
 

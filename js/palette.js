@@ -20,15 +20,15 @@ App.Palette = (function () {
   function actions() {
     const liste = [
       { icone: "＋", nom: "Nouvelle page", cles: "nouvelle page creer ajouter", aller: () => App.Modeles.ouvrir() },
-      { icone: "📅", nom: "Aujourd'hui", cles: "aujourd'hui vue today", aller: () => App.Vues.ouvrir({ type: "aujourdhui" }) },
+      { icone: "◷", nom: "Aujourd'hui", cles: "aujourd'hui vue today", aller: () => App.Vues.ouvrir({ type: "aujourdhui" }) },
       { icone: "⚠️", nom: "En retard", cles: "retard vue", aller: () => App.Vues.ouvrir({ type: "retard" }) },
       { icone: "🗓", nom: "À venir", cles: "venir vue", aller: () => App.Vues.ouvrir({ type: "avenir" }) },
       { icone: "▦", nom: "Tableau", cles: "tableau kanban vue", aller: () => App.Vues.ouvrir({ type: "tableau" }) },
       { icone: "🗓️", nom: "Calendrier", cles: "calendrier vue", aller: () => App.Vues.ouvrir({ type: "calendrier" }) },
-      { icone: "🎯", nom: "Mode focus", cles: "focus concentration pomodoro", aller: () => document.getElementById("btn-focus").click() },
-      { icone: "🔎", nom: "Nouveau filtre", cles: "filtre nouveau creer", aller: () => App.Filtres.ouvrirEditeur() },
-      { icone: "🎯", nom: "Objectif de la semaine", cles: "objectif semaine", aller: () => App.Objectif.ouvrir() },
-      { icone: "⚙️", nom: "Paramètres", cles: "parametres reglages langue theme", aller: () => App.Parametres.ouvrir() },
+      { icone: "◎", nom: "Mode focus", cles: "focus concentration pomodoro", aller: () => document.getElementById("btn-focus").click() },
+      { icone: "⌕", nom: "Nouveau filtre", cles: "filtre nouveau creer", aller: () => App.Filtres.ouvrirEditeur() },
+      { icone: "◎", nom: "Objectif de la semaine", cles: "objectif semaine", aller: () => App.Objectif.ouvrir() },
+      { icone: "⚙", nom: "Paramètres", cles: "parametres reglages langue theme", aller: () => App.Parametres.ouvrir() },
     ];
     if (!App.Vues.active()) {
       liste.push({ icone: "🕘", nom: "Historique des versions de cette page", cles: "historique versions restaurer", aller: () => App.Versions.ouvrir() });
@@ -55,7 +55,7 @@ App.Palette = (function () {
     // Filtres enregistrés
     App.Filtres.liste()
       .filter((f) => !q || App.simplifier(f.nom).includes(q))
-      .forEach((f) => resultat.push({ icone: "🔎", nom: f.nom, brut: true, detail: App.tr("Filtre"), aller: () => App.Vues.ouvrir({ type: "filtre", id: f.id }) }));
+      .forEach((f) => resultat.push({ icone: "⌕", nom: f.nom, brut: true, detail: App.tr("Filtre"), aller: () => App.Vues.ouvrir({ type: "filtre", id: f.id }) }));
 
     // Actions
     actions()

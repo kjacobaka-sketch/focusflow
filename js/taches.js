@@ -115,7 +115,7 @@ App.creerMeta = function (bloc) {
       class: "chip date " + App.statutDate(bloc),
       title: "Modifier la date",
       onclick: () => App.ouvrirDetails(bloc.id),
-    }, "📅 " + App.etiquetteDate(bloc.echeance, bloc.heure) + (bloc.repete ? " 🔁" : "")));
+    }, App.etiquetteDate(bloc.echeance, bloc.heure) + (bloc.repete ? " ↻" : "")));
   }
   bloc.tags.forEach((tag) => {
     pastilles.push(App.el("button", {
@@ -183,7 +183,7 @@ App.ouvrirDetails = function (id) {
   const boutonRappels = App.el("button", { type: "button", class: "btn-secondaire", onclick: async () => {
     await App.Rappels.activer();
     majRappels();
-  } }, "🔔 Activer les rappels");
+  } }, "Activer les rappels");
   function majRappels() {
     const actifs = App.Rappels.actifs();
     etatRappels.textContent = actifs
@@ -238,7 +238,7 @@ App.Rappels = (function () {
     if (permission === "default") permission = await Notification.requestPermission();
     App.etat.reglages.rappels = permission === "granted";
     App.sauver();
-    App.Toast.afficher(permission === "granted" ? "Rappels activés 🔔"
+    App.Toast.afficher(permission === "granted" ? "Rappels activés"
       : "Notifications bloquées : autorise-les dans les réglages du site");
     return permission === "granted";
   }

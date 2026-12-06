@@ -210,7 +210,7 @@
         const detail = document.createElement("button");
         detail.type = "button";
         detail.className = "detail";
-        detail.textContent = "📅";
+        detail.textContent = "◷";
         detail.setAttribute("aria-label", "Date, rappel et tags");
         detail.addEventListener("click", () => App.ouvrirDetails(bloc.id));
         contenu.append(detail);

@@ -77,7 +77,7 @@ App.agrandirImage = async function (bloc) {
   if (!src) return;
   const img = App.el("img", { class: "image-grande", src: src, alt: bloc.texte || "Image" });
   const barre = App.el("div", { class: "actions", style: "margin-top:12px" },
-    App.el("button", { type: "button", class: "btn-secondaire", onclick: () => { App.Feuille.fermer(); App.choisirImage(bloc.id); } }, "🖼 Changer l'image"),
-    App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.telechargerImageBloc(bloc) }, "⬇️ Télécharger"));
+    App.el("button", { type: "button", class: "btn-secondaire", onclick: () => { App.Feuille.fermer(); App.choisirImage(bloc.id); } }, "Changer l'image"),
+    App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.telechargerImageBloc(bloc) }, "⬇ Télécharger"));
   App.Feuille.ouvrir(bloc.texte || "Image", [img, barre], { large: true });
 };

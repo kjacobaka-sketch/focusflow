@@ -98,7 +98,7 @@ App.Parametres = (function () {
     /* ----- Application ----- */
     let installation;
     if (App.Installation.dejaInstallee()) {
-      installation = App.el("p", { class: "aide" }, "✅ L'appli est installée sur cet appareil.");
+      installation = App.el("p", { class: "aide" }, "L'appli est installée sur cet appareil.");
     } else if (App.Installation.disponible()) {
       installation = ligne("📲", "Installer l'appli", "L'ajouter à l'écran d'accueil, comme une vraie appli", async () => {
         await App.Installation.lancer();
@@ -106,10 +106,10 @@ App.Parametres = (function () {
       }, "Installer");
     } else if (location.protocol === "file:") {
       installation = App.el("p", { class: "aide" },
-        "📲 En mode fichier local, FocusFlow fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.");
+        "En mode fichier local, FocusFlow fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.");
     } else {
       installation = App.el("p", { class: "aide" },
-        "📲 Pour installer l'appli : ouvre le menu du navigateur (⋮ ou Partager) puis choisis « Installer l'application » ou « Sur l'écran d'accueil ».");
+        "Pour installer l'appli : ouvre le menu du navigateur (⋮ ou Partager) puis choisis « Installer l'application » ou « Sur l'écran d'accueil ».");
     }
 
     App.Feuille.ouvrir("Paramètres", [
@@ -160,7 +160,7 @@ App.Parametres = (function () {
         }, pushActif ? "Désactiver" : "Activer")),
 
       section("Application", installation,
-        ligne("👋", "Revoir la présentation", "Les astuces de bienvenue", () => App.Accueil.ouvrir(), "›")),
+        ligne("✦", "Revoir la présentation", "Les astuces de bienvenue", () => App.Accueil.ouvrir(), "›")),
 
       section("Édition",
         App.el("div", { class: "deux-colonnes" },
@@ -168,7 +168,7 @@ App.Parametres = (function () {
           App.el("button", { type: "button", class: "btn-secondaire", onclick: () => { App.Feuille.fermer(); App.Histoire.retablir(); } }, "↷ Rétablir"))),
 
       App.el("details", { class: "raccourcis" },
-        App.el("summary", null, "⌨️ Raccourcis et astuces"),
+        App.el("summary", null, "⌨ Raccourcis et astuces"),
         App.el("dl", null, RACCOURCIS.map(([touche, texte]) => [App.el("dt", null, touche), App.el("dd", null, texte)]))),
 
       App.el("p", { class: "aide petit" }, "FocusFlow · version 6.1 · synchro cloud FastAPI, export .ics & stockage IndexedDB."),

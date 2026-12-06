@@ -122,7 +122,7 @@ App.Sync = (function () {
         const fusion = distant ? App.fusionner(local, distant) : local;
         const recu = empreinte(fusion) !== empreinte(local);
         if (recu) appliquer(fusion);
-        if (recu && config.enAttente && distant) App.Toast.afficher("Modifications d'un autre appareil fusionnées ✅");
+        if (recu && config.enAttente && distant) App.Toast.afficher("Modifications d'un autre appareil fusionnées");
 
         if (distant && empreinte(fusion) === empreinte(distant)) { // le serveur est déjà à jour
           config.version = lu.donnees.version;
@@ -138,7 +138,7 @@ App.Sync = (function () {
       config.enAttente = false; config.attenteDepuis = 0; config.dernierEnvoi = Date.now(); ecrireConfig();
       echecs = 0;
       majEtat("ok", "Synchronisé à " + heure());
-      if (manuel) App.Toast.afficher("Synchronisé ✅");
+      if (manuel) App.Toast.afficher("Synchronisé");
     } catch (erreur) {
       const horsLigne = erreur instanceof TypeError; // fetch échoue : pas de réseau ou serveur injoignable
       majEtat(horsLigne ? "hors-ligne" : "erreur", horsLigne ? "Serveur injoignable (hors ligne ?)" : erreur.message);
@@ -227,7 +227,7 @@ App.Sync = (function () {
         const r = await requete("GET", "/sante", null, false, 35000);
         if (r.statut === 200) {
           ecrireConfig();
-          infoTest.textContent = "✅ Serveur en ligne et prêt !";
+          infoTest.textContent = "Serveur en ligne et prêt !";
         } else {
           infoTest.textContent = "";
           message.textContent = "Le serveur a répondu avec le code " + r.statut + ".";

@@ -71,7 +71,7 @@ App.VuesPlus = (function () {
       const visibles = c.cle === "fait" ? liste.slice(0, MAX_TERMINEES) : liste;
       return App.el("section", { class: "colonne", "data-colonne": c.cle, "aria-label": c.titre },
         App.el("h2", { class: "colonne-titre" }, c.icone + " " + c.titre, App.el("span", { class: "colonne-compte" }, String(liste.length))),
-        visibles.length ? visibles.map((t) => carte(t.page, t.bloc)) : App.el("p", { class: "colonne-vide" }, c.cle === "afaire" ? "Rien à faire 🎉" : c.cle === "encours" ? "Appuie sur ⏳ pour commencer une tâche" : "Rien de terminé pour l'instant"),
+        visibles.length ? visibles.map((t) => carte(t.page, t.bloc)) : App.el("p", { class: "colonne-vide" }, c.cle === "afaire" ? "Rien à faire" : c.cle === "encours" ? "Appuie sur ⏳ pour commencer une tâche" : "Rien de terminé pour l'instant"),
         liste.length > visibles.length ? App.el("p", { class: "colonne-vide" }, "… et " + (liste.length - visibles.length) + " autres") : null);
     });
 
@@ -137,7 +137,7 @@ App.VuesPlus = (function () {
       App.el("h2", { class: "cal-titre" }, MOIS[mois] + " " + annee),
       App.el("button", { type: "button", class: "btn-page", "aria-label": "Mois suivant", onclick: () => aller(1) }, "›"),
       App.el("button", { type: "button", class: "btn-page", onclick: () => { const d = new Date(); affiche = { annee: d.getFullYear(), mois: d.getMonth() }; jourChoisi = aujourdhui(); App.Vues.rafraichir(); } }, "Aujourd'hui"),
-      App.el("button", { type: "button", class: "btn-page", title: "Exporter les tâches datées au format .ics", onclick: () => App.exporterICS && App.exporterICS() }, "📅 .ics"));
+      App.el("button", { type: "button", class: "btn-page", title: "Exporter les tâches datées au format .ics", onclick: () => App.exporterICS && App.exporterICS() }, ".ics"));
 
     // Les tâches du jour choisi
     const duJour = (parJour[jourChoisi] || []).slice().sort((a, b) => (a.bloc.fait - b.bloc.fait) || (a.bloc.heure || "99").localeCompare(b.bloc.heure || "99"));

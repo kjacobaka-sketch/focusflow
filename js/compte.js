@@ -38,11 +38,11 @@ App.Compte = (function () {
       App.el("p", { class: "aide petit" }, "Il ne sera plus jamais affiché. Note-le sur papier ou dans un gestionnaire de mots de passe. Ne le partage avec personne."),
       App.el("div", { class: "actions" },
         App.el("button", { type: "button", class: "btn-secondaire", onclick: async () => {
-          try { await navigator.clipboard.writeText(code); App.Toast.afficher("Code copié ✓"); } catch (e) { App.Toast.afficher("Copie impossible : recopie-le à la main"); }
-        } }, "📋 Copier"),
+          try { await navigator.clipboard.writeText(code); App.Toast.afficher("Code copié"); } catch (e) { App.Toast.afficher("Copie impossible : recopie-le à la main"); }
+        } }, "Copier"),
         App.el("button", { type: "button", class: "btn-secondaire", onclick: () => {
           App.telecharger("focusflow-code-secours.txt", "FocusFlow : code de secours\nCompte : " + (App.Sync.infos().nom || "") + "\nCode : " + code + "\n\nGarde ce fichier en lieu sûr.\n", "text/plain;charset=utf-8");
-        } }, "⬇️ Télécharger")),
+        } }, "⬇ Télécharger")),
       App.el("label", { class: "case-form" }, case_, " J'ai noté mon code en lieu sûr"),
       App.el("div", { class: "actions" }, continuer),
     ]);
@@ -87,7 +87,7 @@ App.Compte = (function () {
           try {
             const r = await App.Sync.appel("POST", "/mot-de-passe", { actuel: valeur(actuel), nouveau: valeur(nouveau) });
             if (r.statut !== 200) { message.textContent = App.Sync.erreur(r); return; }
-            App.Toast.afficher("Mot de passe changé ✓");
+            App.Toast.afficher("Mot de passe changé");
             ouvrir();
           } catch (erreur) { message.textContent = "Serveur injoignable"; }
         } }, "Enregistrer"),
@@ -167,7 +167,7 @@ App.Compte = (function () {
       return;
     }
     const alerte = info.code_secours ? null : App.el("p", { class: "bandeau-alerte", role: "alert" },
-      "⚠️ Ton compte n'a pas de code de secours : si tu oublies ton mot de passe, il sera impossible de le récupérer. Crée-en un maintenant.");
+      "Ton compte n'a pas de code de secours : si tu oublies ton mot de passe, il sera impossible de le récupérer. Crée-en un maintenant.");
 
     App.Feuille.ouvrir("Compte et confidentialité", [
       App.el("div", { class: "resume-page" },

@@ -46,7 +46,7 @@ App.Push = (function () {
       if (r.statut !== 200) { App.Toast.afficher("Le serveur a refusé l'abonnement (" + r.statut + ")"); return false; }
       memoriser(true);
       App.Sync.synchroniser(false);                              // les tâches doivent être sur le serveur pour qu'il les rappelle
-      App.Toast.afficher("Rappels push activés 🔔 (même appli fermée)");
+      App.Toast.afficher("Rappels push activés (même appli fermée)");
       return true;
     } catch (erreur) {
       App.Toast.afficher("Impossible d'activer les rappels push sur cet appareil");

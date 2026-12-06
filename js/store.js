@@ -152,7 +152,7 @@ App.demo = function () {
       b("tache", "Glisser un bloc avec les points ⋮⋮ à gauche"),
       b("tache", "Replier ce bloc avec la flèche à gauche", { replie: false }),
       b("tache", "Un détail caché dans le bloc replié", { niveau: 1 }),
-      b("tache", "Écrire une tâche avec une date limite (bouton 📅)", { echeance: aujourdhui, tags: ["demo"] }),
+      b("tache", "Écrire une tâche avec une date limite", { echeance: aujourdhui, tags: ["demo"] }),
       b("tache", "Une tâche qui se répète chaque semaine", { echeance: App.iso(demain), repete: "semaine", tags: ["demo"] }),
       b("citation", "Astuce : « - », « [] », « # », « > » et « 1. » en début de ligne créent des blocs. Sélectionne du texte pour le mettre en gras ou en italique."),
       b("separateur", ""),
@@ -162,11 +162,11 @@ App.demo = function () {
   };
 
   const projets = {
-    id: App.id(), titre: g("Mes projets"), icone: "🚀", couleur: "violet", maj: Date.now(),
+    id: App.id(), titre: g("Exemple de projet"), icone: "📋", couleur: "violet", maj: Date.now(),
     blocs: [
-      b("tache", "Finir mon gestionnaire de blocs", { fait: true }),
-      b("tache", "Le publier sur GitHub Pages", { tags: ["projet"] }),
-      b("tache", "L'installer sur mon téléphone", { tags: ["projet"] }),
+      b("tache", "Préparer la réunion d'équipe", { fait: true }),
+      b("tache", "Relire l'ordre du jour", { tags: ["projet"] }),
+      b("tache", "Envoyer le compte rendu", { tags: ["projet"] }),
     ],
   };
 
@@ -665,7 +665,7 @@ App.sauver = function () {
     if (erreur && (erreur.name === "QuotaExceededError" || erreur.code === 22) && App.Toast && !App._avertiPlein) {
       App._avertiPlein = true;
       setTimeout(() => { App._avertiPlein = false; }, 15000);
-      App.Toast.afficher("⚠️ Stockage plein : supprime des images ou exporte une sauvegarde");
+      App.Toast.afficher("Stockage plein : supprime des images ou exporte une sauvegarde");
     }
   }
   App.ecouteurs.forEach((f) => { try { f(); } catch (erreur) { /* un écouteur ne doit jamais casser la sauvegarde */ } });

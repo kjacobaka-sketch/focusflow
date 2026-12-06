@@ -63,7 +63,7 @@
     if (App.ImagesDB) await App.ImagesDB.pret();
     const jour = App.aujourdhui();
     App.telecharger("focusflow-" + jour + ".json", JSON.stringify(App.donneesExportables(), null, 2), "application/json");
-    App.Toast.afficher("Sauvegarde téléchargée 💾");
+    App.Toast.afficher("Sauvegarde téléchargée");
   }
 
   function importer(fichier) {
@@ -89,12 +89,12 @@
           App.el("button", { type: "button", class: "btn-primaire", onclick: () => {
             App.appliquerDonnees(App.fusionner(App.normaliser(JSON.parse(JSON.stringify(App.donneesExportables()))), importe));
             App.Feuille.fermer();
-            App.Toast.afficher("Sauvegarde fusionnée ✅");
+            App.Toast.afficher("Sauvegarde fusionnée");
           } }, "Fusionner"),
           App.el("button", { type: "button", class: "btn-danger", onclick: () => {
             App.appliquerDonnees(importe, { remplacer: true });
             App.Feuille.fermer();
-            App.Toast.afficher("Données remplacées ✅");
+            App.Toast.afficher("Données remplacées");
           } }, "Remplacer tout"),
           App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.Feuille.fermer() }, "Annuler")),
       ]);
@@ -123,7 +123,7 @@
       ]));
     });
     App.telecharger("mes-taches-" + App.aujourdhui() + ".csv", "\uFEFF" + lignes.join("\r\n"), "text/csv;charset=utf-8");
-    App.Toast.afficher("Tâches exportées en CSV 📄");
+    App.Toast.afficher("Tâches exportées en CSV");
   }
 
   function exporterStats() {
@@ -133,7 +133,7 @@
     const lignes = [ligneCsv(["date", "taches_terminees", "pomodoros"])];
     jours.forEach((j) => lignes.push(ligneCsv([j, faits[j] || 0, pomodoros[j] || 0])));
     App.telecharger("mes-statistiques-" + App.aujourdhui() + ".csv", "\uFEFF" + lignes.join("\r\n"), "text/csv;charset=utf-8");
-    App.Toast.afficher("Statistiques exportées en CSV 📊");
+    App.Toast.afficher("Statistiques exportées en CSV");
   }
 
   /* ---------- Export calendrier (.ics) ---------- */
@@ -247,7 +247,7 @@
         App.el("button", { type: "button", class: "ligne-action", onclick: exporterStats },
           App.el("span", { class: "ligne-icone" }, "📊"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter les statistiques (CSV)"), App.el("small", null, "Tâches terminées et pomodoros par jour"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: () => App.exporterICS() },
-          App.el("span", { class: "ligne-icone" }, "📅"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter le calendrier (.ics)"), App.el("small", null, "Pour Google Calendar, Notion Calendar, Apple…")))),
+          App.el("span", { class: "ligne-icone" }, "◷"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter le calendrier (.ics)"), App.el("small", null, "Pour Google Calendar, Notion Calendar, Apple…")))),
       entree,
     ]);
   }
@@ -272,7 +272,7 @@
       App.etat.pages.push(page);
       App.sauver();
       App.ouvrirPage(page.id);
-      App.Toast.afficher("Page restaurée ✅");
+      App.Toast.afficher("Page restaurée");
     } else {
       const page = App.etat.pages.find((p) => p.id === entree.pageId) || App.page();
       const blocs = entree.data;
@@ -289,7 +289,7 @@
     const contenu = [App.el("p", { class: "aide" }, "Les éléments supprimés sont gardés 30 jours.")];
 
     if (!liste.length) {
-      contenu.push(App.el("p", { class: "vide-feuille" }, "La corbeille est vide 🧹"));
+      contenu.push(App.el("p", { class: "vide-feuille" }, "La corbeille est vide"));
     } else {
       contenu.push(App.el("div", { class: "liste-corbeille" }, liste.map((e) => {
         const titre = e.kind === "page"
@@ -298,7 +298,7 @@
         const apercu = e.kind === "page"
           ? pluriel(e.data.blocs.length, "bloc")
           : (e.data.map((b) => b.texte).find((t) => t.trim())
-            || (e.data.some((b) => b.type === "image" && b.src) ? "🖼 Image" : "")).slice(0, 80);
+            || (e.data.some((b) => b.type === "image" && b.src) ? "Image" : "")).slice(0, 80);
         return App.el("div", { class: "ligne-corbeille" },
           App.el("div", { class: "corps" }, App.el("strong", null, titre), App.el("small", null, depuis(e.date) + (apercu ? " · " + apercu : ""))),
           App.el("button", { type: "button", class: "btn-secondaire", onclick: () => restaurer(e) }, "Restaurer"),

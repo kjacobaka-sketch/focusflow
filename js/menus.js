@@ -164,7 +164,7 @@ App.MenuBloc = (function () {
       item("⇄", "Transformer en…", () => {
         App.MenuTypes.ouvrir(ancre, "", (type) => App.convertir(id, type), "convertir");
       }),
-      bloc.type === "tache" ? item("📅", "Date, rappel, tags…", () => App.ouvrirDetails(id)) : "",
+      bloc.type === "tache" ? item("◷", "Date, rappel, tags…", () => App.ouvrirDetails(id)) : "",
       bloc.type === "tache" ? item(bloc.priorite ? App.PRIORITES[bloc.priorite].icone : "🚩", "Priorité", () => App.prioriteSuivante(id)) : "",
       bloc.type === "tache" ? item(bloc.chrono ? "⏹" : "⏱", bloc.chrono ? "Arrêter le chronomètre" : "Démarrer le chronomètre", () => App.basculerChrono(id)) : "",
       bloc.type === "image" ? item("🖼", bloc.src ? "Changer l'image" : "Choisir une image", () => App.choisirImage(id)) : "",

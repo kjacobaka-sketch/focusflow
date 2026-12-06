@@ -67,7 +67,7 @@ App.choisirFichier = function (id) {
       bloc.fichierTaille = fichier.size;
       App.sauver();
       App.afficherBlocs(id, "fin", id);
-      App.Toast.afficher("Fichier ajouté 📎");
+      App.Toast.afficher("Fichier ajouté");
     } catch (erreur) {
       App.Toast.afficher("Impossible d'ajouter ce fichier");
     }
@@ -105,7 +105,7 @@ App.telechargerFichier = async function (bloc) {
 App.creerCarteFichier = function (bloc) {
   const carte = App.el("div", { class: "fichier-carte" });
   if (!bloc.src) {
-    carte.append(App.el("button", { type: "button", class: "fichier-vide", onclick: () => App.choisirFichier(bloc.id) }, "📎 Ajouter un fichier (5 Mo max)"));
+    carte.append(App.el("button", { type: "button", class: "fichier-vide", onclick: () => App.choisirFichier(bloc.id) }, "Ajouter un fichier (5 Mo max)"));
     return carte;
   }
   const type = bloc.fichierType || "";

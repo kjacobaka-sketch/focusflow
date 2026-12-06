@@ -138,7 +138,7 @@ App.Vues = (function () {
         App.el("h1", { class: "titre-vue" }, titre.nom),
         App.el("p", { class: "sous-titre-vue" }, restantes
           ? restantes + " tâche" + (restantes > 1 ? "s" : "") + " à faire"
-          : (liste.length ? "Tout est fait 🎉" : "Rien ici pour le moment")),
+          : (liste.length ? "Tout est fait" : "Rien ici pour le moment")),
         f ? App.el("p", { class: "filtre-criteres", "data-notr": "" }, App.Filtres.description(f)) : null,
         f ? App.el("div", { class: "filtre-actions" },
           App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => App.Filtres.ouvrirEditeur(f) }, "✏️ Modifier"),
@@ -147,7 +147,7 @@ App.Vues = (function () {
         : App.el("p", { class: "vue-vide" },
           vue.type === "tag" ? "Aucune tâche avec ce tag."
             : vue.type === "filtre" ? "Aucune tâche ne correspond à ce filtre."
-            : "Ajoute une date limite à une tâche avec le bouton 📅 pour la retrouver ici."));
+            : "Ajoute une date limite à une tâche pour la retrouver ici."));
   }
 
   function ouvrir(v) {

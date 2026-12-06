@@ -129,9 +129,9 @@ App.Versions = (function () {
       App.el("p", { class: "aide" }, "Une version de la page est gardée automatiquement pendant que tu écris (au plus toutes les 10 minutes). Elles restent sur cet appareil."),
       App.el("div", { class: "actions" },
         App.el("button", { type: "button", class: "btn-secondaire", onclick: () => {
-          App.Toast.afficher(instantane(page, "manuelle", true) ? "Version enregistrée ✓" : "Rien n'a changé depuis la dernière version");
+          App.Toast.afficher(instantane(page, "manuelle", true) ? "Version enregistrée" : "Rien n'a changé depuis la dernière version");
           ouvrir(page);
-        } }, "💾 Enregistrer une version maintenant")),
+        } }, "Enregistrer une version maintenant")),
     ];
     if (!liste.length) {
       contenu.push(App.el("p", { class: "aide" }, "Aucune version pour l'instant. Modifie la page : la première est enregistrée toute seule."));
@@ -154,7 +154,7 @@ App.Versions = (function () {
             App.el("button", { type: "button", class: "btn-primaire petit", onclick: async () => {
               if (!(await App.Confirmer("Revenir à cette version ? L'état actuel sera enregistré d'abord.", "Restaurer", false))) return;
               App.Feuille.fermer();
-              if (restaurer(page.id, i)) App.Toast.afficher("Version restaurée ✅");
+              if (restaurer(page.id, i)) App.Toast.afficher("Version restaurée");
             } }, "Restaurer"))));
       contenu.push(zone);
     });

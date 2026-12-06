@@ -141,8 +141,8 @@ App.MenuPage = (function () {
             if (typeof navigator.share === "function") {
               try { await navigator.share({ title: page.titre || "Sans titre", url: adresse }); return; } catch (e) { if (e && e.name === "AbortError") return; }
             }
-            App.Toast.afficher((await copier(adresse)) ? "Lien copié ✓" : "Copie impossible : sélectionne le lien");
-          } }, typeof navigator.share === "function" ? "📤 Envoyer le lien" : "📋 Copier le lien"),
+            App.Toast.afficher((await copier(adresse)) ? "Lien copié" : "Copie impossible : sélectionne le lien");
+          } }, typeof navigator.share === "function" ? "Envoyer le lien" : "Copier le lien"),
           App.el("button", { type: "button", class: "btn-danger", onclick: async () => {
             if (!(await App.Confirmer("Désactiver ce lien ? Les personnes qui l'ont ne pourront plus voir la page.", "Désactiver"))) return;
             const d = await App.Sync.appel("DELETE", "/partages/" + r.donnees.jeton);
@@ -213,7 +213,7 @@ App.MenuPage = (function () {
         peutPartager ? ligne("📤", "Partager…", "Messages, WhatsApp, e-mail… (menu de ton appareil)", () => partager(page)) : null,
         ligne("🔗", "Lien de partage (lecture seule)", App.Sync.connecte() ? "Une page web que tu peux désactiver à tout moment" : "Demande la synchronisation (Paramètres)", () => lienDePartage(page)),
         ligne("📋", "Copier le texte", "Pour le coller où tu veux", async () => {
-          App.Toast.afficher((await copier(texteDePage(page))) ? "Texte copié ✓" : "Copie impossible ici");
+          App.Toast.afficher((await copier(texteDePage(page))) ? "Texte copié" : "Copie impossible ici");
         }),
         ligne("✉️", "Envoyer par e-mail", "Ouvre ton application de messagerie", () => envoyerParMail(page)),
         ligne("⬇️", "Télécharger (.md)", "Un fichier texte lisible partout", () => {

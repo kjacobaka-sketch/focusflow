@@ -43,7 +43,7 @@ App.Objectif = (function () {
     if (objectif > 0 && faites >= objectif && App.etat.reglages.objectifFete !== semaine) {
       App.etat.reglages.objectifFete = semaine;
       if (dernier !== null && faites > dernier) {
-        App.Toast.afficher("🎯 Objectif de la semaine atteint ! Bravo 🎉");
+        App.Toast.afficher("Objectif de la semaine atteint ! Bravo");
         App.confettis(zone, 24);
       }
       App.sauver();
@@ -57,7 +57,7 @@ App.Objectif = (function () {
       type: "button", class: "objectif-carte" + (faites >= objectif ? " atteint" : ""), onclick: ouvrir,
       title: "Changer l'objectif de la semaine",
     },
-      App.el("span", { class: "objectif-titre" }, faites >= objectif ? "🎯 Objectif atteint !" : "🎯 Objectif de la semaine"),
+      App.el("span", { class: "objectif-titre" }, faites >= objectif ? "Objectif atteint !" : "Objectif de la semaine"),
       App.el("span", { class: "objectif-nombres", "data-notr": "" }, faites + " / " + objectif),
       App.el("span", { class: "objectif-barre", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(objectif),
         "aria-valuenow": String(Math.min(faites, objectif)), "aria-label": "Objectif de la semaine" },

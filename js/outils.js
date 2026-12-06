@@ -104,7 +104,7 @@ App.appliquerTheme = function () {
 
   const bouton = document.getElementById("theme");
   if (bouton) {
-    const libelles = { auto: "🌗 Thème : auto", clair: "☀️ Thème : clair", sombre: "🌙 Thème : sombre" };
+    const libelles = { auto: "Thème : auto", clair: "Thème : clair", sombre: "Thème : sombre" };
     bouton.textContent = libelles[theme];
   }
 };

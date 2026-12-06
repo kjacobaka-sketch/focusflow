@@ -12,12 +12,12 @@ App.Accueil = (function () {
   const ecrire = () => { try { localStorage.setItem(CLE, "1"); } catch (e) { /* tant pis : on reverra l'accueil */ } };
 
   const ASTUCES = [
-    ["⌨️", "Tape « / » dans un bloc", "pour choisir son type : titre, tâche, liste, image…"],
-    ["📅", "Ajoute une date aux tâches", "et retrouve-les dans Aujourd'hui, le Tableau et le Calendrier"],
+    ["⌨", "Tape « / » dans un bloc", "pour choisir son type : titre, tâche, liste, image…"],
+    ["◷", "Ajoute une date aux tâches", "et retrouve-les dans Aujourd'hui, le Tableau et le Calendrier"],
     ["↳", "Décale une tâche sous une autre", "pour en faire une sous-tâche, avec sa progression"],
     ["⋯", "Le menu Options de chaque page", "couleur, favori, partage, copie…"],
-    ["⚙️", "Paramètres", "thème, palettes, sauvegarde, synchronisation, rappels"],
-    ["🔎", "Ctrl + K", "cherche dans tous tes blocs de toutes tes pages"],
+    ["⚙", "Paramètres", "thème, palettes, sauvegarde, synchronisation, rappels"],
+    ["⌕", "Ctrl + K", "cherche dans tous tes blocs de toutes tes pages"],
   ];
 
   function ouvrir() {

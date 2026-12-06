@@ -76,7 +76,7 @@ App.Analyse = (function () {
         App.el("div", { class: "meta" }, r.tags.map((t) => App.el("span", { class: "chip" }, "#" + t.tag + " · " + t.nombre)))) : null,
       App.el("p", { class: "aide petit" }, "Calculé par le serveur avec des requêtes SQL sur tes " + g.total + " tâches. Pour aller plus loin : export CSV ou script pandas (dossier « analyse » du projet)."),
       App.el("div", { class: "actions" },
-        App.el("button", { type: "button", class: "btn-secondaire", onclick: telechargerCsv }, "⬇️ Exporter en CSV (serveur)")),
+        App.el("button", { type: "button", class: "btn-secondaire", onclick: telechargerCsv }, "⬇ Exporter en CSV (serveur)")),
     ];
   }
 
