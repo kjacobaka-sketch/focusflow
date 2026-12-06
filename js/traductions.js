@@ -646,6 +646,10 @@
     T("Envoyer, copier ou exporter la page", "Send, copy or export the page", "Enviar, copiar o exportar la página"),
     T("Actions qui ne se défont pas simplement", "Actions that can't be easily undone", "Acciones que no se deshacen fácilmente"),
     T("Organiser", "Organize", "Organizar"),
+    T("Retrouve tes pages sur tous tes appareils.", "Find your pages on all your devices.", "Encuentra tus páginas en todos tus dispositivos."),
+    T("Connecte-toi avec ton compte Google pour synchroniser tes pages entre ton PC et ton téléphone. Sans compte, tout reste sur cet appareil.", "Sign in with your Google account to sync your pages between your PC and phone. Without an account, everything stays on this device.", "Inicia sesión con tu cuenta de Google para sincronizar tus páginas entre tu PC y tu teléfono. Sin cuenta, todo se queda en este dispositivo."),
+    T("Continuer sans compte", "Continue without an account", "Continuar sin cuenta"),
+    T("Se connecter avec Google", "Sign in with Google", "Iniciar sesión con Google"),
   ];
 
   /* ---------- règles pour les textes composés ---------- */

@@ -45,6 +45,8 @@ def url():
 def appli(navigateur, url):
     """Une session neuve (stockage vide) avec l'appli chargée et la fenêtre d'accueil fermée."""
     contexte = navigateur.new_context(viewport={"width": 1100, "height": 800})
+    # la proposition de connexion (première ouverture) est déjà « vue » dans les tests
+    contexte.add_init_script("try { localStorage.setItem('focusflow-connexion-vue', '1'); } catch (e) {}")
     page = contexte.new_page()
     erreurs = []
     page.on("pageerror", lambda e: erreurs.append(str(e)))

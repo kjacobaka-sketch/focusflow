@@ -396,9 +396,27 @@ App.Sync = (function () {
     if (estConnecte() && config.enAttente) { e.preventDefault(); e.returnValue = ""; }
   });
 
+  // Première ouverture : proposer la connexion, une seule fois, après la présentation de l'app
+  function proposerConnexion() {
+    try { if (localStorage.getItem("focusflow-connexion-vue") || estConnecte()) return; } catch (erreur) { return; }
+    const attendre = () => {
+      if (App.Feuille.ouverte()) return setTimeout(attendre, 1000);
+      try { localStorage.setItem("focusflow-connexion-vue", "1"); } catch (erreur) { /* ignoré */ }
+      App.Feuille.ouvrir(App.g ? App.g("Bienvenue") : "Bienvenue", [
+        App.el("p", null, "Retrouve tes pages sur tous tes appareils."),
+        App.el("p", { class: "aide" }, "Connecte-toi avec ton compte Google pour synchroniser tes pages entre ton PC et ton téléphone. Sans compte, tout reste sur cet appareil."),
+        App.el("div", { class: "actions colonne" },
+          App.el("button", { type: "button", class: "btn-primaire", onclick: () => connecterGoogle() }, "Se connecter avec Google"),
+          App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.Feuille.fermer() }, "Continuer sans compte")),
+      ]);
+    };
+    setTimeout(attendre, 1500);
+  }
+
   majEtat(etat.code, "");
+  proposerConnexion();
   if (estConnecte()) setTimeout(() => { if (enLigne()) App.Cloud.charger().catch(() => { /* hors ligne : réessai plus tard */ }); synchroniser(false); }, 1200);
 
-  return { synchroniser: synchroniser, ouvrir: ouvrir, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
+  return { synchroniser: synchroniser, ouvrir: ouvrir, connecterGoogle: connecterGoogle, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
     serveur: () => !!config.token, infos: () => ({ connecte: estConnecte(), serveur: !!config.token, nom: config.nom, etat: etat }) };
 })();
