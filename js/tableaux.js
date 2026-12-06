@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tetia — blocs « Tableau » (lignes et colonnes, comme une petite base)
+   FocusFlow — blocs « Tableau » (lignes et colonnes, comme une petite base)
    • Colonnes : texte, nombre ou date. Renommer une colonne en cliquant dessus.
    • Cliquer sur un en-tête trie l'affichage (le tri n'est pas enregistré).
    • Les données sont dans le bloc : elles se sauvegardent et se synchronisent avec la page.

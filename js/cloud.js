@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tetia — synchronisation en ligne avec Firebase
+   FocusFlow — synchronisation en ligne avec Firebase
    • Connexion avec un compte Google (Firebase Authentication).
    • Les données de chaque utilisateur sont dans un seul document :
        users/{uid} → { donnees: "<JSON>", version: n, maj }

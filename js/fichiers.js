@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tetia — pièces jointes (blocs « Fichier »)
+   FocusFlow — pièces jointes (blocs « Fichier »)
    • Un PDF, un document ou un tableur, jusqu'à 5 Mo.
    • Le fichier est rangé dans IndexedDB de cet appareil, comme les images.
      La page ne garde qu'une référence : elle reste légère.

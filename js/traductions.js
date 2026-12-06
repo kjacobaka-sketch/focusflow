@@ -308,7 +308,7 @@
     T("Pars d'un modèle ou d'une page vide. Tu pourras tout modifier ensuite.", "Start from a template or an empty page. You can change everything afterwards.", "Parte de una plantilla o de una página vacía. Después podrás cambiarlo todo."),
 
     /* ---------- accueil / bienvenue ---------- */
-    T("Bienvenue sur Tetia", "Welcome to Tetia", "Bienvenido a Tetia"),
+    T("Bienvenue sur FocusFlow", "Welcome to FocusFlow", "Bienvenido a FocusFlow"),
     T("Des tâches et des notes, organisées en blocs. Voici les gestes utiles :", "Tasks and notes, organized in blocks. Here are the useful gestures:", "Tareas y notas, organizadas en bloques. Estos son los gestos útiles:"),
     T("Tape « / » dans un bloc", "Type “/” in a block", "Teclea «/» en un bloque"),
     T("pour changer son type : titre, tâche, liste, image", "to change its type: heading, task, list, image", "para cambiar su tipo: título, tarea, lista, imagen"),
@@ -381,7 +381,7 @@
     T("Installer l'appli", "Install the app", "Instalar la app"),
     T("Installer", "Install", "Instalar"),
     T("L'ajouter à l'écran d'accueil, comme une vraie appli", "Add it to your home screen, like a real app", "Añadirla a la pantalla de inicio, como una app de verdad"),
-    T("En mode fichier local, Tetia fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.", "As a local file, Tetia already works 100% offline. To install it as an app on your home screen, open this file through an https address (e.g. GitHub Pages) or localhost, then choose “Install app” in the browser menu.", "Como archivo local, Tetia ya funciona 100 % sin conexión. Para instalarlo como app en tu pantalla de inicio, abre este archivo mediante una dirección https (p. ej. GitHub Pages) o localhost, y elige «Instalar aplicación» en el menú del navegador."),
+    T("En mode fichier local, FocusFlow fonctionne déjà 100 % hors ligne. Pour l'installer comme application sur ton écran d'accueil, ouvre ce fichier via une adresse https (ex. GitHub Pages) ou localhost, puis choisis « Installer l'application » dans le menu du navigateur.", "As a local file, FocusFlow already works 100% offline. To install it as an app on your home screen, open this file through an https address (e.g. GitHub Pages) or localhost, then choose “Install app” in the browser menu.", "Como archivo local, FocusFlow ya funciona 100 % sin conexión. Para instalarlo como app en tu pantalla de inicio, abre este archivo mediante una dirección https (p. ej. GitHub Pages) o localhost, y elige «Instalar aplicación» en el menú del navegador."),
     T("Pour installer l'appli : ouvre le menu du navigateur (⋮ ou Partager) puis choisis « Installer l'application » ou « Sur l'écran d'accueil ».", "To install the app: open the browser menu (⋮ or Share) then choose “Install app” or “Add to Home Screen”.", "Para instalar la app: abre el menú del navegador (⋮ o Compartir) y elige «Instalar aplicación» o «Añadir a pantalla de inicio»."),
     T("Appli installée", "App installed", "App instalada"),
     T("Sauvegardé localement", "Saved locally", "Guardado localmente"),
@@ -398,7 +398,7 @@
     T("Ctrl+B · I · U", "Ctrl+B · I · U", "Ctrl+B · I · U"),
     T("gras · italique · souligné", "bold · italic · underline", "negrita · cursiva · subrayado"),
     T("Échap", "Esc", "Esc"),
-    T("Tetia · version 6.1 · synchro cloud FastAPI, export .ics & stockage IndexedDB.", "Tetia · version 6.1 · FastAPI cloud sync, .ics export & IndexedDB storage.", "Tetia · versión 6.1 · sincronización en la nube con FastAPI, exportación .ics y almacenamiento IndexedDB."),
+    T("FocusFlow · version 6.1 · synchro cloud FastAPI, export .ics & stockage IndexedDB.", "FocusFlow · version 6.1 · FastAPI cloud sync, .ics export & IndexedDB storage.", "FocusFlow · versión 6.1 · sincronización en la nube con FastAPI, exportación .ics y almacenamiento IndexedDB."),
 
     /* ---------- sauvegarde, export, corbeille, statistiques ---------- */
     T("Exporter une sauvegarde", "Export a backup", "Exportar una copia de seguridad"),
@@ -489,7 +489,7 @@
     T("Mot de passe, code de secours, mes données, suppression", "Password, recovery code, my data, deletion", "Contraseña, código de recuperación, mis datos, eliminación"),
     T("Ton code de secours", "Your recovery code", "Tu código de recuperación"),
     T("Code de secours", "Recovery code", "Código de recuperación"),
-    T("Tetia n'utilise pas d'e-mail. Si tu oublies ton mot de passe, ce code est le", "Tetia doesn't use email. If you forget your password, this code is the", "Tetia no usa correo electrónico. Si olvidas tu contraseña, este código es el"),
+    T("FocusFlow n'utilise pas d'e-mail. Si tu oublies ton mot de passe, ce code est le", "FocusFlow doesn't use email. If you forget your password, this code is the", "FocusFlow no usa correo electrónico. Si olvidas tu contraseña, este código es el"),
     T("seul moyen", "only way", "único medio"),
     T("de retrouver ton compte.", "to get your account back.", "de recuperar tu cuenta."),
     T("Il ne sera plus jamais affiché. Note-le sur papier ou dans un gestionnaire de mots de passe. Ne le partage avec personne.", "It will never be shown again. Write it on paper or in a password manager. Don't share it with anyone.", "No se volverá a mostrar nunca. Anótalo en papel o en un gestor de contraseñas. No lo compartas con nadie."),
@@ -543,7 +543,7 @@
     // ---- Nouveautés : import, fichiers, tableaux, synchro, filtres, objectif, versions ----
     T("Importer des tâches", "Import tasks", "Importar tareas"),
     T("Importer des tâches (CSV)", "Import tasks (CSV)", "Importar tareas (CSV)"),
-    T("Depuis Excel, Todoist ou un export Tetia", "From Excel, Todoist or a Tetia export", "Desde Excel, Todoist o una exportación de Tetia"),
+    T("Depuis Excel, Todoist ou un export FocusFlow", "From Excel, Todoist or a FocusFlow export", "Desde Excel, Todoist o una exportación de FocusFlow"),
     T("Fichier trop gros (2 Mo maximum)", "File too large (2 MB max)", "Archivo demasiado grande (máx. 2 MB)"),
     T("Impossible de lire ce fichier", "Can't read this file", "No se puede leer este archivo"),
     T("Le fichier ne contient aucune tâche.", "The file contains no tasks.", "El archivo no contiene tareas."),
@@ -606,7 +606,7 @@
     T("Version enregistrée", "Version saved", "Versión guardada"),
     T("Version restaurée", "Version restored", "Versión restaurada"),
     T("Enregistrer une version maintenant", "Save a version now", "Guardar una versión ahora"),
-    T("Ce fichier n'est pas une sauvegarde de Tetia", "This file is not a Tetia backup", "Este archivo no es una copia de seguridad de Tetia"),
+    T("Ce fichier n'est pas une sauvegarde de FocusFlow", "This file is not a FocusFlow backup", "Este archivo no es una copia de seguridad de FocusFlow"),
     T("Cette sauvegarde ne contient aucune page", "This backup contains no pages", "Esta copia no contiene páginas"),
     T("Remplacer tout", "Replace all", "Reemplazar todo"),
     T("Page : ", "Page: ", "Página: "),

@@ -105,7 +105,7 @@ self.addEventListener("fetch", (evenement) => {
 
 // Notification « push » envoyée par le serveur (rappel d'une tâche, même appli fermée)
 self.addEventListener("push", (evenement) => {
-  let message = { titre: "Tetia", corps: "", tag: "focusflow" };
+  let message = { titre: "FocusFlow", corps: "", tag: "focusflow" };
   try { Object.assign(message, evenement.data ? evenement.data.json() : {}); } catch (erreur) { /* message illisible : on affiche le défaut */ }
   evenement.waitUntil(self.registration.showNotification(message.titre, {
     body: message.corps, tag: message.tag, icon: "icons/icon-192.png", badge: "icons/icon-96.png",

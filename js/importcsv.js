@@ -1,6 +1,6 @@
 /* =====================================================================
-   Tetia — import de tâches depuis un fichier CSV
-   • Accepte le CSV exporté par Tetia (séparateur « ; »), ou un CSV
+   FocusFlow — import de tâches depuis un fichier CSV
+   • Accepte le CSV exporté par FocusFlow (séparateur « ; »), ou un CSV
      à virgules, par exemple celui de Todoist ou de Notion.
    • Colonnes reconnues par leur nom (français ou anglais, sans accents) :
        tâche / texte / task / content   → le texte de la tâche (obligatoire)

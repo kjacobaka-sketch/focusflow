@@ -101,9 +101,9 @@ def rendre(page: Dict[str, Any], auteur: str) -> str:
         '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">'
-        "<title>%s · Tetia</title><style>%s</style></head><body><main>"
+        "<title>%s · FocusFlow</title><style>%s</style></head><body><main>"
         '<header><span class="ico">%s</span><h1>%s</h1><div class="meta">Partagé par %s · lecture seule%s</div></header>'
-        "<article>%s</article><footer>Page partagée avec Tetia</footer></main></body></html>"
+        "<article>%s</article><footer>Page partagée avec FocusFlow</footer></main></body></html>"
     ) % (_e(titre), CSS % {"accent": accent}, _e(page.get("icone") or "📝"), _e(titre), _e(auteur),
          " · " + resume if resume else "", "".join(morceaux))
 

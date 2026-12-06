@@ -1,5 +1,5 @@
 """
-Analyse de tes tâches Tetia avec pandas.
+Analyse de tes tâches FocusFlow avec pandas.
 
 Deux sources possibles :
   - la base SQLite du serveur (table « taches », remplie à chaque synchronisation) ;
@@ -133,7 +133,7 @@ def graphiques(r: dict, dossier: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Analyse de tes tâches Tetia avec pandas")
+    parser = argparse.ArgumentParser(description="Analyse de tes tâches FocusFlow avec pandas")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--db", type=Path, help="base SQLite du serveur (serveur/donnees.db)")
     source.add_argument("--csv", type=Path, help="CSV exporté depuis l'appli ou /api/export.csv")

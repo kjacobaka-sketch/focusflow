@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tetia — barre du bas qui se masque pendant le défilement
+   FocusFlow — barre du bas qui se masque pendant le défilement
    • Descendre dans la page : la barre glisse hors de l'écran.
    • Remonter, ou s'arrêter de défiler (une seconde) : elle revient.
    • Pas de masquage quand la page ne défile pas, ou avec le mouvement réduit.
