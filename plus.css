@@ -292,3 +292,11 @@ button { caret-color: transparent; }
 .logo .logo-barre { fill: var(--logo-barre); }
 .logo .logo-bloc { fill: var(--logo-bloc); }
 .logo .logo-bloc2 { fill: var(--logo-bloc2); }
+
+/* Focus par jour */
+.focus-jours { display: grid; gap: 10px; margin-top: 12px; }
+.focus-jour { display: grid; grid-template-columns: 120px 1fr 80px; align-items: center; gap: 12px; font-size: 14px; }
+.focus-jour-barre { height: 8px; border-radius: 99px; background: rgba(127, 127, 150, 0.2); overflow: hidden; }
+.focus-jour-barre i { display: block; height: 100%; border-radius: 99px; background: #6366f1; }
+.focus-jour-valeur { text-align: right; font-variant-numeric: tabular-nums; }
+.pomo-focus-jour { margin-top: 6px; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }

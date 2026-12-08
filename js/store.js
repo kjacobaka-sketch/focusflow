@@ -265,8 +265,8 @@ function normPage(p) {
 App.normaliser = function (etat) {
   etat = etat || {};
   const pages = (Array.isArray(etat.pages) ? etat.pages : []).filter((p) => p && typeof p === "object").map(normPage);
-  const stats = { faits: {}, pomodoros: {} };
-  ["faits", "pomodoros"].forEach((t) => {
+  const stats = { faits: {}, pomodoros: {}, focus: {} };
+  ["faits", "pomodoros", "focus"].forEach((t) => {
     const source = etat.stats && etat.stats[t];
     if (source && typeof source === "object") {
       Object.keys(source).forEach((jour) => {
@@ -381,8 +381,8 @@ App.fusionner = function (local, distant) {
     else delete supprimees[id]; // restaurée depuis : on oublie la suppression
   });
 
-  const stats = { faits: {}, pomodoros: {} };
-  ["faits", "pomodoros"].forEach((t) => {
+  const stats = { faits: {}, pomodoros: {}, focus: {} };
+  ["faits", "pomodoros", "focus"].forEach((t) => {
     [local.stats[t], distant.stats[t]].forEach((s) => {
       Object.keys(s).forEach((j) => { stats[t][j] = Math.max(stats[t][j] || 0, s[j]); });
     });
