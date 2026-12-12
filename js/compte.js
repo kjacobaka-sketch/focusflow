@@ -156,6 +156,15 @@ App.Compte = (function () {
 
   async function ouvrir() {
     if (!App.Sync.connecte()) { App.Sync.ouvrir(); return; }
+    // Connexion Google (Firebase) : pas de serveur, donc pas de réglages de compte à gérer ici
+    if (!App.Sync.infos().serveur) {
+      App.Feuille.ouvrir("Compte et confidentialité", [
+        App.el("p", { class: "aide" }, "Tu es connecté avec Google. C'est Google qui gère le mot de passe : rien à changer ici."),
+        App.el("p", null, "Connecté en tant que ", App.el("strong", null, App.Sync.infos().nom || "")),
+        App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.Sync.deconnecter("Déconnecté") }, "Se déconnecter"),
+      ]);
+      return;
+    }
     App.Feuille.ouvrir("Compte et confidentialité", [App.el("p", { class: "aide" }, "⏳ Chargement…")]);
     let info;
     try {
