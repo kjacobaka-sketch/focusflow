@@ -383,7 +383,7 @@ App.Sync = (function () {
   // Autres façons de se connecter (fenêtre GitHub)
   function boutonsAutres() {
     const bouton = (texte, methode) => App.el("button", { type: "button", class: "bouton-google bouton-autre", onclick: () => connecterAvec(methode) }, texte);
-    return App.el("div", { class: "actions colonne" },
+    return App.el("div", { class: "bouton-autres" },
       bouton("Se connecter avec GitHub", "github"));
   }
 

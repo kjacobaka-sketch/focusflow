@@ -310,5 +310,6 @@ button { caret-color: transparent; }
 .bouton-google-logo svg { display: block; }
 
 /* Autres connexions */
-.bouton-autre { margin-top: 8px; }
+.bouton-autres { display: grid; gap: 8px; }
+.bouton-autres .bouton-autre { margin: 0; }
 .formulaire-email { display: grid; gap: 10px; margin: 12px 0; }
