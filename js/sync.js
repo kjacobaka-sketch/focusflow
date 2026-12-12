@@ -304,6 +304,9 @@ App.Sync = (function () {
     App.Feuille.ouvrir("Synchronisation", [
       App.el("p", { class: "aide" }, "Retrouve tes pages sur tous tes appareils. Le plus simple : connecte-toi avec ton compte Google."),
       boutonGoogle(connecterGoogle),
+      boutonsAutres(),
+      App.el("p", { class: "aide petit" }, "Ou avec une adresse e-mail :"),
+      formulaireEmail(),
       App.el("p", { class: "aide petit" }, "Ou utilise ton propre serveur, ci-dessous :"),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Adresse du serveur (Render ou local)"), url),
       App.el("div", { class: "champ-form" }, App.el("label", null, "Nom d'utilisateur"), nom),
@@ -322,10 +325,11 @@ App.Sync = (function () {
   }
 
   // Connexion avec Google : les pages sont alors gardées dans Firebase
-  async function connecterGoogle() {
+  // methode : "google", "github", "microsoft" ou "email" (extra = { email, mdp, creer })
+  async function connecterAvec(methode, extra) {
     try {
-      majEtat("sync", "Connexion à Google…");
-      const r = await App.Cloud.connecter();
+      majEtat("sync", "Connexion…");
+      const r = await App.Cloud.connecter(methode, extra);
       config.mode = "cloud";
       config.token = "";
       config.url = "";
@@ -337,8 +341,51 @@ App.Sync = (function () {
     } catch (erreur) {
       majEtat("erreur", "");
       const annule = erreur && (erreur.code === "auth/popup-closed-by-user" || erreur.code === "auth/cancelled-popup-request");
-      App.Toast.afficher(annule ? "Connexion annulée" : "Connexion Google impossible : " + (erreur.message || erreur));
+      App.Toast.afficher(annule ? "Connexion annulée" : messageConnexion(erreur));
     }
+  }
+
+  function connecterGoogle() { return connecterAvec("google"); }
+
+  // Message clair pour les erreurs de connexion Firebase
+  function messageConnexion(erreur) {
+    const codes = {
+      "auth/invalid-credential": "Adresse ou mot de passe incorrect",
+      "auth/wrong-password": "Mot de passe incorrect",
+      "auth/user-not-found": "Aucun compte avec cette adresse",
+      "auth/email-already-in-use": "Un compte existe déjà avec cette adresse",
+      "auth/weak-password": "Mot de passe trop court (6 caractères minimum)",
+      "auth/invalid-email": "Adresse e-mail invalide",
+      "auth/operation-not-allowed": "Ce mode de connexion n'est pas encore activé",
+      "auth/account-exists-with-different-credential": "Ce compte existe déjà avec un autre mode de connexion",
+      "auth/network-request-failed": "Pas de connexion internet",
+    };
+    return codes[erreur && erreur.code] || "Connexion impossible : " + ((erreur && erreur.message) || erreur);
+  }
+
+  // Formulaire e-mail + mot de passe (connexion ou création de compte)
+  function formulaireEmail() {
+    const email = App.el("input", { type: "email", autocomplete: "email", placeholder: "toi@exemple.com", "aria-label": "Adresse e-mail" });
+    const mdp = App.el("input", { type: "password", autocomplete: "current-password", placeholder: "Mot de passe", "aria-label": "Mot de passe" });
+    const envoyer = (creer) => {
+      const adresse = email.value.trim();
+      if (!adresse || !mdp.value) { App.Toast.afficher("Entre ton adresse et ton mot de passe"); return; }
+      connecterAvec("email", { email: adresse, mdp: mdp.value, creer: creer });
+    };
+    return App.el("div", { class: "formulaire-email" },
+      App.el("div", { class: "champ-form" }, App.el("label", null, "Adresse e-mail"), email),
+      App.el("div", { class: "champ-form" }, App.el("label", null, "Mot de passe"), mdp),
+      App.el("div", { class: "actions" },
+        App.el("button", { type: "button", class: "btn-primaire", onclick: () => envoyer(false) }, "Se connecter"),
+        App.el("button", { type: "button", class: "btn-secondaire", onclick: () => envoyer(true) }, "Créer un compte")));
+  }
+
+  // Autres façons de se connecter (fenêtres GitHub et Microsoft)
+  function boutonsAutres() {
+    const bouton = (texte, methode) => App.el("button", { type: "button", class: "bouton-google bouton-autre", onclick: () => connecterAvec(methode) }, texte);
+    return App.el("div", { class: "actions colonne" },
+      bouton("Se connecter avec GitHub", "github"),
+      bouton("Se connecter avec Microsoft", "microsoft"));
   }
 
   // Une session vient d'être ouverte (connexion, inscription ou récupération du compte)
@@ -425,6 +472,6 @@ App.Sync = (function () {
   proposerConnexion();
   if (estConnecte()) setTimeout(() => { if (enLigne()) App.Cloud.charger().catch(() => { /* hors ligne : réessai plus tard */ }); synchroniser(false); }, 1200);
 
-  return { synchroniser: synchroniser, ouvrir: ouvrir, connecterGoogle: connecterGoogle, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
+  return { synchroniser: synchroniser, ouvrir: ouvrir, connecterGoogle: connecterGoogle, connecterAvec: connecterAvec, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
     serveur: () => !!config.token, infos: () => ({ connecte: estConnecte(), serveur: !!config.token, nom: config.nom, etat: etat }) };
 })();

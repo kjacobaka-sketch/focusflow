@@ -650,6 +650,10 @@
     T("Connecte-toi avec ton compte Google pour synchroniser tes pages entre ton PC et ton téléphone. Sans compte, tout reste sur cet appareil.", "Sign in with your Google account to sync your pages between your PC and phone. Without an account, everything stays on this device.", "Inicia sesión con tu cuenta de Google para sincronizar tus páginas entre tu PC y tu teléfono. Sin cuenta, todo se queda en este dispositivo."),
     T("Continuer sans compte", "Continue without an account", "Continuar sin cuenta"),
     T("Se connecter avec Google", "Sign in with Google", "Iniciar sesión con Google"),
+    T("Se connecter avec GitHub", "Sign in with GitHub", "Iniciar sesión con GitHub"),
+    T("Se connecter avec Microsoft", "Sign in with Microsoft", "Iniciar sesión con Microsoft"),
+    T("Ou avec une adresse e-mail :", "Or with an email address:", "O con una dirección de correo:"),
+    T("Adresse e-mail", "Email address", "Correo electrónico"),
   ];
 
   /* ---------- règles pour les textes composés ---------- */

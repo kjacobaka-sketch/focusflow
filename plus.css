@@ -308,3 +308,7 @@ button { caret-color: transparent; }
 .bouton-google:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
 .bouton-google-logo { display: inline-flex; }
 .bouton-google-logo svg { display: block; }
+
+/* Autres connexions */
+.bouton-autre { margin-top: 8px; }
+.formulaire-email { display: grid; gap: 10px; margin: 12px 0; }
