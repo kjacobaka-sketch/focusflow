@@ -380,12 +380,11 @@ App.Sync = (function () {
         App.el("button", { type: "button", class: "btn-secondaire", onclick: () => envoyer(true) }, "Créer un compte")));
   }
 
-  // Autres façons de se connecter (fenêtres GitHub et Microsoft)
+  // Autres façons de se connecter (fenêtre GitHub)
   function boutonsAutres() {
     const bouton = (texte, methode) => App.el("button", { type: "button", class: "bouton-google bouton-autre", onclick: () => connecterAvec(methode) }, texte);
     return App.el("div", { class: "actions colonne" },
-      bouton("Se connecter avec GitHub", "github"),
-      bouton("Se connecter avec Microsoft", "microsoft"));
+      bouton("Se connecter avec GitHub", "github"));
   }
 
   // Une session vient d'être ouverte (connexion, inscription ou récupération du compte)
