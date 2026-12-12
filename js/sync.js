@@ -301,6 +301,8 @@ App.Sync = (function () {
       }
     }
 
+    // Charge Firebase pendant que le volet s'ouvre : la fenêtre de connexion s'ouvre alors sans délai après le clic
+    if (App.Cloud && App.Cloud.precharger) App.Cloud.precharger();
     App.Feuille.ouvrir("Synchronisation", [
       App.el("p", { class: "aide" }, "Retrouve tes pages sur tous tes appareils. Le plus simple : connecte-toi avec ton compte Google."),
       boutonGoogle(connecterGoogle),

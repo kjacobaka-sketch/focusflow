@@ -122,6 +122,7 @@
     charger: charger,
     attendre: attendre,
     connecter: connecter,
+    precharger: () => charger().catch(() => { /* réessayé au moment de la connexion */ }),
     deconnecter: deconnecter,
     lire: lire,
     ecrire: ecrire,
