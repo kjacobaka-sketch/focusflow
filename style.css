@@ -47,11 +47,11 @@
 
 /* Couleur de la page (change tout l'accent de l'interface) */
 body                      { --accent: #7c5cff; --accent-2: #b08cff; }
-body[data-couleur="bleu"] { --accent: #2f80ed; --accent-2: #56c2ff; }
-body[data-couleur="vert"] { --accent: #14b571; --accent-2: #7be0a8; }
-body[data-couleur="orange"] { --accent: #ff7a1a; --accent-2: #ffc24d; }
-body[data-couleur="rose"] { --accent: #ff4d8d; --accent-2: #ff9ec1; }
-body[data-couleur="turquoise"] { --accent: #0fb5b0; --accent-2: #6fe3d8; }
+body[data-couleur="bleu"] #page { --accent: #2f80ed; --accent-2: #56c2ff; }
+body[data-couleur="vert"] #page { --accent: #14b571; --accent-2: #7be0a8; }
+body[data-couleur="orange"] #page { --accent: #ff7a1a; --accent-2: #ffc24d; }
+body[data-couleur="rose"] #page { --accent: #ff4d8d; --accent-2: #ff9ec1; }
+body[data-couleur="turquoise"] #page { --accent: #0fb5b0; --accent-2: #6fe3d8; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 

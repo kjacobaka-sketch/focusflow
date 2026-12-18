@@ -55,11 +55,11 @@
 
 /* Les couleurs d'accent (une par page) */
 body                          { --accent: #6366f1; --accent-2: #8b5cf6; }
-body[data-couleur="bleu"]     { --accent: #3b82f6; --accent-2: #38bdf8; }
-body[data-couleur="vert"]     { --accent: #10b981; --accent-2: #34d399; }
-body[data-couleur="orange"]   { --accent: #f97316; --accent-2: #fbbf24; }
-body[data-couleur="rose"]     { --accent: #ec4899; --accent-2: #f472b6; }
-body[data-couleur="turquoise"]{ --accent: #14b8a6; --accent-2: #2dd4bf; }
+body[data-couleur="bleu"] #page     { --accent: #3b82f6; --accent-2: #38bdf8; }
+body[data-couleur="vert"] #page     { --accent: #10b981; --accent-2: #34d399; }
+body[data-couleur="orange"] #page   { --accent: #f97316; --accent-2: #fbbf24; }
+body[data-couleur="rose"] #page     { --accent: #ec4899; --accent-2: #f472b6; }
+body[data-couleur="turquoise"] #page{ --accent: #14b8a6; --accent-2: #2dd4bf; }
 
 .point, .pastille                       { background: #6366f1; }
 .point[data-c="bleu"], .pastille[data-c="bleu"]           { background: #3b82f6; }
