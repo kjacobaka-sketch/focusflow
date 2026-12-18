@@ -313,3 +313,18 @@ button { caret-color: transparent; }
 .bouton-autres { display: grid; gap: 8px; }
 .bouton-autres .bouton-autre { margin: 0; }
 .formulaire-email { display: grid; gap: 10px; margin: 12px 0; }
+
+/* ---- Passe design : icônes, zones tactiles, sidebar ---- */
+.ico { width: 18px; height: 18px; display: block; flex-shrink: 0; }
+.btn-menu .ico, .btn-page .ico, .btn-nouvelle .ico, .ajouter-fin .ico, .plus .ico { width: 18px; height: 18px; }
+.lettre-ico { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+/* Zones de clic confortables au doigt */
+@media (max-width: 640px) {
+  .btn-menu, .btn-page, .btn-doux, .btn-nouvelle, .ajouter-fin, .plus, .feuille-fermer { min-height: 44px; min-width: 44px; }
+  .btn-menu.petit { min-width: 44px; }
+}
+/* Sidebar : titres de section discrets, compteurs alignés */
+.section-titre { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--discret); font-weight: 600; margin: 18px 10px 6px; }
+.lateral .vues button, .lateral .liste-pages a, .lateral .vues a { min-height: 36px; }
+.btn-nouvelle, .ajouter-fin, .plus { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-nouvelle .ico, .ajouter-fin .ico, .plus .ico { flex-shrink: 0; }

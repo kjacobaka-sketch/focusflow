@@ -7,6 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#6366f1">
   <meta name="description" content="FocusFlow : organise tes tâches et tes idées en blocs, et reste concentré">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FocusFlow">
+  <meta property="og:description" content="Organise tes tâches et tes idées en blocs, et reste concentré.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
 
   <!-- Installation sur mobile (PWA) -->
   <link rel="manifest" href="manifest.json">
@@ -53,12 +58,12 @@
         <nav id="liste-pages" class="liste-pages"></nav>
       </div>
 
-      <button type="button" id="nouvelle-page" class="btn-nouvelle">＋ Nouvelle page</button>
+      <button type="button" id="nouvelle-page" class="btn-nouvelle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nouvelle page</span></button>
 
       <div id="objectif" class="objectif" hidden></div>
 
       <div class="lateral-pied">
-        <button type="button" id="btn-parametres" class="btn-doux btn-param" data-action="parametres">⚙ Paramètres <span id="etat-sync" class="icone-sync" data-etat="deconnecte" title="État de la synchronisation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span></button>
+        <button type="button" id="btn-parametres" class="btn-doux btn-param" data-action="parametres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span> <span id="etat-sync" class="icone-sync" data-etat="deconnecte" title="État de la synchronisation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span></button>
       </div>
     </aside>
 
@@ -67,13 +72,13 @@
     <!-- ===== Zone principale ===== -->
     <div class="principal">
       <header class="haut">
-        <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Ouvrir le menu des pages">☰</button>
+        <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Ouvrir le menu des pages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
         <strong>FocusFlow</strong>
         <span class="espace"></span>
-        <button type="button" class="btn-menu petit" data-action="palette" aria-label="Rechercher ou lancer une commande (Ctrl+K)">⌕</button>
-        <button type="button" class="btn-menu petit" data-action="annuler" aria-label="Annuler" disabled>↶</button>
-        <button type="button" class="btn-menu petit" data-action="retablir" aria-label="Rétablir" disabled>↷</button>
-        <button type="button" class="btn-menu petit" data-action="parametres" aria-label="Paramètres">⚙</button>
+        <button type="button" class="btn-menu petit" data-action="palette" aria-label="Rechercher ou lancer une commande (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+        <button type="button" class="btn-menu petit" data-action="annuler" aria-label="Annuler" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button type="button" class="btn-menu petit" data-action="retablir" aria-label="Rétablir" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+        <button type="button" class="btn-menu petit" data-action="parametres" aria-label="Paramètres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </header>
 
       <main class="page" id="page">
@@ -87,7 +92,7 @@
           <div class="rangee-outils">
             <div class="actions-page">
               <button type="button" id="btn-favori" class="btn-page" aria-pressed="false" title="Mettre en favori"><span class="etoile" aria-hidden="true">☆</span> <span class="libelle">Favori</span></button>
-              <button type="button" id="btn-options-page" class="btn-page" aria-haspopup="dialog" title="Options de la page"><span aria-hidden="true">⋯</span> <span class="libelle">Options</span></button>
+              <button type="button" id="btn-options-page" class="btn-page" aria-haspopup="dialog" title="Options de la page"><span aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span> <span class="libelle">Options</span></button>
             </div>
             <div class="recherche-page" id="bloc-recherche-page">
               <button type="button" id="btn-chercher-page" class="btn-doux btn-chercher" aria-label="Chercher dans la page" aria-expanded="false" aria-controls="recherche-page" title="Chercher dans la page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -105,7 +110,7 @@
         <!-- Les blocs sont créés ici par js/editor.js -->
         <div id="blocs"></div>
 
-        <button type="button" id="ajouter-fin" class="ajouter-fin">＋ Ajouter un bloc</button>
+        <button type="button" id="ajouter-fin" class="ajouter-fin"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter un bloc</span></button>
 
         <!-- Pages qui pointent vers celle-ci (js/liens.js) -->
         <section id="liens-retour" class="liens-retour" aria-label="Pages qui mentionnent celle-ci" hidden></section>
@@ -119,10 +124,10 @@
   <!-- Barre du bas : ajoute un bloc sous celui où tu écris -->
   <nav class="barre" aria-label="Ajouter un bloc">
     <button type="button" data-type="paragraphe"><span>¶</span>Texte</button>
-    <button type="button" data-type="titre"><span>H1</span>Titre</button>
-    <button type="button" data-type="tache"><span>☑</span>Tâche</button>
-    <button type="button" data-type="liste"><span>•</span>Liste</button>
-    <button type="button" id="plus-types" class="plus">＋ Plus</button>
+    <button type="button" data-type="titre"><span><span class="lettre-ico">H1</span></span>Titre</button>
+    <button type="button" data-type="tache"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg></span>Tâche</button>
+    <button type="button" data-type="liste"><span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>Liste</button>
+    <button type="button" id="plus-types" class="plus"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Plus</span></button>
   </nav>
 
   <!-- Mise en forme du texte sélectionné -->
@@ -159,7 +164,7 @@
     <div class="feuille-tete">
       <button type="button" id="feuille-retour" class="feuille-fermer" hidden aria-label="Retour aux paramètres">‹</button>
       <h2 id="feuille-titre"></h2>
-      <button type="button" id="feuille-fermer" class="feuille-fermer" aria-label="Fermer">×</button>
+      <button type="button" id="feuille-fermer" class="feuille-fermer" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="feuille-corps" class="feuille-corps"></div>
   </dialog>
