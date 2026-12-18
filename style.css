@@ -212,7 +212,7 @@ button:focus-visible, [contenteditable]:focus-visible, .sep:focus-visible, input
   border-radius: 14px;
   color: #fff;
   font-weight: 600;
-  background: var(--accent);
+  background: var(--marque, #6366f1);
   box-shadow: none;
   transition: transform .2s, box-shadow .2s, background .4s;
 }
