@@ -172,7 +172,7 @@ App.Compte = (function () {
       if (r.statut !== 200) throw new Error(App.Sync.erreur(r));
       info = r.donnees;
     } catch (erreur) {
-      App.Feuille.ouvrir("Compte et confidentialité", [App.el("p", { class: "erreur-form" }, erreur instanceof TypeError ? "Serveur injoignable (hors ligne ?)" : erreur.message)]);
+      App.Feuille.ouvrir("Compte et confidentialité", [App.el("p", { class: "erreur-form" }, App.messageErreur(erreur, "Impossible de charger ce panneau pour le moment"))]);
       return;
     }
     const alerte = info.code_secours ? null : App.el("p", { class: "bandeau-alerte", role: "alert" },

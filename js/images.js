@@ -53,7 +53,7 @@ App.choisirImage = function (id) {
       if (!bloc.texte) bloc.texte = "";
       App.afficherBlocs(id, "fin", id);
     } catch (erreur) {
-      App.Toast.afficher("Impossible d'ajouter cette image : " + erreur.message);
+      App.Toast.afficher(App.messageErreur(erreur, "Impossible d'ajouter cette image. Essaie un autre fichier."));
     }
   });
   document.body.append(champ);

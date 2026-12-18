@@ -175,10 +175,10 @@ App.Sync = (function () {
       if (manuel) App.Toast.afficher("Synchronisé");
     } catch (erreur) {
       const horsLigne = erreur instanceof TypeError; // fetch échoue : pas de réseau ou serveur injoignable
-      majEtat(horsLigne ? "hors-ligne" : "erreur", horsLigne ? "Serveur injoignable (hors ligne ?)" : erreur.message);
+      majEtat(horsLigne ? "hors-ligne" : "erreur", horsLigne ? "Serveur injoignable (hors ligne ?)" : App.messageErreur(erreur, "Synchronisation impossible pour le moment"));
       echecs++;
       if (estConnecte() && config.auto && navigator.onLine) planifier(Math.min(5 * 60000, 15000 * 2 ** Math.min(echecs - 1, 5)));
-      if (manuel) App.Toast.afficher(horsLigne ? "Serveur injoignable" : erreur.message);
+      if (manuel) App.Toast.afficher(horsLigne ? "Serveur injoignable" : App.messageErreur(erreur, "Synchronisation impossible pour le moment"));
     } finally {
       enCours = false;
       if (encore) { encore = false; planifier(1500); }
@@ -361,8 +361,12 @@ App.Sync = (function () {
       "auth/operation-not-allowed": "Ce mode de connexion n'est pas encore activé",
       "auth/account-exists-with-different-credential": "Ce compte existe déjà avec un autre mode de connexion",
       "auth/network-request-failed": "Pas de connexion internet",
+      "auth/popup-closed-by-user": "La fenêtre de connexion a été fermée avant la fin",
+      "auth/cancelled-popup-request": "La fenêtre de connexion a été fermée avant la fin",
+      "auth/popup-blocked": "Autorise les fenêtres pop-up pour ce site, puis réessaie",
+      "auth/too-many-requests": "Trop de tentatives. Attends quelques minutes, puis réessaie",
     };
-    return codes[erreur && erreur.code] || "Connexion impossible : " + ((erreur && erreur.message) || erreur);
+    return codes[erreur && erreur.code] || "Connexion impossible pour le moment. Réessaie.";
   }
 
   // Formulaire e-mail + mot de passe (connexion ou création de compte)

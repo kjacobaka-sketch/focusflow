@@ -102,7 +102,7 @@
     if (!utilisateur) { const e = new Error("Non connecté"); e.statut = 401; throw e; }
     const json = JSON.stringify(donnees);
     if (json.length > TAILLE_MAX) {
-      throw new Error("Trop de données pour la synchronisation en ligne (plus de 1 Mo). Retire les images ou les fichiers joints.");
+      const trop = new Error("Trop de données pour la synchronisation en ligne (plus de 1 Mo). Retire les images ou les fichiers joints."); trop.francais = true; throw trop;
     }
     const ref = fb.doc(db, "users", utilisateur.uid);
     let nouvelle = 0;

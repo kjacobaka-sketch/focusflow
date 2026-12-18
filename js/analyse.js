@@ -102,7 +102,7 @@ App.Analyse = (function () {
       if (r.statut !== 200) throw new Error((r.donnees && r.donnees.detail) || "Erreur " + r.statut);
       App.Feuille.ouvrir("Mon analyse", rendu(r.donnees), { large: true });
     } catch (erreur) {
-      App.Feuille.ouvrir("Mon analyse", [App.el("p", { class: "erreur-form" }, erreur instanceof TypeError ? "Serveur injoignable (hors ligne ?)" : erreur.message)]);
+      App.Feuille.ouvrir("Mon analyse", [App.el("p", { class: "erreur-form" }, App.messageErreur(erreur, "Impossible d'analyser tes données pour le moment"))]);
     }
   }
 

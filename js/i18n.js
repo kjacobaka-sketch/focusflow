@@ -14,6 +14,13 @@
 /* L'objet qui porte toute l'appli (créé ici car ce fichier est chargé en premier) */
 const App = {};
 
+// Message d'erreur lisible pour l'utilisateur : jamais le texte technique brut
+App.messageErreur = function (erreur, repli) {
+  if (erreur && erreur.francais) return erreur.message; // message déjà rédigé en français
+  if (erreur instanceof TypeError) return "Pas de connexion ou serveur injoignable. Réessaie plus tard.";
+  return repli;
+};
+
 (function () {
   const CLE = "focusflow-langue";
   const LANGUES = { fr: "Français", en: "English", es: "Español" };

@@ -156,7 +156,7 @@ App.MenuPage = (function () {
           } }, "Désactiver le lien")),
       ]);
     } catch (erreur) {
-      App.Feuille.ouvrir("Lien de partage", [App.el("p", { class: "erreur-form" }, erreur instanceof TypeError ? "Serveur injoignable (hors ligne ?)" : erreur.message)]);
+      App.Feuille.ouvrir("Lien de partage", [App.el("p", { class: "erreur-form" }, App.messageErreur(erreur, "Impossible de créer le lien de partage pour le moment"))]);
     }
   }
 
