@@ -457,3 +457,12 @@ body.sans-animations *, body.sans-animations *::before, body.sans-animations *::
 .btn-chercher { width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; }
 .recherche-page input.masquee { display: none; }
 .recherche-page:not(.ouverte) { flex: 0 0 auto; }
+
+/* Icône de synchronisation à côté de Paramètres : la couleur indique l'état */
+.icone-sync { display: inline-flex; align-items: center; color: var(--discret); opacity: .5; }
+.icone-sync[data-etat="ok"] { color: var(--ok); opacity: 1; }
+.icone-sync[data-etat="sync"] { color: var(--attention); opacity: 1; animation: pulse 1s ease-in-out infinite; }
+.icone-sync[data-etat="attente"] { color: var(--attention); opacity: 1; }
+.icone-sync[data-etat="hors-ligne"] { color: #c9a227; opacity: 1; }
+.icone-sync[data-etat="erreur"] { color: var(--danger); opacity: 1; }
+.icone-sync[data-etat="deconnecte"] { color: var(--discret); opacity: .5; }
