@@ -89,8 +89,9 @@
               <button type="button" id="btn-favori" class="btn-page" aria-pressed="false" title="Mettre en favori"><span class="etoile" aria-hidden="true">☆</span> <span class="libelle">Favori</span></button>
               <button type="button" id="btn-options-page" class="btn-page" aria-haspopup="dialog" title="Options de la page"><span aria-hidden="true">⋯</span> <span class="libelle">Options</span></button>
             </div>
-            <div class="recherche-page">
-              <input id="recherche-page" type="search" placeholder="Chercher dans la page" aria-label="Chercher dans la page">
+            <div class="recherche-page" id="bloc-recherche-page">
+              <button type="button" id="btn-chercher-page" class="btn-doux btn-chercher" aria-label="Chercher dans la page" aria-expanded="false" aria-controls="recherche-page" title="Chercher dans la page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+              <input id="recherche-page" class="masquee" type="search" placeholder="Chercher dans la page" aria-label="Chercher dans la page">
               <span id="compteur-recherche" aria-live="polite"></span>
             </div>
           </div>

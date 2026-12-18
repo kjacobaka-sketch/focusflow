@@ -17,6 +17,26 @@
   const recherchePage = $("recherche-page");
   const compteurRecherche = $("compteur-recherche");
 
+  // Icône loupe : la barre de recherche s'ouvre au clic et se referme si elle est vide
+  const btnChercher = $("btn-chercher-page");
+  const blocRecherche = $("bloc-recherche-page");
+  function ouvrirRecherche() {
+    recherchePage.classList.remove("masquee");
+    blocRecherche.classList.add("ouverte");
+    btnChercher.setAttribute("aria-expanded", "true");
+    recherchePage.focus();
+  }
+  function fermerRecherche() {
+    if (recherchePage.value) return;
+    recherchePage.classList.add("masquee");
+    blocRecherche.classList.remove("ouverte");
+    btnChercher.setAttribute("aria-expanded", "false");
+    btnChercher.focus();
+  }
+  btnChercher.addEventListener("click", () => (recherchePage.classList.contains("masquee") ? ouvrirRecherche() : fermerRecherche()));
+  recherchePage.addEventListener("blur", () => setTimeout(fermerRecherche, 0));
+  recherchePage.addEventListener("keydown", (e) => { if (e.key === "Escape") { recherchePage.value = ""; recherchePage.dispatchEvent(new Event("input")); fermerRecherche(); } });
+
   const COULEUR_THEME = {
     violet: "#6366f1", bleu: "#3b82f6", vert: "#10b981",
     orange: "#f97316", rose: "#ec4899", turquoise: "#14b8a6",
