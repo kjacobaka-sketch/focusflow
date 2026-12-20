@@ -55,7 +55,7 @@
     await premierEtat;
   }
 
-  // methode : "google", "github", "microsoft" (fenêtre pop-up) ou "email" (extra = { email, mdp, creer })
+  // methode : "google", "microsoft" (fenêtre pop-up) ou "email" (extra = { email, mdp, creer })
   async function connecter(methode, extra) {
     await charger();
     let resultat;
@@ -68,12 +68,11 @@
       return { nom: resultat.user.email || "Compte e-mail" };
     }
     let fournisseur;
-    if (methode === "github") fournisseur = new fb.GithubAuthProvider();
-    else if (methode === "microsoft") fournisseur = new fb.OAuthProvider("microsoft.com");
+    if (methode === "microsoft") fournisseur = new fb.OAuthProvider("microsoft.com");
     else { fournisseur = new fb.GoogleAuthProvider(); fournisseur.setCustomParameters({ prompt: "select_account" }); }
     resultat = await fb.signInWithPopup(auth, fournisseur);
     utilisateur = resultat.user;
-    const libelle = { github: "GitHub", microsoft: "Microsoft", google: "Google" }[methode] || "Compte";
+    const libelle = { microsoft: "Microsoft", google: "Google" }[methode] || "Compte";
     return { nom: resultat.user.displayName || resultat.user.email || libelle };
   }
 
