@@ -61,13 +61,19 @@ App.Vues = (function () {
     };
 
     const tags = Object.keys(App.tousLesTags()).sort();
+    // Vues du quotidien en premier ; le reste (tableau, calendrier, étiquettes) est replié
+    const rares = [
+      un({ type: "tableau" }, "▦", "Tableau", "tableau"),
+      un({ type: "calendrier" }, "🗓️", "Calendrier", "calendrier"),
+      ...tags.map((t) => un({ type: "tag", tag: t }, "#", t, "tag")),
+    ];
+    const plus = App.el("details", { class: "vues-plus" }, App.el("summary", null, "Plus de vues"), ...rares);
+    if (vue && (vue.type === "tableau" || vue.type === "calendrier" || vue.type === "tag")) plus.open = true;
     boutons.replaceChildren(
       un({ type: "aujourdhui" }, "📅", "Aujourd'hui", "aujourdhui"),
       un({ type: "retard" }, "⚠️", "En retard", "retard"),
       un({ type: "avenir" }, "🗓", "À venir", "avenir"),
-      un({ type: "tableau" }, "▦", "Tableau", "tableau"),
-      un({ type: "calendrier" }, "🗓️", "Calendrier", "calendrier"),
-      ...tags.map((t) => un({ type: "tag", tag: t }, "#", t, "tag")),
+      plus,
       App.el("p", { class: "section-titre sous-section" }, "Mes filtres"),
       ...App.Filtres.liste().map((f) => un({ type: "filtre", id: f.id }, "🔎", f.nom, "filtre")),
       App.el("button", { type: "button", class: "vue-item ajouter-filtre", onclick: () => App.Filtres.ouvrirEditeur() },

@@ -467,6 +467,7 @@
     T("Serveur injoignable. Vérifie l'adresse et ta connexion.", "Server unreachable. Check the address and your connection.", "Servidor inaccesible. Comprueba la dirección y tu conexión."),
     T("Pas de connexion ou serveur injoignable. Réessaie plus tard.", "No connection or server unreachable. Try again later.", "Sin conexión o servidor inaccesible. Inténtalo más tarde."),
     T("Synchronisation impossible pour le moment", "Sync not possible right now", "Sincronización imposible por ahora"),
+    T("Plus de vues", "More views", "Más vistas"),
     T("Impossible d'analyser tes données pour le moment", "Can't analyse your data right now", "No se pueden analizar tus datos por ahora"),
     T("Impossible de charger ce panneau pour le moment", "Can't load this panel right now", "No se puede cargar este panel por ahora"),
     T("Impossible de créer le lien de partage pour le moment", "Can't create the share link right now", "No se puede crear el enlace para compartir por ahora"),

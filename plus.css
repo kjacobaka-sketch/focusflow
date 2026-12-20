@@ -328,3 +328,11 @@ button { caret-color: transparent; }
 .lateral .vues button, .lateral .liste-pages a, .lateral .vues a { min-height: 36px; }
 .btn-nouvelle, .ajouter-fin, .plus { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-nouvelle .ico, .ajouter-fin .ico, .plus .ico { flex-shrink: 0; }
+
+/* Menu : vues rares repliées sous « Plus de vues » */
+.vues-plus { margin: 4px 0; }
+.vues-plus > summary { cursor: pointer; list-style: none; padding: 8px 10px; font-size: .8rem; opacity: .7; border-radius: 8px; }
+.vues-plus > summary::-webkit-details-marker { display: none; }
+.vues-plus > summary::before { content: "› "; display: inline-block; transition: transform .15s; }
+.vues-plus[open] > summary::before { transform: rotate(90deg); }
+.vues-plus > summary:focus-visible { outline: 2px solid var(--marque, #6366f1); outline-offset: 2px; }
