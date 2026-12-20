@@ -19,7 +19,7 @@
   };
   const TAILLE_MAX = 1000000;   // un document Firestore fait au plus 1 Mo
 
-  let fb = null, auth = null, db = null, utilisateur = null;
+  let fb = null, auth = null, db = null, fonctions = null, utilisateur = null;
   let chargement = null, premierEtat = null, resoudrePremierEtat = null;
 
   premierEtat = new Promise((resolve) => { resoudrePremierEtat = resolve; });
@@ -35,6 +35,7 @@
           const app = fb.initializeApp(CONFIG);
           auth = fb.getAuth(app);
           db = fb.getFirestore(app);
+          fonctions = fb.getFunctions(app, "europe-west1");
           fb.setPersistence(auth, fb.browserLocalPersistence).catch(() => { /* navigateur sans stockage : tant pis */ });
           fb.onAuthStateChanged(auth, (u) => {
             utilisateur = u;
@@ -117,7 +118,17 @@
     return nouvelle;
   }
 
+  // Appelle la fonction « assistant » (Firebase). Réservé aux comptes connectés.
+  async function assistant(donnees) {
+    await charger();
+    if (!utilisateur) { const e = new Error("Non connecté"); e.code = "unauthenticated"; throw e; }
+    const appel = fb.httpsCallable(fonctions, "assistant");
+    const reponse = await appel(donnees);
+    return reponse.data;
+  }
+
   App.Cloud = {
+    assistant: assistant,
     charger: charger,
     attendre: attendre,
     connecter: connecter,

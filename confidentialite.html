@@ -41,13 +41,13 @@
     <tr><td>Nom d'utilisateur</td><td>Te reconnaître et ouvrir ta session</td><td>Jusqu'à la suppression du compte</td></tr>
     <tr><td>Mot de passe et code de secours</td><td>Protéger l'accès : <strong>seule une empreinte</strong> est gardée, jamais le mot de passe ni le code eux-mêmes</td><td>Jusqu'à la suppression du compte</td></tr>
     <tr><td>Tes pages et tes blocs (textes, tâches, dates, tags, images), tes statistiques</td><td>Les synchroniser entre tes appareils, calculer ton analyse, envoyer tes rappels</td><td>Jusqu'à ce que tu les supprimes ou que tu supprimes le compte</td></tr>
-    <tr><td>Compte Firebase (Google, GitHub ou e-mail) : identifiant, adresse e-mail et mot de passe si tu choisis l'e-mail</td><td>Te connecter sur tous tes appareils</td><td>Jusqu'à la suppression du compte. Les mots de passe sont gérés par Firebase (Google) ; FocusFlow ne les voit jamais</td></tr>
+    <tr><td>Compte Firebase (Google ou e-mail) : identifiant, adresse e-mail et mot de passe si tu choisis l'e-mail</td><td>Te connecter sur tous tes appareils</td><td>Jusqu'à la suppression du compte. Les mots de passe sont gérés par Firebase (Google) ; FocusFlow ne les voit jamais</td></tr>
     <tr><td>Tes pages synchronisées (Firebase Firestore)</td><td>Les retrouver sur tous tes appareils</td><td>Jusqu'à ce que tu les supprimes ou supprimes ton compte</td></tr>
     <tr><td>Sessions (un jeton aléatoire, gardé sous forme d'empreinte)</td><td>Te garder connecté sur chaque appareil</td><td>90 jours maximum, ou jusqu'à la déconnexion</td></tr>
     <tr><td>Liens de partage</td><td>Afficher une page en lecture seule à la personne qui a le lien</td><td>Jusqu'à ce que tu désactives le lien</td></tr>
     <tr><td>Abonnement aux notifications (adresse fournie par ton navigateur, fuseau horaire)</td><td>T'envoyer les rappels des tâches</td><td>Jusqu'à la désactivation des rappels ou la suppression du compte</td></tr>
   </table>
-  <p>Sans compte, FocusFlow ne demande <strong>ni adresse e-mail, ni numéro de téléphone, ni vrai nom</strong>. Avec un compte (Google, GitHub ou e-mail), Firebase (Google) enregistre l'adresse e-mail liée à ce compte pour la connexion. Il n'y a ni publicité, ni outil d'analyse d'audience, ni traceur, et tes données ne sont ni vendues ni partagées avec des tiers.</p>
+  <p>Sans compte, FocusFlow ne demande <strong>ni adresse e-mail, ni numéro de téléphone, ni vrai nom</strong>. Avec un compte (Google ou e-mail), Firebase (Google) enregistre l'adresse e-mail liée à ce compte pour la connexion. Il n'y a ni publicité, ni outil d'analyse d'audience, ni traceur, et tes données ne sont ni vendues ni partagées avec des tiers.</p>
 
   <h2>3. Ce qui est stocké dans ton navigateur</h2>
   <p>FocusFlow n'utilise pas de cookies. Il utilise le stockage local de ton navigateur pour garder tes pages, tes réglages, et (si tu es connecté) ton jeton de session. Se déconnecter supprime ce jeton.</p>
@@ -55,6 +55,7 @@
   <h2>4. Qui peut voir tes données</h2>
   <ul>
     <li><strong>Toi</strong>, et les personnes à qui tu donnes un lien de partage (elles ne voient que la page partagée, en lecture seule).</li>
+    <li><strong>Anthropic (assistant de recherche, facultatif)</strong> : seulement si tu cliques sur « Demander à l'assistant ». Ta question et le texte de quelques blocs (25 au maximum) sont envoyés via Firebase pour choisir les bons blocs. L'appli ne garde pas ces textes, seulement le nombre de demandes du jour (20 maximum). Le texte est traité par Anthropic selon ses propres conditions.</li>
     <li><strong>Google (Firebase)</strong> : héberge les comptes et les pages synchronisées, selon les règles de Google. Ces données ne sont pas chiffrées de bout en bout.</li>
     <li><strong>La personne qui héberge le serveur personnel de FocusFlow</strong> : les pages sont stockées sur le serveur <strong>sans chiffrement de bout en bout</strong>, elle peut donc techniquement les lire. Évite d'y mettre des secrets (mots de passe, numéros de carte, etc.).</li>
     <li>L'hébergeur du serveur (et le service de notifications de ton navigateur, pour les rappels) peuvent voir des informations techniques de connexion, comme ton adresse IP, selon leurs propres règles.</li>
@@ -70,7 +71,7 @@
   </ul>
 
   <h2>6. Sécurité</h2>
-  <p>Avec la connexion Google, GitHub ou e-mail, les mots de passe sont gérés par Firebase (Google), pas par FocusFlow. Les mots de passe sont protégés par un algorithme de hachage lent (scrypt) avec un sel unique, les sessions sont révocables, les échanges doivent passer par https, et le nombre d'essais de connexion est limité. Aucun service n'est parfaitement sûr : choisis un mot de passe unique et <strong>garde ton code de secours</strong> en lieu sûr. Sans lui, un mot de passe oublié ne peut pas être récupéré (il n'y a pas d'e-mail).</p>
+  <p>Avec la connexion Google ou e-mail, les mots de passe sont gérés par Firebase (Google), pas par FocusFlow. Les mots de passe sont protégés par un algorithme de hachage lent (scrypt) avec un sel unique, les sessions sont révocables, les échanges doivent passer par https, et le nombre d'essais de connexion est limité. Aucun service n'est parfaitement sûr : choisis un mot de passe unique et <strong>garde ton code de secours</strong> en lieu sûr. Sans lui, un mot de passe oublié ne peut pas être récupéré (il n'y a pas d'e-mail).</p>
 
   <h2>7. Changements</h2>
   <p>Si cette politique change, la date en haut de la page est mise à jour. Un changement important sera signalé dans l'appli.</p>
