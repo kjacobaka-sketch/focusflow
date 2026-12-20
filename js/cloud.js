@@ -19,7 +19,7 @@
   };
   const TAILLE_MAX = 1000000;   // un document Firestore fait au plus 1 Mo
 
-  // Clé publique reCAPTCHA v3 (App Check). Ce n'est pas un secret : elle se trouve dans la console Firebase.
+  // Clé publique Fraud Defense / reCAPTCHA Enterprise (App Check). Ce n'est pas un secret : elle se trouve dans la console Firebase.
   const RECAPTCHA_CLE = "";
   let fb = null, auth = null, db = null, appli = null, utilisateur = null;
   let chargement = null, premierEtat = null, resoudrePremierEtat = null;
@@ -36,7 +36,7 @@
           fb = window.FirebaseCloud;
           const app = fb.initializeApp(CONFIG);
           appli = app;
-          if (RECAPTCHA_CLE) fb.initializeAppCheck(app, { provider: new fb.ReCaptchaV3Provider(RECAPTCHA_CLE), isTokenAutoRefreshEnabled: true });
+          if (RECAPTCHA_CLE) fb.initializeAppCheck(app, { provider: new fb.ReCaptchaEnterpriseProvider(RECAPTCHA_CLE), isTokenAutoRefreshEnabled: true });
           auth = fb.getAuth(app);
           db = fb.getFirestore(app);
           fb.setPersistence(auth, fb.browserLocalPersistence).catch(() => { /* navigateur sans stockage : tant pis */ });
