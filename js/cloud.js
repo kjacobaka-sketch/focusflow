@@ -19,7 +19,9 @@
   };
   const TAILLE_MAX = 1000000;   // un document Firestore fait au plus 1 Mo
 
-  let fb = null, auth = null, db = null, fonctions = null, utilisateur = null;
+  // Clé publique reCAPTCHA v3 (App Check). Ce n'est pas un secret : elle se trouve dans la console Firebase.
+  const RECAPTCHA_CLE = "";
+  let fb = null, auth = null, db = null, appli = null, utilisateur = null;
   let chargement = null, premierEtat = null, resoudrePremierEtat = null;
 
   premierEtat = new Promise((resolve) => { resoudrePremierEtat = resolve; });
@@ -33,9 +35,10 @@
         try {
           fb = window.FirebaseCloud;
           const app = fb.initializeApp(CONFIG);
+          appli = app;
+          if (RECAPTCHA_CLE) fb.initializeAppCheck(app, { provider: new fb.ReCaptchaV3Provider(RECAPTCHA_CLE), isTokenAutoRefreshEnabled: true });
           auth = fb.getAuth(app);
           db = fb.getFirestore(app);
-          fonctions = fb.getFunctions(app, "europe-west1");
           fb.setPersistence(auth, fb.browserLocalPersistence).catch(() => { /* navigateur sans stockage : tant pis */ });
           fb.onAuthStateChanged(auth, (u) => {
             utilisateur = u;
@@ -118,13 +121,13 @@
     return nouvelle;
   }
 
-  // Appelle la fonction « assistant » (Firebase). Réservé aux comptes connectés.
-  async function assistant(donnees) {
+  // Demande à Gemini (via Firebase AI Logic). Réservé aux comptes connectés.
+  async function assistant(consigne) {
     await charger();
     if (!utilisateur) { const e = new Error("Non connecté"); e.code = "unauthenticated"; throw e; }
-    const appel = fb.httpsCallable(fonctions, "assistant");
-    const reponse = await appel(donnees);
-    return reponse.data;
+    const modele = fb.getGenerativeModel(fb.getAI(appli, { backend: new fb.GoogleAIBackend() }), { model: "gemini-3.5-flash-lite" });
+    const reponse = await modele.generateContent(consigne);
+    return { resultat: reponse.response.text() };
   }
 
   App.Cloud = {
