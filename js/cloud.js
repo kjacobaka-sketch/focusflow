@@ -20,7 +20,7 @@
   const TAILLE_MAX = 1000000;   // un document Firestore fait au plus 1 Mo
 
   // Clé publique Fraud Defense / reCAPTCHA Enterprise (App Check). Ce n'est pas un secret : elle se trouve dans la console Firebase.
-  const RECAPTCHA_CLE = "";
+  const RECAPTCHA_CLE = "6Lc1tUwuAAAAAKbbQV14MuWa8CV8_SXwTqP2zESZ";
   let fb = null, auth = null, db = null, appli = null, utilisateur = null;
   let chargement = null, premierEtat = null, resoudrePremierEtat = null;
 
