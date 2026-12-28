@@ -39,6 +39,7 @@
       <div class="lateral-tete">
         <span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512" width="28" height="28"><rect class="logo-fond" width="512" height="512" rx="116"/><rect class="logo-barre" x="138" y="115" width="24" height="280" rx="12"/><rect class="logo-bloc" x="187" y="115" width="210" height="75" rx="18"/><rect class="logo-bloc2" x="187" y="215" width="145" height="80" rx="18"/><rect class="logo-bloc2" x="187" y="318" width="256" height="77" rx="18"/></svg></span>
         <strong>FocusFlow</strong>
+        <button type="button" id="replier-menu" class="replier-menu" aria-label="Masquer le menu des pages" title="Masquer le menu">‹</button>
       </div>
 
       <input id="recherche" class="recherche" type="search" placeholder="Rechercher une page…" aria-label="Rechercher une page">
@@ -72,7 +73,7 @@
     <!-- ===== Zone principale ===== -->
     <div class="principal">
       <header class="haut">
-        <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Ouvrir le menu des pages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <button type="button" id="ouvrir-menu" class="btn-menu" aria-label="Afficher ou masquer le menu des pages" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
         <strong>FocusFlow</strong>
         <span class="espace"></span>
         <button type="button" class="btn-menu petit" data-action="palette" aria-label="Rechercher ou lancer une commande (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -186,6 +187,7 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <button type="button" id="deplier-menu" class="deplier-menu" aria-label="Afficher le menu des pages" title="Afficher le menu" hidden>☰</button>
   <script src="js/i18n.js"></script>
   <script src="js/traductions.js"></script>
   <script src="js/store.js"></script>

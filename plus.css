@@ -336,3 +336,18 @@ button { caret-color: transparent; }
 .vues-plus > summary::before { content: "› "; display: inline-block; transition: transform .15s; }
 .vues-plus[open] > summary::before { transform: rotate(90deg); }
 .vues-plus > summary:focus-visible { outline: 2px solid var(--marque, #6366f1); outline-offset: 2px; }
+
+/* Ordinateur : panneau latéral repliable avec le bouton ☰ */
+@media (min-width: 861px) {
+  body .principal { transition: margin-left .4s var(--fluide); }
+  body.menu-replie .lateral { transform: translateX(-102%); box-shadow: var(--ombre); }
+  body.menu-replie .principal { margin-left: 0; }
+}
+
+/* Boutons du panneau latéral sur ordinateur */
+.replier-menu { display: none; }
+.deplier-menu { display: none; }
+@media (min-width: 861px) {
+  .replier-menu { display: inline-grid; place-items: center; margin-left: auto; width: 30px; height: 30px; border: 1px solid var(--ligne); border-radius: 8px; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+  .deplier-menu:not([hidden]) { display: grid; place-items: center; position: fixed; top: 14px; left: 14px; z-index: 40; width: 40px; height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); color: inherit; font-size: 1.1rem; cursor: pointer; box-shadow: var(--ombre); }
+}

@@ -254,9 +254,22 @@
   /* ---------- Menu latéral (tiroir sur mobile) ---------- */
 
   function ouvrirLateral() { document.body.classList.add("menu-ouvert"); }
+  const petitEcran = () => window.matchMedia("(max-width: 860px)").matches;
+  const CLE_MENU = "focusflow-menu-replie";
+  // Sur téléphone : ouvre ou ferme le tiroir. Sur ordinateur : replie ou déplie le panneau (mémorisé).
+  function basculerMenu() {
+    if (petitEcran()) { document.body.classList.toggle("menu-ouvert"); return; }
+    const replie = document.body.classList.toggle("menu-replie");
+    $("ouvrir-menu").setAttribute("aria-expanded", String(!replie));
+    $("deplier-menu").hidden = !replie;
+    try { localStorage.setItem(CLE_MENU, replie ? "1" : "0"); } catch (e) { /* tant pis : pas mémorisé */ }
+  }
+  try { if (!petitEcran() && localStorage.getItem(CLE_MENU) === "1") { document.body.classList.add("menu-replie"); $("deplier-menu").hidden = false; } } catch (e) { /* ignoré */ }
   function fermerLateral() { document.body.classList.remove("menu-ouvert"); }
 
-  $("ouvrir-menu").addEventListener("click", ouvrirLateral);
+  $("ouvrir-menu").addEventListener("click", basculerMenu);
+  $("replier-menu").addEventListener("click", basculerMenu);
+  $("deplier-menu").addEventListener("click", basculerMenu);
   $("voile").addEventListener("click", fermerLateral);
   $("nouvelle-page").addEventListener("click", () => App.Modeles.ouvrir());
 
