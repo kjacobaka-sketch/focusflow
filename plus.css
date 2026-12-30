@@ -333,7 +333,7 @@ button { caret-color: transparent; }
 .vues-plus { margin: 4px 0; }
 .vues-plus > summary { cursor: pointer; list-style: none; padding: 8px 10px; font-size: .8rem; opacity: .7; border-radius: 8px; }
 .vues-plus > summary::-webkit-details-marker { display: none; }
-.vues-plus > summary::before { content: "› "; display: inline-block; transition: transform .15s; }
+.vues-plus > summary::before { content: "›"; display: inline-block; margin-right: 8px; transition: transform .15s; }
 .vues-plus[open] > summary::before { transform: rotate(90deg); }
 .vues-plus > summary:focus-visible { outline: 2px solid var(--marque, #6366f1); outline-offset: 2px; }
 
@@ -351,3 +351,26 @@ button { caret-color: transparent; }
   .replier-menu { display: inline-grid; place-items: center; margin-left: auto; width: 30px; height: 30px; border: 1px solid var(--ligne); border-radius: 8px; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
   .deplier-menu:not([hidden]) { display: grid; place-items: center; position: fixed; top: 14px; left: 14px; z-index: 40; width: 40px; height: 40px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); color: inherit; font-size: 1.1rem; cursor: pointer; box-shadow: var(--ombre); }
 }
+
+/* ===== Menu latéral façon « Récents » : sobre, texte simple, ligne active grisée ===== */
+.lateral { background: var(--lateral); border-right: 1px solid var(--ligne); }
+.lateral .recherche { border-radius: 10px; background: var(--survol); border: none; }
+.lateral .section-titre {
+  text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 500;
+  color: var(--discret); opacity: .9; margin: 16px 12px 6px;
+}
+.lateral .vue-item, .lateral .page-item { min-height: 34px; border-radius: 8px; font-size: .92rem; font-weight: 400; }
+.lateral .vue-item:hover, .lateral .page-item:hover { background: var(--survol); }
+.lateral .vue-item.actif, .lateral .page-item.actif {
+  background: color-mix(in srgb, var(--texte) 9%, transparent); font-weight: 500; color: inherit;
+}
+.lateral .vue-item.actif .vue-icone { color: inherit; }
+.lateral .page-supprimer { width: 30px; height: 30px; border-radius: 8px; color: var(--discret); }
+.lateral .btn-nouvelle {
+  background: transparent; color: var(--texte); border: 1px solid var(--ligne); box-shadow: none;
+  font-weight: 500; border-radius: 10px;
+}
+.lateral .btn-nouvelle:hover { background: var(--survol); }
+.lateral .lateral-pied { border-top: 1px solid var(--ligne); margin-top: 6px; padding-top: 6px; }
+.lateral .lateral-pied .btn-param { width: 100%; border-radius: 8px; min-height: 40px; font-weight: 500; justify-content: flex-start; }
+.lateral .lateral-pied .btn-param:hover { background: var(--survol); }
