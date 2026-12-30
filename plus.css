@@ -378,3 +378,16 @@ button { caret-color: transparent; }
 /* Bouton « Nouvelle page » : icône seule (note avec crayon) */
 .lateral .btn-icone-seule { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; margin: 8px 12px; border-radius: 12px; justify-content: center; }
 .lateral .btn-icone-seule .ico { width: 22px; height: 22px; }
+
+/* ===== Pied du menu : compte + menu déroulant (façon Claude) ===== */
+.lateral .lateral-pied { position: relative; padding: 6px 8px 8px; }
+.compte-bouton { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--texte); font: inherit; text-align: left; cursor: pointer; }
+.compte-bouton:hover, .compte-bouton[aria-expanded="true"] { background: var(--survol); }
+.compte-avatar { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--marque, #6366f1); color: #fff; font-size: .8rem; font-weight: 600; }
+.compte-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
+.compte-bouton #etat-sync { flex-shrink: 0; }
+.compte-menu { position: absolute; left: 8px; right: 8px; bottom: calc(100% - 4px); padding: 6px; border-radius: 12px; background: var(--carte); border: 1px solid var(--ligne); box-shadow: var(--ombre); z-index: 60; }
+.compte-menu[hidden] { display: none; }
+.compte-mail { margin: 4px 8px 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ligne); font-size: .8rem; color: var(--discret); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compte-item { display: block; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--texte); font: inherit; font-size: .92rem; text-align: left; cursor: pointer; }
+.compte-item:hover, .compte-item:focus-visible { background: var(--survol); outline: none; }

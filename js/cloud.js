@@ -132,6 +132,7 @@
 
   App.Cloud = {
     assistant: assistant,
+    compte: () => (utilisateur ? { email: utilisateur.email || "", nom: utilisateur.displayName || utilisateur.email || "" } : null),
     charger: charger,
     attendre: attendre,
     connecter: connecter,
