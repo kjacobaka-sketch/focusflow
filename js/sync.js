@@ -200,6 +200,7 @@ App.Sync = (function () {
     ecrireConfig();
     majEtat("deconnecte", message || "");
     if (message) App.Toast.afficher(message);
+    setTimeout(() => location.reload(), 1200);   // l'écran de connexion revient
   }
 
   // À chaque sauvegarde locale, on synchronise 3 secondes après la dernière modification
@@ -449,24 +450,7 @@ App.Sync = (function () {
   });
 
   // Première ouverture : proposer la connexion, une seule fois, après la présentation de l'app
-  function proposerConnexion() {
-    try { if (localStorage.getItem("focusflow-connexion-vue") || estConnecte()) return; } catch (erreur) { return; }
-    const attendre = () => {
-      if (App.Feuille.ouverte()) return setTimeout(attendre, 1000);
-      try { localStorage.setItem("focusflow-connexion-vue", "1"); } catch (erreur) { /* ignoré */ }
-      App.Feuille.ouvrir(App.g ? App.g("Bienvenue") : "Bienvenue", [
-        App.el("p", null, "Retrouve tes pages sur tous tes appareils."),
-        App.el("p", { class: "aide" }, "Connecte-toi avec ton compte Google pour synchroniser tes pages entre ton PC et ton téléphone. Sans compte, tout reste sur cet appareil."),
-        App.el("div", { class: "actions colonne" },
-          boutonGoogle(() => connecterGoogle()),
-          App.el("button", { type: "button", class: "btn-secondaire", onclick: () => App.Feuille.fermer() }, "Continuer sans compte")),
-      ]);
-    };
-    setTimeout(attendre, 1500);
-  }
-
-  majEtat(etat.code, "");
-  proposerConnexion();
+  // La connexion est obligatoire : elle est demandée au démarrage par accueil.js
   if (estConnecte()) setTimeout(() => { if (enLigne()) App.Cloud.charger().catch(() => { /* hors ligne : réessai plus tard */ }); synchroniser(false); }, 1200);
 
   return { synchroniser: synchroniser, ouvrir: ouvrir, connecterGoogle: connecterGoogle, connecterAvec: connecterAvec, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),

@@ -33,6 +33,10 @@ App.Feuille = (function () {
   const retour = document.getElementById("feuille-retour");
   let surFermeture = null;
   let depuisParametres = false;   // vrai quand la fenêtre a été ouverte depuis les paramètres
+  let obligatoire = false;        // vrai pour l'écran de connexion : impossible à fermer tant qu'on n'est pas connecté
+  const fermeBouton = document.getElementById("feuille-fermer");
+  const connecte = () => !!((App.Cloud && App.Cloud.utilisateur && App.Cloud.utilisateur()) || (App.Sync && App.Sync.connecte && App.Sync.connecte()));
+  const bloquee = () => obligatoire && !connecte();
 
   function ouvrir(texteTitre, contenu, options) {
     options = options || {};
@@ -42,6 +46,8 @@ App.Feuille = (function () {
     d.classList.toggle("large", !!options.large);
     surFermeture = options.surFermeture || null;
     retour.hidden = !(options.retour !== undefined ? options.retour : depuisParametres && texteTitre !== "Paramètres");
+    obligatoire = false;
+    fermeBouton.hidden = false;
     if (!d.open) d.showModal();
     corps.scrollTop = 0;
     // Le focus part sur le titre, pas sur le bouton × (évite le trait de focus qui clignote)
@@ -49,20 +55,29 @@ App.Feuille = (function () {
     try { titre.focus({ preventScroll: true }); } catch (e) { /* pas grave */ }
   }
 
-  function fermer() { if (d.open) d.close(); }
+  // force = true : fermeture voulue par le code (ex. après une connexion réussie)
+  function fermer(force) { if (bloquee() && !force) return; if (d.open) d.close(); }
+
+  // Écran de connexion obligatoire : pas de × ni de toucher à côté, et Échap ne ferme pas
+  function marquerObligatoire() {
+    obligatoire = true;
+    fermeBouton.hidden = true;
+  }
+  d.addEventListener("cancel", (e) => { if (bloquee()) e.preventDefault(); });
 
   // Un toucher à côté de la fenêtre la ferme
   d.addEventListener("click", (e) => { if (e.target === d) fermer(); });
   retour.addEventListener("click", () => { if (App.Parametres) App.Parametres.ouvrir(); });
-  document.getElementById("feuille-fermer").addEventListener("click", fermer);
+  fermeBouton.addEventListener("click", () => fermer());
   d.addEventListener("close", () => {
     depuisParametres = false;
+    obligatoire = false;
     const f = surFermeture;
     surFermeture = null;
     if (f) f();
   });
 
-  return { ouvrir: ouvrir, fermer: fermer, ouverte: () => d.open, marquerParametres: (v) => { depuisParametres = v; } };
+  return { ouvrir: ouvrir, fermer: fermer, ouverte: () => d.open, marquerParametres: (v) => { depuisParametres = v; }, obligatoire: marquerObligatoire };
 })();
 
 

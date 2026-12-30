@@ -52,9 +52,22 @@ App.Accueil = (function () {
 
   // Après le démarrage de l'appli : on attend que TOUS les scripts aient fini de s'exécuter (événement « load »),
   // sinon app.js pourrait ouvrir la page principale par-dessus la vue demandée par le raccourci.
+  // Connexion obligatoire : l'écran revient à chaque démarrage tant que personne n'est connecté
+  function connecteQuelquePart() {
+    return !!((App.Cloud && App.Cloud.utilisateur && App.Cloud.utilisateur()) || (App.Sync && App.Sync.connecte && App.Sync.connecte()));
+  }
+  function exigerConnexion() {
+    App.Sync.ouvrir();
+    App.Feuille.obligatoire(true);
+  }
   function demarrer() {
     const parRaccourci = raccourci();
-    if (!parRaccourci && !lu()) setTimeout(ouvrir, 500);
+    // On attend que Firebase ait restauré la session avant de décider
+    const attendre = App.Cloud && App.Cloud.precharger ? App.Cloud.precharger() : Promise.resolve();
+    attendre.then(() => {
+      if (!connecteQuelquePart()) setTimeout(exigerConnexion, 300);
+      else if (!parRaccourci && !lu()) setTimeout(ouvrir, 500);
+    });
   }
   if (document.readyState === "complete") setTimeout(demarrer, 0);
   else window.addEventListener("load", () => setTimeout(demarrer, 0));
