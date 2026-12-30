@@ -9,7 +9,8 @@
 // Réduit une image et renvoie ses données (« data URL »)
 App.lireImage = function (fichier) {
   return new Promise((resolve, reject) => {
-    if (!fichier || !/^image\//.test(fichier.type)) { reject(new Error("Ce fichier n'est pas une image")); return; }
+    // Pas de SVG : il peut contenir du script, qui s'exécuterait à l'ouverture directe
+    if (!fichier || !/^image\//.test(fichier.type) || fichier.type === "image/svg+xml") { reject(new Error("Ce fichier n'est pas une image")); return; }
     const url = URL.createObjectURL(fichier);
     const img = new Image();
     img.onload = () => {
