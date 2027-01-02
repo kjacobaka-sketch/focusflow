@@ -74,11 +74,14 @@
         </button>
         <div id="compte-menu" class="compte-menu" role="menu" hidden>
           <p class="compte-mail" id="compte-mail"></p>
-          <button type="button" class="compte-item" role="menuitem" id="compte-photo">Changer la photo de profil</button>
-          <button type="button" class="compte-item" role="menuitem" id="compte-photo-retirer" hidden>Retirer la photo</button>
-          <input type="file" id="compte-photo-fichier" accept="image/jpeg,image/png,image/webp" hidden>
           <button type="button" class="compte-item" role="menuitem" data-action="parametres">Paramètres</button>
           <button type="button" class="compte-item" role="menuitem" id="compte-deconnexion">Se déconnecter</button>
+        </div>
+        <!-- Outils de photo de profil : utilisés depuis Paramètres > Profil (hors du menu) -->
+        <div id="photo-outils" hidden>
+          <button type="button" id="compte-photo">Changer la photo de profil</button>
+          <button type="button" id="compte-photo-retirer" hidden>Retirer la photo</button>
+          <input type="file" id="compte-photo-fichier" accept="image/jpeg,image/png,image/webp">
         </div>
       </div>
     </aside>
