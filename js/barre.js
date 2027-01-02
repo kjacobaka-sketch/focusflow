@@ -21,8 +21,15 @@
   if (vv) { vv.addEventListener("resize", majClavier); vv.addEventListener("scroll", majClavier); }
   majClavier();
 
+  // Saisie en cours (un bloc ou un champ a le focus) : la barre reste visible et se place au-dessus du clavier
+  const estSaisie = (el) => !!(el && el.matches && el.matches("[contenteditable], input, textarea"));
+  document.addEventListener("focusin", (e) => { if (estSaisie(e.target)) document.body.classList.add("saisie"); });
+  document.addEventListener("focusout", () => setTimeout(() => {
+    if (!estSaisie(document.activeElement)) document.body.classList.remove("saisie");
+  }, 80));
+
   const afficher = (visibleDemandee) => {
-    const visible = visibleDemandee || document.body.classList.contains("clavier-ouvert");
+    const visible = visibleDemandee || document.body.classList.contains("clavier-ouvert") || document.body.classList.contains("saisie");
     const b = barre();
     if (b) {
       b.classList.toggle("barre-cachee", !visible);

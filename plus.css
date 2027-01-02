@@ -486,13 +486,13 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 /* ===== v59 : barre d'outils : capsule discrète sur téléphone, collée au-dessus du clavier en saisie, masquée sur ordinateur ===== */
 @media (max-width: 768px) {
   .barre { border-radius: 999px; padding: 4px 6px; background: color-mix(in srgb, var(--carte) 72%, transparent); }
-  body.clavier-ouvert .barre {
+  body.clavier-ouvert .barre, body.saisie .barre {
     left: 0; right: 0; bottom: var(--clavier); max-width: none; width: 100%; transform: none;
     border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; background: var(--carte);
     justify-content: space-around; padding: 4px 8px; animation: none;
     box-shadow: 0 -1px 0 var(--ligne);
   }
-  body.clavier-ouvert .barre button { flex: 1; min-width: 0; }
+  body.clavier-ouvert .barre button, body.saisie .barre button { flex: 1; min-width: 0; }
 }
 @media (min-width: 769px) { .barre { display: none; } }
 @media (max-width: 768px) {
@@ -514,4 +514,11 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
   .haut .btn-menu { width: 40px; min-width: 40px; min-height: 40px; padding: 0; }
   .haut [data-action="annuler"], .haut [data-action="retablir"] { display: none; }
   .haut strong { font-size: 1rem; }
+}
+
+/* Lignes du profil sur téléphone : libellé et contrôles l'un sous l'autre */
+@media (max-width: 520px) {
+  .ligne-compte { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ligne-compte-droite { justify-content: flex-start; }
+  .ligne-compte .valeur { max-width: none; }
 }
