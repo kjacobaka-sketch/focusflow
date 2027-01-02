@@ -618,3 +618,10 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
 .progres.complet #progres-rempli { display: none !important; }
 .progres.complet #progres-texte::before { content: ""; }
 .progres.avance { animation: progres-avance .7s var(--fluide, ease-out); }
+
+/* v75 — mobile : la puce de progression a une cible tactile de 44 px et la rangée d'actions passe à la ligne */
+@media (max-width:768px){
+  .actions-page { flex-wrap: wrap; gap: 8px; }
+  .progres { height: 44px; min-height: 44px; padding: 0 14px 0 12px; max-width: 100%; }
+}
+@media (max-width:768px){ .btn-flottant { min-height: 44px; } }
