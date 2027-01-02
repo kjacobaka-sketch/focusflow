@@ -39,7 +39,7 @@
       <div class="lateral-tete">
         <span class="logo" aria-hidden="true"><svg viewBox="0 0 512 512" width="28" height="28"><rect class="logo-fond" width="512" height="512" rx="116"/><rect class="logo-barre" x="138" y="115" width="24" height="280" rx="12"/><rect class="logo-bloc" x="187" y="115" width="210" height="75" rx="18"/><rect class="logo-bloc2" x="187" y="215" width="145" height="80" rx="18"/><rect class="logo-bloc2" x="187" y="318" width="256" height="77" rx="18"/></svg></span>
         <strong>FocusFlow</strong>
-        <button type="button" id="replier-menu" class="replier-menu" aria-label="Masquer le menu des pages" title="Masquer le menu">‹</button>
+        <button type="button" id="replier-menu" class="replier-menu" aria-label="Masquer le menu des pages" title="Masquer le menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button>
       </div>
 
       <input id="recherche" class="recherche" type="search" placeholder="Rechercher une page…" aria-label="Rechercher une page">
@@ -55,11 +55,13 @@
 
         <div id="resultats-recherche" class="resultats-recherche" hidden></div>
 
-        <p class="section-titre">Pages</p>
+        <div class="section-entete">
+          <p class="section-titre">Pages</p>
+          <button type="button" id="nouvelle-page" class="btn-nouvelle-icone" aria-label="Nouvelle page" title="Nouvelle page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M14.2 7.8l2 2L10 16l-2.8.8.8-2.8z"/></svg></button>
+        </div>
         <nav id="liste-pages" class="liste-pages"></nav>
       </div>
 
-      <button type="button" id="nouvelle-page" class="btn-nouvelle btn-icone-seule" aria-label="Nouvelle page" title="Nouvelle page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M14.2 7.8l2 2L10 16l-2.8.8.8-2.8z"/></svg></button>
 
       <div id="objectif" class="objectif" hidden></div>
 
@@ -71,6 +73,9 @@
         </button>
         <div id="compte-menu" class="compte-menu" role="menu" hidden>
           <p class="compte-mail" id="compte-mail"></p>
+          <button type="button" class="compte-item" role="menuitem" id="compte-photo">Changer la photo de profil</button>
+          <button type="button" class="compte-item" role="menuitem" id="compte-photo-retirer" hidden>Retirer la photo</button>
+          <input type="file" id="compte-photo-fichier" accept="image/jpeg,image/png,image/webp" hidden>
           <button type="button" class="compte-item" role="menuitem" data-action="parametres">Paramètres</button>
           <button type="button" class="compte-item" role="menuitem" id="compte-deconnexion">Se déconnecter</button>
         </div>
