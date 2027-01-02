@@ -675,3 +675,10 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
 @media (max-width:768px){
   .feuille:has(.rm-conteneur) { height: 92vh; height: 92dvh; }
 }
+
+/* v82 — téléphone : espace entre le bouton du menu, l'icône de page, le titre et la rangée d'actions */
+@media (max-width:768px){
+  #icone-page { margin-top: 16px; }
+  #titre-page { margin-bottom: 12px; }
+  .actions-page { margin-top: 4px; }
+}
