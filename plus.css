@@ -425,3 +425,15 @@ button { caret-color: transparent; }
 .ligne-compte-droite { flex-shrink: 0; }
 .ligne-compte-droite .btn-secondaire { white-space: nowrap; }
 .ligne-compte-texte small { max-width: 34ch; }
+
+/* ===== v50 : en-tête de page plus léger (boutons fantômes, loupe regroupée, ajout discret) ===== */
+.rangee-outils { justify-content: flex-start; gap: 4px; }
+.actions-page { gap: 4px; }
+.recherche-page { display: flex; align-items: center; gap: 6px; }
+.btn-page, .btn-chercher { border-color: transparent; background: transparent; box-shadow: none; }
+.btn-page:hover, .btn-chercher:hover, .btn-page:focus-visible, .btn-chercher:focus-visible { background: var(--survol); border-color: transparent; }
+.btn-page[aria-pressed="true"] { background: transparent; border-color: transparent; }
+.btn-page[aria-pressed="true"]:hover { background: var(--survol); }
+.ajouter-fin { border: 1px solid transparent; background: transparent; color: var(--discret); min-height: 36px; margin-top: 4px; }
+.ajouter-fin:hover, .ajouter-fin:focus-visible { border-color: var(--ligne); background: var(--survol); color: var(--texte); }
+.actions-page { margin-left: -12px; }
