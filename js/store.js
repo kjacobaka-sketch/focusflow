@@ -632,7 +632,14 @@ App.initEmpreintes = function () {
 };
 App.initEmpreintes();
 
+// Sauvegarde différée : plusieurs modifications rapprochées (frappe) donnent une seule écriture.
 App.sauver = function () {
+  clearTimeout(App._minuterieSauvegarde);
+  App._minuterieSauvegarde = setTimeout(() => { App._minuterieSauvegarde = null; App.sauverMaintenant(); }, 250);
+};
+// Écrit tout de suite, sans attendre (fermeture, passage en arrière-plan).
+App.sauverMaintenant = function () {
+  if (App._minuterieSauvegarde) { clearTimeout(App._minuterieSauvegarde); App._minuterieSauvegarde = null; }
   // Une page dont le contenu a changé reçoit une nouvelle date de modification
   App.etat.pages.forEach((p) => {
     const e = App.empreinte(p);
@@ -670,6 +677,10 @@ App.sauver = function () {
   }
   App.ecouteurs.forEach((f) => { try { f(); } catch (erreur) { /* un écouteur ne doit jamais casser la sauvegarde */ } });
 };
+
+// Ne pas perdre la dernière frappe si l'onglet se ferme ou part en arrière-plan
+window.addEventListener("pagehide", () => { if (App._minuterieSauvegarde) App.sauverMaintenant(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && App._minuterieSauvegarde) App.sauverMaintenant(); });
 
 App.page = function () {
   return App.etat.pages.find((p) => p.id === App.etat.courante) || App.etat.pages[0];

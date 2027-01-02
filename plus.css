@@ -581,3 +581,9 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
 .lateral .nouvelle-page-ligne { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 6px 8px 4px; padding: 7px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--texte); font: inherit; font-size: .95rem; cursor: pointer; text-align: left; }
 .lateral .nouvelle-page-ligne .ico { width: 18px; height: 18px; flex: none; color: var(--discret); }
 .lateral .nouvelle-page-ligne:hover, .lateral .nouvelle-page-ligne:focus-visible { background: var(--survol); outline: none; }
+
+/* v70 — fluidité téléphone : pas de flou d'arrière-plan (coûteux à chaque défilement) */
+@media (max-width:768px){
+  .barre, .btn-flottant, .pomodoro, .hist-barre, .voile, .feuille::backdrop { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  .barre { background: var(--fond, #fff) !important; }
+}
