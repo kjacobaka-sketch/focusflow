@@ -598,3 +598,23 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
 @media (prefers-reduced-motion: reduce){
   .lateral, .barre, .feuille { transition: none !important; will-change: auto; }
 }
+
+/* v72 — la barre de progression pulse quand elle avance (coche d'une tâche) */
+@keyframes progres-avance { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); filter: brightness(1.25); } 100% { box-shadow: 0 0 0 7px transparent; filter: none; } }
+@keyframes progres-texte { 0% { transform: translateY(3px); opacity: .4; } 100% { transform: none; opacity: 1; } }
+.progres.avance #progres-rempli { animation: progres-avance .7s var(--fluide, cubic-bezier(.22,1,.36,1)); }
+.progres.avance #progres-texte { animation: progres-texte .35s var(--fluide, ease-out); display: inline-block; }
+@media (prefers-reduced-motion: reduce){ .progres.avance #progres-rempli, .progres.avance #progres-texte { animation: none; } }
+
+/* v73 — progression façon puce d'assistance (option 02) : anneau + texte, à côté de Favori / Options */
+.progres { display: inline-flex !important; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 9px; margin: 0; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progres[hidden] { display: none !important; }
+.progres-anneau { position: relative; width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--pct, 0) * 1%), color-mix(in srgb, var(--accent) 25%, transparent) 0); transition: background .6s var(--fluide, ease-out); }
+.progres-anneau::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--fond, #fff); }
+#progres-rempli { display: none !important; }
+.progres.complet { color: var(--ok, #1e8e3e); background: color-mix(in srgb, var(--ok, #1e8e3e) 14%, transparent); border-color: color-mix(in srgb, var(--ok, #1e8e3e) 40%, transparent); }
+.progres.complet .progres-anneau { background: var(--ok, #1e8e3e); }
+.progres.complet .progres-anneau { display: none; }
+.progres.complet #progres-rempli { display: none !important; }
+.progres.complet #progres-texte::before { content: ""; }
+.progres.avance { animation: progres-avance .7s var(--fluide, ease-out); }

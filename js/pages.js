@@ -112,10 +112,17 @@
 
     zone.hidden = taches.length === 0;
     $("progres-rempli").style.width = pct + "%";
+    zone.style.setProperty("--pct", pct);
+    // Puce façon « assist chip » : « 3 / 5 tâches · 60 % », puis « ✓ Terminées » à 100 %
     $("progres-texte").textContent = taches.length
-      ? faits + " / " + taches.length + " tâche" + (taches.length > 1 ? "s" : "") + (complet ? " · bravo 🎉" : "")
+      ? (complet ? "✓ Terminées" : faits + " / " + taches.length + " tâche" + (taches.length > 1 ? "s" : "") + " · " + pct + " %")
       : "";
     zone.classList.toggle("complet", complet);
+    // La barre « pulse » quand elle avance (coche d'une tâche), pour que le progrès se voie
+    if (animer && pct > (App._pctProgres || 0)) {
+      zone.classList.remove("avance"); void zone.offsetWidth; zone.classList.add("avance");
+    }
+    App._pctProgres = pct;
 
     if (complet && !dejaComplet && animer) App.confettis($("progres-rempli"), 30);
     dejaComplet = complet;
