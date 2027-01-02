@@ -2,7 +2,7 @@
 
 /* =====================================================
    parametres.js : le menu Paramètres
-   Apparence, données, synchronisation, rappels, installation, aide
+   Profil, synchronisation, apparence, éditeur, rappels, données, application
    ===================================================== */
 
 App.Parametres = (function () {
@@ -46,16 +46,27 @@ App.Parametres = (function () {
     return App.el("section", { class: "param-section" }, App.el("h3", { class: "titre-section" }, titre), ...contenu);
   }
 
-  /* ----- Menu à deux volets : liste des sections à gauche, réglages à droite ----- */
-  const ONGLETS = [
-    ["apparence", "◐", "Apparence"],
-    ["editeur", "≡", "Éditeur et texte"],
-    ["donnees", "◫", "Données"],
-    ["synchro", "⇄", "Synchro et rappels"],
-    ["application", "✦", "Application"],
+  /* ----- Menu à deux volets : sections groupées à gauche, réglages à droite ----- */
+  const GROUPES = [
+    [["compte", "◉", "Profil"], ["synchro", "⇄", "Synchronisation"]],
+    [["apparence", "◐", "Apparence"], ["editeur", "≡", "Éditeur et texte"], ["rappels", "◔", "Rappels"]],
+    [["donnees", "◫", "Données"]],
+    [["application", "✦", "Application"]],
   ];
   const CARTE_PALETTE = { neutre: "Gris doux", ardoise: "Gris bleuté", chaud: "Tons crème", noir: "Noir profond" };
-  let onglet = "apparence";   // mémorise le dernier volet ouvert pendant la session
+  const CLE_PHOTO = "focusflow-photo";
+  let onglet = "compte";   // mémorise le dernier volet ouvert pendant la session
+
+  function photoLocale() {
+    try { return localStorage.getItem(CLE_PHOTO); } catch (e) { return null; }
+  }
+
+  // Une ligne de type « libellé à gauche, valeur ou bouton à droite », séparée par un trait
+  function ligneCompte(titre, aide, droite) {
+    return App.el("div", { class: "ligne-compte" },
+      App.el("div", { class: "ligne-compte-texte" }, App.el("strong", null, titre), aide ? App.el("small", null, aide) : null),
+      App.el("div", { class: "ligne-compte-droite" }, droite));
+  }
 
   // Un réglage : titre, aide courte, puis son contrôle
   function reglage(titre, aide, ...controle) {
@@ -128,6 +139,49 @@ App.Parametres = (function () {
     }
 
     const pane = {
+      compte: () => {
+        const c = (App.Cloud && App.Cloud.compte && App.Cloud.compte()) || {};
+        const nom = c.nom || infosSync.nom || "Mon compte";
+        const photo = photoLocale();
+        return [
+          App.el("h2", { class: "reglages-titre" }, "Profil"),
+          App.el("p", { class: "reglages-sous" }, "Ce qui te représente sur ton compte FocusFlow"),
+          App.el("div", { class: "groupe-lignes" },
+            ligneCompte("Photo de profil", "Visible dans le menu, synchronisée avec ton compte",
+              App.el("div", { class: "photo-ligne" },
+                App.el("span", { class: "photo-apercu" + (photo ? "" : " sans-photo"), "aria-hidden": "true" },
+                  photo ? App.el("img", { src: photo, alt: "" }) : nom.trim().charAt(0).toUpperCase() || "?"),
+                App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => document.getElementById("compte-photo").click() }, "Changer"),
+                photo ? App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => document.getElementById("compte-photo-retirer").click() }, "Retirer") : null)),
+            ligneCompte("Nom", null, App.el("span", { class: "valeur" }, nom)),
+            ligneCompte("Adresse e-mail", null, App.el("span", { class: "valeur" }, c.email || "Non renseignée"))),
+          App.el("div", { class: "groupe-lignes" },
+            ligneCompte("Se déconnecter", "Tes pages restent sur cet appareil jusqu'à la prochaine connexion",
+              App.el("button", { type: "button", class: "btn-secondaire petit danger", onclick: () => { App.Feuille.fermer(); App.Sync.deconnecter("Déconnecté"); } }, "Se déconnecter"))),
+        ];
+      },
+      synchro: () => [
+        App.el("h2", { class: "reglages-titre" }, "Synchronisation"),
+        App.el("p", { class: "reglages-sous" }, "Tes pages sur tous tes appareils"),
+        ligne("⇄", "Synchronisation", infosSync.connecte ? "Connecté en tant que " + infosSync.nom : "Retrouve tes pages sur ton téléphone et ton ordinateur", () => App.Sync.ouvrir(),
+          infosSync.connecte ? App.el("span", { class: "point-etat", "data-etat": infosSync.etat.code, title: infosSync.etat.message }) : "›"),
+      ],
+      rappels: () => [
+        App.el("h2", { class: "reglages-titre" }, "Rappels"),
+        App.el("p", { class: "reglages-sous" }, "Des notifications à l'heure de tes tâches"),
+        ligne("◔", "Rappels des tâches", rappelsActifs ? "Activés : une notification à l'heure des tâches (appli ouverte)" : "Désactivés : seul un message dans l'appli s'affiche", async () => {
+          if (rappelsActifs) App.Rappels.desactiver();
+          else await App.Rappels.activer();
+          ouvrir();
+        }, rappelsActifs ? "Désactiver" : "Activer"),
+        ligne("◔", "Rappels même appli fermée", infosSync.serveur
+          ? (pushActif ? "Activés : le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
+          : "Demande la synchronisation et une adresse https", async () => {
+          if (pushActif) await App.Push.desactiver();
+          else await App.Push.activer();
+          ouvrir();
+        }, pushActif ? "Désactiver" : "Activer"),
+      ],
       apparence: () => [
         App.el("h2", { class: "reglages-titre" }, "Apparence et thème"),
         App.el("p", { class: "reglages-sous" }, "Personnalise l'ambiance de ton espace de travail"),
@@ -162,24 +216,6 @@ App.Parametres = (function () {
         ligne("⇩", "Sauvegarde et export", "Fichier JSON, CSV pour Excel ou pandas", () => App.Donnees.sauvegarde(), "›"),
         infosSync.serveur ? ligne("◫", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null,
       ],
-      synchro: () => [
-        App.el("h2", { class: "reglages-titre" }, "Synchro et rappels"),
-        App.el("p", { class: "reglages-sous" }, "Tes pages sur tous tes appareils, et les notifications"),
-        ligne("⇄", "Synchronisation", infosSync.connecte ? "Connecté en tant que " + infosSync.nom : "Retrouve tes pages sur ton téléphone et ton ordinateur", () => App.Sync.ouvrir(),
-          infosSync.connecte ? App.el("span", { class: "point-etat", "data-etat": infosSync.etat.code, title: infosSync.etat.message }) : "›"),
-        ligne("◔", "Rappels des tâches", rappelsActifs ? "Activés : une notification à l'heure des tâches (appli ouverte)" : "Désactivés : seul un message dans l'appli s'affiche", async () => {
-          if (rappelsActifs) App.Rappels.desactiver();
-          else await App.Rappels.activer();
-          ouvrir();
-        }, rappelsActifs ? "Désactiver" : "Activer"),
-        ligne("◔", "Rappels même appli fermée", infosSync.serveur
-          ? (pushActif ? "Activés : le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
-          : "Demande la synchronisation (ci-dessus) et une adresse https", async () => {
-          if (pushActif) await App.Push.desactiver();
-          else await App.Push.activer();
-          ouvrir();
-        }, pushActif ? "Désactiver" : "Activer"),
-      ],
       application: () => [
         App.el("h2", { class: "reglages-titre" }, "Application"),
         App.el("p", { class: "reglages-sous" }, "Installation, astuces et raccourcis"),
@@ -196,11 +232,12 @@ App.Parametres = (function () {
     };
 
     const liste = App.el("nav", { class: "reglages-nav", "aria-label": "Sections des paramètres" },
-      ONGLETS.map(([cle, icone, nom]) => App.el("button", {
-        type: "button", class: "reglages-onglet" + (onglet === cle ? " actif" : ""),
-        ...(onglet === cle ? { "aria-current": "page" } : {}),
-        onclick: () => { onglet = cle; ouvrir(); },
-      }, App.el("span", { class: "reglages-icone", "aria-hidden": "true" }, icone), App.el("span", null, nom))));
+      GROUPES.map((groupe) => App.el("div", { class: "reglages-groupe" },
+        groupe.map(([cle, icone, nom]) => App.el("button", {
+          type: "button", class: "reglages-onglet" + (onglet === cle ? " actif" : ""),
+          ...(onglet === cle ? { "aria-current": "page" } : {}),
+          onclick: () => { onglet = cle; ouvrir(); },
+        }, App.el("span", { class: "reglages-icone", "aria-hidden": "true" }, icone), App.el("span", null, nom))))));
 
     App.Feuille.ouvrir("Paramètres", [
       App.el("div", { class: "reglages-disposition" },
@@ -208,6 +245,12 @@ App.Parametres = (function () {
         App.el("div", { class: "reglages-contenu" }, pane[onglet]())),
     ], { large: true });
   }
+
+  // La photo a changé (menu du compte) : on rafraîchit la page Profil si elle est ouverte
+  document.addEventListener("focusflow-photo", () => {
+    const feuille = document.getElementById("feuille");
+    if (feuille && feuille.open && onglet === "compte") ouvrir();
+  });
 
   // Les boutons ⚙️ (barre latérale et en-tête mobile)
   document.addEventListener("click", (e) => {

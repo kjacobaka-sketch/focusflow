@@ -90,6 +90,7 @@
       else localStorage.removeItem(CLE_PHOTO);
     } catch (e) { /* pas de stockage local : la photo reste sur le compte */ }
     afficher();
+    document.dispatchEvent(new Event("focusflow-photo"));
     if (!App.Cloud || !App.Cloud.utilisateur || !App.Cloud.utilisateur()) return true;
     try {
       await App.Cloud.ecrirePhoto(valeur);
