@@ -499,3 +499,6 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
   .barre button { min-width: 48px; padding: 4px 6px; }
   .barre .plus { padding: 0 12px; min-height: 44px; white-space: nowrap; }
 }
+
+/* ===== v60 : titre de page sans encadrement quand il a le focus ===== */
+#titre-page:focus, #titre-page:focus-visible, [contenteditable]:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
