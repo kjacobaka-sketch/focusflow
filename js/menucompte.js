@@ -165,6 +165,16 @@
     App.Sync.deconnecter("Déconnecté");
   });
 
+  // L'état de synchro est montré en anneau autour de la photo (l'icône séparée est masquée)
+  const etatSync = document.getElementById("etat-sync");
+  function copierEtat() {
+    if (!etatSync) return;
+    bouton.dataset.etat = etatSync.dataset.etat || "deconnecte";
+    bouton.title = etatSync.title || "";
+  }
+  if (etatSync) new MutationObserver(copierEtat).observe(etatSync, { attributes: true, attributeFilter: ["data-etat", "title"] });
+  copierEtat();
+
   afficher();
   synchroniserPhoto();
 })();
