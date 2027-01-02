@@ -587,3 +587,14 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
   .barre, .btn-flottant, .pomodoro, .hist-barre, .voile, .feuille::backdrop { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   .barre { background: var(--fond, #fff) !important; }
 }
+
+/* v71 — animations plus fluides sur téléphone : même courbe partout, couches GPU pour ce qui glisse */
+@media (max-width:860px){
+  .lateral { transition: transform .38s var(--fluide, cubic-bezier(.22,1,.36,1)), box-shadow .3s; will-change: transform; }
+  .barre { transition: transform .32s var(--fluide, cubic-bezier(.22,1,.36,1)), opacity .25s ease; will-change: transform, opacity; }
+  .feuille { will-change: transform, opacity; }
+  .voile { transition: opacity .3s ease; }
+}
+@media (prefers-reduced-motion: reduce){
+  .lateral, .barre, .feuille { transition: none !important; will-change: auto; }
+}
