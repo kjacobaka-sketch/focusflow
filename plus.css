@@ -437,3 +437,12 @@ button { caret-color: transparent; }
 .ajouter-fin { border: 1px solid transparent; background: transparent; color: var(--discret); min-height: 36px; margin-top: 4px; }
 .ajouter-fin:hover, .ajouter-fin:focus-visible { border-color: var(--ligne); background: var(--survol); color: var(--texte); }
 .actions-page { margin-left: -12px; }
+
+/* ===== v51 : bouton Focus identifié (contour violet et icône), lignes de pages alignées sur le bouton Nouvelle page ===== */
+.btn-flottant#btn-focus { border: 1px solid color-mix(in srgb, #6366f1 60%, transparent); color: #4f46e5; background: color-mix(in srgb, #6366f1 10%, var(--carte, #fff)); font-weight: 600; }
+.btn-flottant#btn-focus::before { content: "◎"; margin-right: 6px; font-size: 1.05em; line-height: 1; }
+.btn-flottant#btn-focus:hover { background: color-mix(in srgb, #6366f1 18%, var(--carte, #fff)); }
+html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .btn-flottant#btn-focus { color: #a5b4fc; } }
+.lateral .page-item { border-radius: 6px; margin-right: 6px; }
+.lateral .page-item.actif { border-radius: 6px; }
