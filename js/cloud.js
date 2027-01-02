@@ -116,9 +116,30 @@
         const conflit = new Error("conflit"); conflit.conflit = true; throw conflit;
       }
       nouvelle = versionActuelle + 1;
-      t.set(ref, { donnees: json, version: nouvelle, maj: fb.serverTimestamp() });
+      // merge : on garde les autres champs du compte (ex. la photo de profil)
+      t.set(ref, { donnees: json, version: nouvelle, maj: fb.serverTimestamp() }, { merge: true });
     });
     return nouvelle;
+  }
+
+  // Photo de profil : un champ « photo » (image JPEG en texte) dans users/{uid}. Vide = pas de photo.
+  const TAILLE_PHOTO_MAX = 200000;
+  async function lirePhoto() {
+    await attendre();
+    if (!utilisateur) return null;
+    const instantane = await fb.getDoc(fb.doc(db, "users", utilisateur.uid));
+    return instantane.exists() ? (instantane.data().photo || null) : null;
+  }
+
+  async function ecrirePhoto(photo) {
+    await attendre();
+    if (!utilisateur) { const e = new Error("Non connecté"); e.statut = 401; throw e; }
+    const valeur = photo || "";
+    if (valeur.length > TAILLE_PHOTO_MAX) { const trop = new Error("photo trop lourde"); trop.francais = true; throw trop; }
+    const ref = fb.doc(db, "users", utilisateur.uid);
+    await fb.runTransaction(db, async (t) => {
+      t.set(ref, { photo: valeur, photoMaj: fb.serverTimestamp() }, { merge: true });
+    });
   }
 
   // Demande à Gemini (via Firebase AI Logic). Réservé aux comptes connectés.
@@ -140,6 +161,8 @@
     deconnecter: deconnecter,
     lire: lire,
     ecrire: ecrire,
+    lirePhoto: lirePhoto,
+    ecrirePhoto: ecrirePhoto,
     utilisateur: () => utilisateur,
   };
 })();

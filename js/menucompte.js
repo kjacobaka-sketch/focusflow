@@ -83,15 +83,39 @@
     });
   }
 
-  function enregistrerPhoto(valeur) {
+  // Garde une copie sur cet appareil (affichage rapide) et envoie la photo sur le compte
+  async function enregistrerPhoto(valeur) {
     try {
       if (valeur) localStorage.setItem(CLE_PHOTO, valeur);
       else localStorage.removeItem(CLE_PHOTO);
+    } catch (e) { /* pas de stockage local : la photo reste sur le compte */ }
+    afficher();
+    if (!App.Cloud || !App.Cloud.utilisateur || !App.Cloud.utilisateur()) return true;
+    try {
+      await App.Cloud.ecrirePhoto(valeur);
+      return true;
     } catch (e) {
-      App.Toast.afficher("Impossible d'enregistrer la photo sur cet appareil.");
+      App.Toast.afficher(App.messageErreur(e, "La photo n'a pas pu être enregistrée sur ton compte. Réessaie."));
       return false;
     }
-    return true;
+  }
+
+  // Au démarrage : la photo du compte prime ; si le compte n'en a pas, on envoie celle de l'appareil
+  async function synchroniserPhoto() {
+    try {
+      await App.Cloud.attendre();
+      if (!App.Cloud.utilisateur()) return;
+      const distante = await App.Cloud.lirePhoto();
+      const locale = lirePhoto();
+      if (distante) {
+        if (distante !== locale) {
+          try { localStorage.setItem(CLE_PHOTO, distante); } catch (e) { /* ignoré */ }
+          afficher();
+        }
+      } else if (locale) {
+        await App.Cloud.ecrirePhoto(locale);
+      }
+    } catch (e) { /* hors ligne : on réessaiera à la prochaine ouverture */ }
   }
 
   document.getElementById("compte-photo").addEventListener("click", () => fichier.click());
@@ -110,15 +134,15 @@
     }
     try {
       const photo = await reduirePhoto(choisi);
-      if (enregistrerPhoto(photo)) App.Toast.afficher("Photo de profil mise à jour.");
+      if (await enregistrerPhoto(photo)) App.Toast.afficher("Photo de profil mise à jour.");
     } catch (e) {
       App.Toast.afficher("Cette image ne peut pas être utilisée.");
     }
     ouvrir(false);
   });
 
-  document.getElementById("compte-photo-retirer").addEventListener("click", () => {
-    if (enregistrerPhoto(null)) App.Toast.afficher("Photo de profil retirée.");
+  document.getElementById("compte-photo-retirer").addEventListener("click", async () => {
+    if (await enregistrerPhoto(null)) App.Toast.afficher("Photo de profil retirée.");
     ouvrir(false);
   });
 
@@ -141,4 +165,5 @@
   });
 
   afficher();
+  synchroniserPhoto();
 })();
