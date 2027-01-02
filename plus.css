@@ -670,3 +670,8 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
   .feuille-corps { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
   .lateral-defile { overscroll-behavior: contain; }
 }
+
+/* v81 — Paramètres sur téléphone : toutes les sections ont la même hauteur de feuille (pas de feuille courte à côté d'une pleine) */
+@media (max-width:768px){
+  .feuille:has(.rm-conteneur) { height: 92vh; height: 92dvh; }
+}
