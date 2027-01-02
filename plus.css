@@ -502,3 +502,5 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 
 /* ===== v60 : titre de page sans encadrement quand il a le focus ===== */
 #titre-page:focus, #titre-page:focus-visible, [contenteditable]:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
+/* Partout dans les champs de texte de l'éditeur (titres, blocs, cellules) : plus d'encadrement au focus */
+[contenteditable]:focus, [contenteditable]:focus-visible, .tableau-nom:focus, .tableau-cellule:focus { outline: none; box-shadow: none; }

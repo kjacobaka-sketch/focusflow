@@ -6,7 +6,7 @@
    pour que le téléphone récupère la nouvelle version.
    ===================================================== */
 
-const VERSION = "v60";
+const VERSION = "v61";
 const CACHE = "focusflow-" + VERSION;
 
 const FICHIERS = [
