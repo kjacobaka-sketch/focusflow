@@ -507,3 +507,11 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 /* Champs de recherche et de saisie : plus de cadre épais au focus (les boutons gardent leur contour clavier) */
 input[type="search"]:focus, input[type="search"]:focus-visible, input[type="text"]:focus, input[type="text"]:focus-visible,
 input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textarea:focus-visible { outline: none !important; box-shadow: none !important; }
+
+/* ===== v64 : proportions sur téléphone (en-tête qui déborde sur petits écrans) ===== */
+@media (max-width: 420px) {
+  .haut { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .haut .btn-menu { width: 40px; min-width: 40px; min-height: 40px; padding: 0; }
+  .haut [data-action="annuler"], .haut [data-action="retablir"] { display: none; }
+  .haut strong { font-size: 1rem; }
+}
