@@ -42,6 +42,21 @@ App.Parametres = (function () {
       droite ? App.el("span", { class: "ligne-droite" }, droite) : null);
   }
 
+  // Nombre borné (durées du minuteur)
+  const borne = (valeur, min, max, defaut) => {
+    const n = Math.round(Number(valeur));
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : defaut;
+  };
+
+  // « il y a 3 min », à partir d'une date en millisecondes
+  function tempsEcoule(ms) {
+    if (!ms) return "Pas encore synchronisé";
+    const min = Math.round((Date.now() - ms) / 60000);
+    if (min < 1) return "À l'instant";
+    if (min < 60) return "Il y a " + min + " min";
+    return "Il y a " + Math.round(min / 60) + " h";
+  }
+
   // Interrupteur qui lance une action (activer ou désactiver), puis rafraîchit la page
   function interrupteur(titre, aide, actif, action) {
     const bouton = App.el("input", {
@@ -65,9 +80,11 @@ App.Parametres = (function () {
   const GROUPES = [
     [["compte", "◉", "Profil"], ["synchro", "⇄", "Synchronisation"]],
     [["apparence", "◐", "Apparence"], ["editeur", "≡", "Éditeur et texte"], ["rappels", "◔", "Rappels"]],
+    [["focus", "◎", "Mode Focus"]],
     [["donnees", "◫", "Données"]],
     [["application", "✦", "Application"]],
   ];
+  const ACCENTS = [["violet", "Violet", "#6366f1"], ["bleu", "Bleu", "#3b82f6"], ["emeraude", "Émeraude", "#10b981"], ["orange", "Orange", "#f97316"], ["rose", "Rose", "#ec4899"]];
   const CARTE_PALETTE = { neutre: "Gris doux", ardoise: "Gris bleuté", chaud: "Tons crème", noir: "Noir profond" };
   const CLE_PHOTO = "focusflow-photo";
   let onglet = "compte";   // mémorise le dernier volet ouvert pendant la session
@@ -212,6 +229,16 @@ App.Parametres = (function () {
             PALETTES.map(([cle, nom]) => carte(reglages.palette === cle, () => {
               reglages.palette = cle; App.sauver(); App.appliquerApparence(); rafraichir();
             }, apercuPalette(cle), nom, CARTE_PALETTE[cle])))),
+        reglage("Couleur d'accent", "Les boutons, les liens et les éléments actifs",
+          App.el("div", { class: "pastilles-accent", role: "radiogroup", "aria-label": "Couleur d'accent" },
+            ACCENTS.map(([cle, nom, couleur]) => App.el("button", {
+              type: "button", role: "radio", "aria-checked": String(reglages.accent === cle), "aria-label": nom, title: nom,
+              class: "pastille-accent" + (reglages.accent === cle ? " actif" : ""), style: "background:" + couleur,
+              onclick: () => { reglages.accent = cle; App.sauver(); App.appliquerApparence(); rafraichir(); },
+            })))),
+        reglage("Largeur de la page", "Plus large pour les grands écrans, plus étroite pour lire",
+          segment("Largeur de la page", [["etroite", "Étroite"], ["standard", "Standard"], ["large", "Large"]], reglages.largeur || "standard",
+            (valeur) => { reglages.largeur = valeur; App.sauver(); App.appliquerApparence(); rafraichir(); }, "trois")),
         App.el("label", { class: "ligne-interrupteur" },
           App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Animations"), App.el("small", null, "Confettis, transitions, effets de fond")),
           animations),
@@ -221,6 +248,12 @@ App.Parametres = (function () {
         App.el("p", { class: "reglages-sous" }, "La police et la densité des blocs"),
         reglage("Police", null,
           segment("Police", POLICES, reglages.police, (valeur) => { reglages.police = valeur; App.sauver(); App.appliquerApparence(); rafraichir(); }, "quatre")),
+        reglage("Touche Entrée", "Ce qui se passe en fin de ligne",
+          segment("Touche Entrée", [["bloc", "Même type"], ["paragraphe", "Texte"]], reglages.entreeNouveau || "bloc",
+            (valeur) => { reglages.entreeNouveau = valeur; App.sauver(); rafraichir(); }, "deux")),
+        reglage("Page au démarrage", "Ce qui s'affiche à l'ouverture de FocusFlow",
+          segment("Page au démarrage", [["derniere", "Dernière page"], ["aujourdhui", "Aujourd'hui"]], reglages.accueil || "derniere",
+            (valeur) => { reglages.accueil = valeur; App.sauver(); rafraichir(); }, "deux")),
         App.el("label", { class: "ligne-interrupteur" },
           App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Mode compact"), App.el("small", null, "Des blocs plus serrés pour voir plus de contenu")),
           compact),
@@ -231,7 +264,29 @@ App.Parametres = (function () {
         ligne("◫", "Statistiques", "Tâches terminées, séries, graphiques", () => App.Donnees.stats(), "›"),
         ligne("⌫", "Corbeille", nbCorbeille ? nbCorbeille + " élément" + (nbCorbeille > 1 ? "s" : "") + " récupérable" + (nbCorbeille > 1 ? "s" : "") : "Vide : les éléments supprimés restent 30 jours", () => App.Donnees.corbeille(), nbCorbeille ? App.el("span", { class: "badge" }, String(nbCorbeille)) : "›"),
         ligne("⇩", "Sauvegarde et export", "Fichier JSON, CSV pour Excel ou pandas", () => App.Donnees.sauvegarde(), "›"),
+        reglage("Corbeille", "Suppression définitive automatique des éléments supprimés",
+          segment("Corbeille", [["jamais", "Jamais"], ["7", "7 jours"], ["30", "30 jours"]], String(reglages.corbeilleAuto || "30"),
+            (valeur) => { reglages.corbeilleAuto = valeur; App.sauver(); App.purgerCorbeille(); rafraichir(); }, "trois")),
+        infosSync.connecte ? ligne("⇄", "Dernière synchro", tempsEcoule(infosSync.derniere), () => App.Sync.synchroniser(true), "Synchroniser maintenant") : null,
         infosSync.serveur ? ligne("◫", "Mon analyse", "Chiffres calculés en SQL par le serveur", () => App.Analyse.ouvrir(), "›") : null,
+      ],
+      focus: () => [
+        App.el("h2", { class: "reglages-titre" }, "Mode Focus"),
+        App.el("p", { class: "reglages-sous" }, "Le minuteur Pomodoro : durées, enchaînement et son"),
+        reglage("Durée de travail", "En minutes (1 à 120)",
+          App.el("input", { type: "number", class: "champ-nombre", min: 1, max: 120, value: reglages.pomoTravail || 25, "aria-label": "Durée de travail en minutes",
+            onchange: (e) => { reglages.pomoTravail = borne(e.target.value, 1, 120, 25); App.sauver(); if (App.Pomodoro) App.Pomodoro.appliquerDurees(); rafraichir(); } })),
+        reglage("Durée de pause", "En minutes (1 à 60)",
+          App.el("input", { type: "number", class: "champ-nombre", min: 1, max: 60, value: reglages.pomoPause || 5, "aria-label": "Durée de pause en minutes",
+            onchange: (e) => { reglages.pomoPause = borne(e.target.value, 1, 60, 5); App.sauver(); if (App.Pomodoro) App.Pomodoro.appliquerDurees(); rafraichir(); } })),
+        interrupteur("Lancer la pause automatiquement", "Dès la fin d'une session de travail",
+          reglages.pomoAuto === true, async (activer) => { reglages.pomoAuto = activer; App.sauver(); }),
+        interrupteur("Lancer la session suivante automatiquement", "Dès la fin d'une pause",
+          reglages.pomoSuite === true, async (activer) => { reglages.pomoSuite = activer; App.sauver(); }),
+        reglage("Son de fin de session", "Un petit son discret quand le minuteur se termine",
+          segment("Son de fin", [["cloche", "Cloche"], ["carillon", "Carillon"], ["silence", "Silence"]], reglages.son || "cloche",
+            (valeur) => { reglages.son = valeur; App.sauver(); rafraichir(); }, "trois"),
+          App.el("button", { type: "button", class: "btn-secondaire petit", onclick: () => { if (App.Pomodoro) App.Pomodoro.tester(); } }, "▶ Tester")),
       ],
       application: () => [
         App.el("h2", { class: "reglages-titre" }, "Application"),

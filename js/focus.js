@@ -11,27 +11,22 @@
   const affichage = $("pomo-temps");
   const libelle = $("pomo-mode");
   const boutonDemarrer = $("pomo-demarrer");
-  const choix = $("pomo-duree");
   const compte = $("pomo-compte");
   const titreOriginal = document.title;
 
-  const PRESETS = { "25-5": [25, 5], "50-10": [50, 10], "15-3": [15, 3] };
-  const CLE = "mes-blocs-pomodoro";
-
-  let preset = "25-5";
-  try {
-    const sauve = localStorage.getItem(CLE);
-    if (sauve && PRESETS[sauve]) preset = sauve;
-  } catch (erreur) { /* stockage indisponible */ }
-  choix.value = preset;
+  // Durées (minutes) lues dans les réglages : modifiables dans Paramètres > Mode Focus
+  const lireDurees = () => {
+    const r = (App.etat && App.etat.reglages) || {};
+    return [Math.min(120, Math.max(1, Number(r.pomoTravail) || 25)), Math.min(60, Math.max(1, Number(r.pomoPause) || 5))];
+  };
 
   let mode = "travail";    // "travail" ou "pause"
   let enCours = false;
   let fin = 0;             // heure de fin (ms) quand le minuteur tourne
-  let restant = PRESETS[preset][0] * 60000;
+  let restant = 25 * 60000;
   let intervalle = null;
 
-  const duree = (m) => PRESETS[preset][m === "travail" ? 0 : 1] * 60000;
+  const duree = (m) => lireDurees()[m === "travail" ? 0 : 1] * 60000;
   const mmss = (ms) => {
     const s = Math.max(0, Math.ceil(ms / 1000));
     return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -50,13 +45,17 @@
   }
 
   function bip() {
+    const son = (App.etat && App.etat.reglages && App.etat.reglages.son) || "cloche";
+    if (son === "silence") return;
     try {
       const Contexte = window.AudioContext || window.webkitAudioContext;
       const ctx = new Contexte();
-      [0, 0.28, 0.56].forEach((retard) => {
+      const notes = son === "carillon" ? [659, 784, 988] : [880, 880, 880];
+      [0, 0.28, 0.56].forEach((retard, i) => {
         const o = ctx.createOscillator();
         const g = ctx.createGain();
-        o.frequency.value = 880;
+        o.type = son === "carillon" ? "triangle" : "sine";
+        o.frequency.value = notes[i];
         g.gain.setValueAtTime(0.0001, ctx.currentTime + retard);
         g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + retard + 0.02);
         g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + retard + 0.22);
@@ -78,12 +77,15 @@
     mode = etaitTravail ? "pause" : "travail";
     restant = duree(mode);
     bip();
-    const message = etaitTravail ? "Bravo ! Pause de " + PRESETS[preset][1] + " min ☕" : "La pause est finie : au travail";
+    const message = etaitTravail ? "Bravo ! Pause de " + lireDurees()[1] + " min ☕" : "La pause est finie : au travail";
     App.Toast.afficher(message, { duree: 8000 });
     if (App.etat.reglages.rappels && "Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistration().then((r) => r && r.showNotification("Pomodoro", { body: message, icon: "icons/icon-192.png", tag: "pomodoro" })).catch(() => {});
     }
     afficher();
+    // Enchaînement automatique, selon les réglages Mode Focus
+    const r = (App.etat && App.etat.reglages) || {};
+    if (etaitTravail ? r.pomoAuto : r.pomoSuite) demarrer();
   }
 
   function tic() {
@@ -128,13 +130,11 @@
     afficher();
   });
 
-  choix.addEventListener("change", () => {
-    preset = choix.value;
-    try { localStorage.setItem(CLE, preset); } catch (erreur) { /* ignoré */ }
-    arreter();
-    restant = duree(mode);
+  // Réglages changés dans Paramètres : on applique tout de suite si le minuteur est à l'arrêt
+  function appliquerDurees() {
+    if (!enCours) restant = duree(mode);
     afficher();
-  });
+  }
 
 
   /* ---------- Mode focus : on cache tout sauf la page ---------- */
@@ -157,5 +157,5 @@
 
   // Si on change de page pendant un focus, on reste en focus. En vue (Aujourd'hui…), on le quitte.
   afficher();
-  App.Pomodoro = { rafraichir: afficher };
+  App.Pomodoro = { rafraichir: afficher, appliquerDurees: appliquerDurees, tester: bip };
 })();

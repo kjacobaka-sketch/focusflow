@@ -67,6 +67,7 @@ App.Accueil = (function () {
     attendre.then(() => {
       if (!connecteQuelquePart()) setTimeout(exigerConnexion, 300);
       else if (!parRaccourci && !lu()) setTimeout(ouvrir, 500);
+      else if (!parRaccourci && App.etat.reglages.accueil === "aujourdhui") setTimeout(() => App.Vues.ouvrir({ type: "aujourdhui" }), 400);
     });
   }
   if (document.readyState === "complete") setTimeout(demarrer, 0);

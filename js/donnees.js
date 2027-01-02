@@ -58,6 +58,23 @@
 
   /* ---------- Export / import ---------- */
 
+  // Toutes les pages en Markdown (titres, listes, tâches, citations)
+  function exporterMarkdown() {
+    const morceaux = [];
+    App.etat.pages.forEach((page) => {
+      morceaux.push("# " + (page.titre || "Sans titre"), "");
+      (page.blocs || []).forEach((b) => {
+        if (b.type === "separateur") { morceaux.push("---", ""); return; }
+        const texte = (b.texte || "").trim();
+        if (!texte) return;
+        const debut = { titre: "## ", sous_titre: "### ", tache: b.fait ? "- [x] " : "- [ ] ", liste: "- ", numerotee: "1. ", citation: "> " }[b.type] || "";
+        morceaux.push(debut + texte, "");
+      });
+    });
+    App.telecharger("focusflow-" + App.aujourdhui() + ".md", morceaux.join("\n"), "text/markdown");
+    App.Toast.afficher("Pages exportées en Markdown");
+  }
+
   async function exporter() {
     App.Feuille.fermer();
     if (App.ImagesDB) await App.ImagesDB.pret();
@@ -241,6 +258,8 @@
           App.el("span", { class: "ligne-icone" }, "📥"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer une sauvegarde"), App.el("small", null, "Fusionner ou remplacer"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: () => { App.Feuille.fermer(); App.ImportCSV.ouvrir(); } },
           App.el("span", { class: "ligne-icone" }, "📑"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Importer des tâches (CSV)"), App.el("small", null, "Depuis Excel, Todoist ou un export FocusFlow"))),
+        App.el("button", { type: "button", class: "ligne-action", onclick: exporterMarkdown },
+          App.el("span", { class: "ligne-icone" }, "📝"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter les pages en Markdown"), App.el("small", null, "Un fichier .md lisible dans n'importe quel éditeur"))),
         App.el("button", { type: "button", class: "ligne-action", onclick: exporterTaches },
           App.el("span", { class: "ligne-icone" }, "📄"), App.el("span", { class: "ligne-texte" }, App.el("strong", null, "Exporter les tâches (CSV)"), App.el("small", null, "Pour Excel ou pandas"))),
 

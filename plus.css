@@ -446,3 +446,15 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .btn-flottant#btn-focus { color: #a5b4fc; } }
 .lateral .page-item { border-radius: 6px; margin-right: 6px; }
 .lateral .page-item.actif { border-radius: 6px; }
+
+/* ===== v55 : couleur d'accent, largeur de page, réglages ===== */
+@media (min-width: 861px) { .page { max-width: var(--largeur-page, 760px); } }
+.pastilles-accent { display: flex; gap: 10px; flex-wrap: wrap; }
+.pastille-accent { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--carte, #fff); cursor: pointer; padding: 0; }
+.pastille-accent.actif { border-color: var(--texte); }
+.pastille-accent:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.segment.trois button { flex: 1; }
+
+/* ===== v55 : réglages Mode Focus, Éditeur, Données, Corbeille ===== */
+.champ-nombre { width: 90px; min-height: 40px; padding: 0 10px; border: 1px solid var(--ligne); border-radius: 10px; background: var(--fond); color: var(--texte); font: inherit; }
+.segment.deux button { flex: 1; }

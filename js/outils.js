@@ -126,6 +126,13 @@ App.appliquerApparence = function () {
   racine.dataset.palette = r.palette;
   racine.dataset.police = r.police;
   document.body.classList.toggle("compact", r.compact === true);
+  // Couleur d'accent (violet par défaut) et largeur de la page
+  const accents = { violet: ["#6366f1", "#8b5cf6"], bleu: ["#3b82f6", "#38bdf8"], emeraude: ["#10b981", "#34d399"], orange: ["#f97316", "#fbbf24"], rose: ["#ec4899", "#f472b6"] };
+  const couleur = accents[r.accent] || accents.violet;
+  document.body.style.setProperty("--accent", couleur[0]);
+  document.body.style.setProperty("--accent-2", couleur[1]);
+  const largeurs = { etroite: "640px", standard: "760px", large: "1040px" };
+  document.documentElement.style.setProperty("--largeur-page", largeurs[r.largeur] || largeurs.standard);
 };
 
 App.changerTheme = function () {

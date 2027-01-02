@@ -287,7 +287,7 @@ App.normaliser = function (etat) {
       return e;
     });
 
-  const reglages = Object.assign({ rappels: false, animations: true, palette: "neutre", police: "systeme", compact: false }, etat.reglages && typeof etat.reglages === "object" ? etat.reglages : {});
+  const reglages = Object.assign({ rappels: false, animations: true, palette: "neutre", police: "systeme", compact: false, accent: "violet", largeur: "standard", entreeNouveau: "bloc", accueil: "derniere", pomoAuto: false, pomoSuite: false, son: "cloche", pomoTravail: 25, pomoPause: 5, corbeilleAuto: "30" }, etat.reglages && typeof etat.reglages === "object" ? etat.reglages : {});
   reglages.rappels = !!reglages.rappels;
   if (!["neutre", "ardoise", "chaud", "noir"].includes(reglages.palette)) reglages.palette = "neutre";
   if (!["systeme", "arrondie", "serif", "mono"].includes(reglages.police)) reglages.police = "systeme";
@@ -686,7 +686,8 @@ App.compter = function (type, delta) {
 
 // La corbeille garde les éléments 30 jours
 App.purgerCorbeille = function () {
-  const limite = Date.now() - 30 * 864e5;
-  App.etat.corbeille = App.etat.corbeille.filter((e) => e.date > limite).slice(0, 100);
+  const jours = { "7": 7, "30": 30, "jamais": 0 }[(App.etat.reglages && App.etat.reglages.corbeilleAuto) || "30"];
+  const limite = Date.now() - jours * 864e5;
+  App.etat.corbeille = App.etat.corbeille.filter((e) => !jours || e.date > limite).slice(0, 100);
 };
 App.purgerCorbeille();

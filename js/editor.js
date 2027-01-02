@@ -535,7 +535,8 @@
       bloc.texte = avant;
       bloc.html = avant && zone.querySelector("b,i,u,s,code,a") ? App.assainir(zone.innerHTML) : "";
 
-      const type = App.TYPES_LISTE.includes(bloc.type) ? bloc.type : "paragraphe";
+      const garderType = App.etat.reglages.entreeNouveau !== "paragraphe";
+      const type = garderType && App.TYPES_LISTE.includes(bloc.type) ? bloc.type : "paragraphe";
       const nouveau = App.nouveauBloc(type, apres);
       nouveau.html = apres && contApres.querySelector("b,i,u,s,code,a") ? App.assainir(contApres.innerHTML) : "";
       nouveau.niveau = bloc.niveau;

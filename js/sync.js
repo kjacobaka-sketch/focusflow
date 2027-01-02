@@ -454,5 +454,5 @@ App.Sync = (function () {
   if (estConnecte()) setTimeout(() => { if (enLigne()) App.Cloud.charger().catch(() => { /* hors ligne : réessai plus tard */ }); synchroniser(false); }, 1200);
 
   return { synchroniser: synchroniser, ouvrir: ouvrir, connecterGoogle: connecterGoogle, connecterAvec: connecterAvec, appel: requete, erreur: messageErreur, deconnecter: deconnecterLocalement, demarrerSession: demarrerSession, jeton: () => config.token, adresse: () => base() || location.origin, connecte: () => estConnecte(),
-    serveur: () => !!config.token, infos: () => ({ connecte: estConnecte(), serveur: !!config.token, nom: config.nom, etat: etat }) };
+    serveur: () => !!config.token, infos: () => ({ connecte: estConnecte(), serveur: !!config.token, nom: config.nom, etat: etat, derniere: config.dernierEnvoi || 0 }) };
 })();
