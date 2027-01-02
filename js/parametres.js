@@ -88,6 +88,25 @@ App.Parametres = (function () {
   const CARTE_PALETTE = { neutre: "Gris doux", ardoise: "Gris bleuté", chaud: "Tons crème", noir: "Noir profond" };
   const CLE_PHOTO = "focusflow-photo";
   let onglet = "compte";   // mémorise le dernier volet ouvert pendant la session
+  // Icônes de lignes (téléphone) : traits fins, même style que l'application mobile de Claude
+  const ICONES_RM = {
+    compte: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    synchro: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/>',
+    apparence: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16" fill="currentColor"/>',
+    editeur: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    rappels: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    focus: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
+    donnees: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    application: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+    deconnexion: '<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
+  };
+  function iconeRm(cle) {
+    const span = App.el("span", { class: "rm-icone", "aria-hidden": "true" });
+    span.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ICONES_RM[cle] || "") + "</svg>";
+    return span;
+  }
+
+  let detail = false;      // sur téléphone : false = liste des sections, true = une section ouverte
 
   function photoLocale() {
     try { return localStorage.getItem(CLE_PHOTO); } catch (e) { return null; }
@@ -308,6 +327,41 @@ App.Parametres = (function () {
           onclick: () => { onglet = cle; ouvrir(); },
         }, App.el("span", { class: "reglages-icone", "aria-hidden": "true" }, icone), App.el("span", null, nom))))));
 
+    // Téléphone : liste en rangées, comme l'application mobile de Claude ; une section s'ouvre ensuite
+    if (window.matchMedia("(max-width: 768px)").matches) {
+      const ouvrirSection = (cle) => { onglet = cle; detail = true; ouvrir(); };
+      const rang = (cle, nom) => App.el("button", { type: "button", class: "rm-rang", onclick: () => ouvrirSection(cle) },
+        iconeRm(cle),
+        App.el("span", { class: "rm-texte" }, nom),
+        App.el("span", { class: "rm-chev", "aria-hidden": "true" }, "›"));
+      if (!detail) {
+        const c = (App.Cloud && App.Cloud.compte && App.Cloud.compte()) || {};
+        const nom = c.nom || infosSync.nom || "Mon compte";
+        const photo = photoLocale();
+        App.Feuille.ouvrir("Paramètres", [
+          App.el("div", { class: "rm-conteneur" },
+            App.el("h2", { class: "rm-titre" }, "Paramètres"),
+            App.el("button", { type: "button", class: "rm-profil", onclick: () => ouvrirSection("compte") },
+              App.el("span", { class: "rm-avatar", "aria-hidden": "true" }, photo ? App.el("img", { src: photo, alt: "" }) : (nom.trim().charAt(0).toUpperCase() || "?")),
+              App.el("span", { class: "rm-profil-texte" }, App.el("strong", null, nom), App.el("small", null, c.email || "")),
+              App.el("span", { class: "rm-chev", "aria-hidden": "true" }, "›")),
+            GROUPES.map((groupe) => App.el("div", { class: "rm-groupe" }, groupe.map(([cle, , nom]) => rang(cle, nom)))),
+            App.el("div", { class: "rm-groupe" },
+              App.el("button", { type: "button", class: "rm-rang rm-danger", onclick: () => { App.Feuille.fermer(); App.Sync.deconnecter("Déconnecté"); } },
+                iconeRm("deconnexion"),
+                App.el("span", { class: "rm-texte" }, "Se déconnecter")))),
+        ], { large: true });
+      } else {
+        const nomSection = ([...GROUPES.flat()].find(([cle]) => cle === onglet) || [null, null, "Paramètres"])[2];
+        App.Feuille.ouvrir(nomSection, [
+          App.el("div", { class: "rm-conteneur" },
+            App.el("button", { type: "button", class: "rm-retour", onclick: () => { detail = false; ouvrir(); } }, "‹ Paramètres"),
+            pane[onglet]()),
+        ], { large: true });
+      }
+      return;
+    }
+
     App.Feuille.ouvrir("Paramètres", [
       App.el("div", { class: "reglages-disposition" },
         liste,
@@ -323,7 +377,7 @@ App.Parametres = (function () {
 
   // Les boutons ⚙️ (barre latérale et en-tête mobile)
   document.addEventListener("click", (e) => {
-    if (e.target.closest('[data-action="parametres"]')) ouvrir();
+    if (e.target.closest('[data-action="parametres"]')) { detail = false; ouvrir(); }
   });
 
   return { ouvrir: ouvrir };

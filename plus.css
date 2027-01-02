@@ -537,3 +537,28 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
   .ligne-interrupteur { height: auto; min-height: 60px; padding: 10px 14px; align-items: center; }
   .ligne-interrupteur .ligne-texte { min-width: 0; }
 }
+
+/* ===== v67 : paramètres sur téléphone, en rangées comme l'application mobile de Claude ===== */
+@media (max-width: 768px) {
+  .feuille:has(.rm-conteneur) .feuille-tete { display: none; }
+  .feuille:has(.rm-conteneur) .feuille-corps { padding: 0; }
+  .rm-conteneur { display: flex; flex-direction: column; gap: 14px; padding: 12px 16px 28px; }
+  .rm-titre { margin: 8px 2px 4px; font-size: 2rem; font-weight: 750; letter-spacing: -.02em; }
+  .rm-profil { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 1px solid var(--ligne); border-radius: 16px; background: var(--carte); color: var(--texte); font: inherit; text-align: left; cursor: pointer; }
+  .rm-profil-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rm-profil-texte strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
+  .rm-profil-texte small { color: var(--discret); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rm-avatar { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--marque, #6366f1); color: #fff; font-weight: 600; font-size: 1.1rem; }
+  .rm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rm-groupe { display: flex; flex-direction: column; border: 1px solid var(--ligne); border-radius: 16px; background: var(--carte); overflow: hidden; }
+  .rm-rang { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 0 16px; border: 0; background: transparent; color: var(--texte); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+  .rm-rang + .rm-rang { border-top: 1px solid var(--ligne); }
+  .rm-rang:active { background: var(--survol); }
+  .rm-icone { width: 22px; flex-shrink: 0; text-align: center; color: var(--discret); font-size: 1.05rem; }
+  .rm-texte { flex: 1; min-width: 0; }
+  .rm-chev { color: var(--discret); font-size: 1.3rem; line-height: 1; }
+  .rm-danger, .rm-danger .rm-icone { color: #e5484d; }
+  .rm-retour { align-self: flex-start; min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--texte); font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .rm-conteneur > .reglages-titre, .rm-conteneur > .reglages-sous { margin: 0; }
+  .rm-conteneur .reglage, .rm-conteneur .param-section { margin: 0; }
+}
