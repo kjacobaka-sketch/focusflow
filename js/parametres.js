@@ -42,6 +42,21 @@ App.Parametres = (function () {
       droite ? App.el("span", { class: "ligne-droite" }, droite) : null);
   }
 
+  // Interrupteur qui lance une action (activer ou désactiver), puis rafraîchit la page
+  function interrupteur(titre, aide, actif, action) {
+    const bouton = App.el("input", {
+      type: "checkbox", role: "switch", checked: actif === true,
+      onchange: async () => {
+        bouton.disabled = true;
+        try { await action(bouton.checked); } catch (e) { App.Toast.afficher("Action impossible pour le moment."); }
+        ouvrir();
+      },
+    });
+    return App.el("label", { class: "ligne-interrupteur" },
+      App.el("span", { class: "ligne-texte" }, App.el("strong", null, titre), aide ? App.el("small", null, aide) : null),
+      bouton);
+  }
+
   function section(titre, ...contenu) {
     return App.el("section", { class: "param-section" }, App.el("h3", { class: "titre-section" }, titre), ...contenu);
   }
@@ -169,18 +184,20 @@ App.Parametres = (function () {
       rappels: () => [
         App.el("h2", { class: "reglages-titre" }, "Rappels"),
         App.el("p", { class: "reglages-sous" }, "Des notifications à l'heure de tes tâches"),
-        ligne("◔", "Rappels des tâches", rappelsActifs ? "Activés : une notification à l'heure des tâches (appli ouverte)" : "Désactivés : seul un message dans l'appli s'affiche", async () => {
-          if (rappelsActifs) App.Rappels.desactiver();
-          else await App.Rappels.activer();
-          ouvrir();
-        }, rappelsActifs ? "Désactiver" : "Activer"),
-        ligne("◔", "Rappels même appli fermée", infosSync.serveur
-          ? (pushActif ? "Activés : le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
-          : "Demande la synchronisation et une adresse https", async () => {
-          if (pushActif) await App.Push.desactiver();
-          else await App.Push.activer();
-          ouvrir();
-        }, pushActif ? "Désactiver" : "Activer"),
+        interrupteur("Rappels des tâches",
+          rappelsActifs ? "Une notification à l'heure des tâches (appli ouverte)" : "Seul un message dans l'appli s'affiche",
+          rappelsActifs, async (activer) => {
+            if (activer) await App.Rappels.activer();
+            else App.Rappels.desactiver();
+          }),
+        interrupteur("Rappels même appli fermée",
+          infosSync.serveur
+            ? (pushActif ? "Le serveur t'envoie la notification" : "Le serveur t'envoie la notification à l'heure, téléphone verrouillé")
+            : "Demande la synchronisation et une adresse https",
+          pushActif, async (activer) => {
+            if (activer) await App.Push.activer();
+            else await App.Push.desactiver();
+          }),
       ],
       apparence: () => [
         App.el("h2", { class: "reglages-titre" }, "Apparence et thème"),
