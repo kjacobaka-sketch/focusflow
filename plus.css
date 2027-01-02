@@ -625,3 +625,41 @@ input:not([type]):focus, input:not([type]):focus-visible, textarea:focus, textar
   .progres { height: 44px; min-height: 44px; padding: 0 14px 0 12px; max-width: 100%; }
 }
 @media (max-width:768px){ .btn-flottant { min-height: 44px; } }
+
+/* ===== v76 — audit mobile (<= 768px) : cibles tactiles, éléments cachés au survol, fermeture des feuilles ===== */
+@media (max-width:768px){
+  /* Cibles tactiles : au moins 40-44 px */
+  .vue-item, .page-item, .page-ouvrir, .nouvelle-page-ligne, .ajouter-filtre, .recherche-boite .recherche { min-height: 44px; }
+  .page-item { padding-top: 6px; padding-bottom: 6px; }
+  .replier-menu { width: 40px !important; height: 40px !important; }
+  .page-supprimer { width: 40px; height: 40px; display: inline-grid; place-items: center; }
+  .poignee { min-width: 40px; min-height: 40px; }
+  /* Éléments qui n'existaient qu'au survol : toujours visibles sur tactile */
+  .page-supprimer, .detail, .poignee { opacity: .75 !important; }
+  .poignee { opacity: .55 !important; }
+  /* Feuille en écran mobile (liste Paramètres) : le bouton × reste accessible */
+  .feuille:has(.rm-conteneur) .feuille-tete > :not(#feuille-fermer) { display: none !important; }
+  .feuille:has(.rm-conteneur) .feuille-tete { display: flex !important; justify-content: flex-end; padding: 8px 10px 0; min-height: 52px; }
+  .feuille:has(.rm-conteneur) #feuille-fermer { width: 44px; height: 44px; }
+  /* Bouton × des feuilles : 44 px */
+  #feuille-fermer { width: 44px; height: 44px; }
+}
+@media (hover:none) {
+  .page-supprimer, .detail { opacity: .75 !important; }
+  .poignee { opacity: .55 !important; }
+}
+@media (max-width:768px){
+  .lateral .vue-item, .lateral .page-item, .lateral .page-ouvrir, .lateral .nouvelle-page-ligne, .lateral .ajouter-filtre { min-height: 44px; }
+  .lateral .page-supprimer { width: 40px; height: 40px; }
+  .detail { min-width: 40px; min-height: 40px; }
+  /* Case à cocher : apparence inchangée, zone de toucher élargie à 44 px */
+  .case { position: relative; }
+  .case::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+}
+@media (max-width:768px){
+  .lateral .vues button, .lateral .vues a, .lateral .liste-pages a, .lateral .vue-item, .lateral .page-item { min-height: 44px !important; }
+}
+@media (max-width:768px){
+  .repli, .chip.date, .chip.tag { position: relative; }
+  .repli::after, .chip.date::after, .chip.tag::after { content: ""; position: absolute; inset: -10px; }
+}
