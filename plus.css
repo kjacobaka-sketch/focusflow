@@ -476,8 +476,7 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 /* ===== v57 : détails du menu (recherche, Plus de vues, en-tête Pages) ===== */
 .recherche-boite { position: relative; margin: 0 12px 4px; }
 .lateral .recherche-boite { margin: 0 12px 4px; }
-.lateral .recherche { margin: 0; width: 100%; padding-right: 58px; background: color-mix(in srgb, var(--texte) 6%, transparent); border: 1px solid color-mix(in srgb, var(--texte) 8%, transparent); }
-.raccourci-recherche { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-family: inherit; font-size: .7rem; line-height: 1; color: var(--discret); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--ligne); background: var(--carte, transparent); pointer-events: none; }
+.lateral .recherche { margin: 0; width: 100%; background: color-mix(in srgb, var(--texte) 6%, transparent); border: 1px solid color-mix(in srgb, var(--texte) 8%, transparent); }
 .lateral .vues-plus > summary { font-size: .93rem; color: var(--discret); opacity: 1; padding: 0 10px; min-height: 36px; display: flex; align-items: center; gap: 10px; }
 .lateral .vues-plus > summary::before { width: 18px; text-align: center; font-size: 1.15em; margin-right: 0; flex-shrink: 0; }
 .lateral .section-entete { margin: 18px 10px 6px; padding: 0 0 0 0; }
