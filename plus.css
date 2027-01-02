@@ -482,3 +482,20 @@ html[data-theme="sombre"] .btn-flottant#btn-focus { color: #a5b4fc; }
 .lateral .section-entete { margin: 18px 10px 6px; padding: 0 0 0 0; }
 .lateral .section-entete .section-titre { margin: 0; }
 .lateral .section-entete .btn-nouvelle-icone { align-self: center; }
+
+/* ===== v59 : barre d'outils : capsule discrète sur téléphone, collée au-dessus du clavier en saisie, masquée sur ordinateur ===== */
+@media (max-width: 768px) {
+  .barre { border-radius: 999px; padding: 4px 6px; background: color-mix(in srgb, var(--carte) 72%, transparent); }
+  body.clavier-ouvert .barre {
+    left: 0; right: 0; bottom: var(--clavier); max-width: none; width: 100%; transform: none;
+    border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; background: var(--carte);
+    justify-content: space-around; padding: 4px 8px; animation: none;
+    box-shadow: 0 -1px 0 var(--ligne);
+  }
+  body.clavier-ouvert .barre button { flex: 1; min-width: 0; }
+}
+@media (min-width: 769px) { .barre { display: none; } }
+@media (max-width: 768px) {
+  .barre button { min-width: 48px; padding: 4px 6px; }
+  .barre .plus { padding: 0 12px; min-height: 44px; white-space: nowrap; }
+}

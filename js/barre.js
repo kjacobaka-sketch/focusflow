@@ -10,7 +10,19 @@
   let ticking = false;
 
   const barre = () => document.querySelector(".barre");
-  const afficher = (visible) => {
+  // Clavier virtuel ouvert (téléphone) : la barre se colle au-dessus du clavier et reste visible
+  const vv = window.visualViewport;
+  function majClavier() {
+    if (!vv) return;
+    const h = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty("--clavier", h + "px");
+    document.body.classList.toggle("clavier-ouvert", h > 120);
+  }
+  if (vv) { vv.addEventListener("resize", majClavier); vv.addEventListener("scroll", majClavier); }
+  majClavier();
+
+  const afficher = (visibleDemandee) => {
+    const visible = visibleDemandee || document.body.classList.contains("clavier-ouvert");
     const b = barre();
     if (b) {
       b.classList.toggle("barre-cachee", !visible);
